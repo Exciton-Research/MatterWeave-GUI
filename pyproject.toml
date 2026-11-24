@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matterweave-gui"
+version = "0.1.0"
+description = "A local desktop workspace for MatterWeave simulations"
+requires-python = ">=3.10"
+dependencies = ["matterweave>=0.2.0"]
+readme = "README.md"
+
+[project.optional-dependencies]
+arrays = ["matterweave[arrays]>=0.2.0"]
+
+[tool.setuptools]
+packages = ["matterweave_gui"]
