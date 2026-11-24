@@ -1,4 +1,4 @@
-"""Smoke test against a real Tk display; Xvfb is sufficient in Linux CI."""
+"""Smoke test against a real Tk display; Xvfb supports headless Linux testing."""
 
 import importlib.util
 import json

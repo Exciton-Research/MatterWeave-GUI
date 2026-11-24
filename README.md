@@ -59,6 +59,6 @@ python -m unittest discover -s tests -v
 ```
 
 The session tests require only the core engine. Array tests require the arrays
-extra. A display smoke test uses Tk and a desktop display; in Linux CI, run it
+extra. A display smoke test uses Tk and a desktop display; on headless Linux, run it
 with `xvfb-run -a python -m unittest discover -s tests -p test_desktop.py -v`.
 Xvfb is a testing tool and is not a user dependency.
