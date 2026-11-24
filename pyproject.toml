@@ -13,5 +13,8 @@ readme = "README.md"
 [project.optional-dependencies]
 arrays = ["matterweave[arrays]>=0.2.0"]
 
+[project.scripts]
+matterweave-gui = "matterweave_gui.__main__:main"
+
 [tool.setuptools]
 packages = ["matterweave_gui"]
