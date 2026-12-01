@@ -53,3 +53,8 @@ class Desktop(TestCase):
             app.load_study(summary)
             self.assertIn("DIFFERENT", app.study_table.item("0", "values")[1])
             self.assertIn("FAILED", app.study_table.item("1", "values")[1])
+            root.geometry("980x680")
+            root.update()
+            self.assertLessEqual(app.stop_button.winfo_rooty()+app.stop_button.winfo_height(),
+                                 root.winfo_rooty()+root.winfo_height())
+            self.assertGreater(app.sidebar_canvas.bbox("all")[3], app.sidebar_canvas.winfo_height())
