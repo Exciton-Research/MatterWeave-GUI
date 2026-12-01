@@ -156,3 +156,59 @@ def replica_summary(values):
 
 def load_samples(path, limit=1200):
     return Measurements(path).sample(limit)
+
+
+def sampling_diagnostics(measurements, metadata, *, discard_step=0, end_step=None, block_steps=None):
+    """Summarize recorded thermal quantities without guessing missing degrees."""
+    declared = metadata.get('sampling', {})
+    dof = declared.get('thermal_dof', metadata.get('thermal_dof'))
+    if type(dof) is not int or dof <= 0:
+        dof = None
+    target = metadata.get('target_temperature')
+    if type(target) not in (int, float) or not isfinite(target) or target <= 0:
+        target = None
+    keys = ('temperature', 'internal_temperature', 'full_temperature', 'com_kinetic_fraction', 'com_px', 'com_py', 'com_pz')
+    end = measurements.last_step+max(measurements.cadence or 1, 1) if end_step is None else end_step
+    if end <= discard_step:
+        raise ValueError('sampling diagnostics need an increasing step interval')
+    stats = {key: [0, 0., 0., 0.] for key in keys if key in measurements.fields}
+    for raw in measurements.rows():
+        if not discard_step <= int(raw['step']) < end:
+            continue
+        for key, state in stats.items():
+            if raw.get(key) in (None, ''):
+                continue
+            value = float(raw[key])
+            if not isfinite(value):
+                raise ValueError('measurements contain a nonfinite thermal quantity')
+            count, average, m2, maximum = state
+            count += 1; delta = value-average; average += delta/count; m2 += delta*(value-average)
+            state[:] = count, average, m2, max(maximum, abs(value))
+    observed = {key: dict(observations=n, mean=avg, sample_variance=max(0., m2/(n-1)) if n > 1 else None,
+                         maximum_absolute=maximum) for key, (n, avg, m2, maximum) in stats.items() if n}
+    expected = 2*target**2/dof if target is not None and dof is not None else None
+    internal = observed.get('internal_temperature', {})
+    variance = internal.get('sample_variance')
+    return dict(thermal_dof=dof, momentum_policy=declared.get('momentum', 'not recorded'),
+                temperature_kind=declared.get('temperature_kind', 'not recorded'), target_temperature=target,
+                discard_step=discard_step, end_step=end, observed=observed,
+                expected_internal_temperature_variance=expected,
+                kinetic_variance_ratio=variance/expected if variance is not None and expected is not None else None,
+                note='Variance ratios are sampling diagnostics; observations are correlated. They do not certify equilibration or supply independent replica counts.')
+
+
+def sampling_caption(record):
+    dof = record['thermal_dof']
+    lines = ['Declared thermal degrees: '+(str(dof) if dof is not None else 'not recorded'),
+             'Momentum policy: '+record['momentum_policy'],
+             f"Selected steps [{record['discard_step']}, {record['end_step']})"]
+    for key, label in (('temperature', 'Reported temperature'), ('internal_temperature', 'Internal temperature'),
+                       ('full_temperature', 'Full 3N temperature'), ('com_kinetic_fraction', 'COM kinetic fraction')):
+        value = record['observed'].get(key)
+        lines.append(label+(': mean %.6g; maximum |value| %.6g; %d observations' % (value['mean'], value['maximum_absolute'], value['observations']) if value else ': not recorded'))
+    momenta = [record['observed'][key]['maximum_absolute'] for key in ('com_px', 'com_py', 'com_pz') if key in record['observed']]
+    lines.append('Maximum absolute momentum component: '+(f'{max(momenta):.6g}' if len(momenta) == 3 else 'not recorded'))
+    ratio = record['kinetic_variance_ratio']
+    lines.append('Internal-temperature variance / canonical 2*Ttarget^2/g: '+(f'{ratio:.6g}' if ratio is not None else 'unavailable; needs internal temperature, declared degrees and target'))
+    lines.append(record['note'])
+    return '\n'.join(lines)

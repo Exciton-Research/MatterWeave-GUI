@@ -128,6 +128,11 @@ assign force fields, infer chemical bonds or interpret LAMMPS input scripts.
 Coordinates, model coefficients and consistent units come from the input.
 Temperature uses the engine's active degrees of freedom.
 
+The Sampling diagnostics tab shows recorded thermal degrees, momentum policy,
+internal and full-3N temperatures, COM kinetic fraction and a canonical variance
+diagnostic. Its plots use the selected interval and physical time; missing data
+stays unrecorded. These diagnostics do not certify equilibration.
+
 The Measurements tab can exclude initial steps and use an exclusive end step.
 Block lengths are in completed integration steps. Complete block means and
 their standard error are separate from uncertainty across independent replicas.

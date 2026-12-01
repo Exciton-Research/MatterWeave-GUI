@@ -89,6 +89,29 @@ class Desktop(TestCase):
             app.compare_selected()
             self.assertIn("matching units", app.status.get())
 
+    def test_thermal_sampling_tab_uses_physical_time_and_selected_window(self):
+        import tkinter as tk
+        from matterweave_gui.app import App
+        root = tk.Tk()
+        self.addCleanup(lambda: root.destroy() if root.winfo_exists() else None)
+        app = App(root)
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder/"energies.csv").write_text("step,total,temperature,internal_temperature,full_temperature,com_kinetic_fraction\n"
+                "0,0,999,999,999,.5\n100,0,300,300,290,0\n200,0,302,302,292,0\n")
+            (folder/"run.json").write_text(json.dumps(dict(dt=.002, time_unit="ps", status="completed", thermal_dof=9,
+                sampling=dict(momentum="initial projection"), target_temperature=300, units=dict(internal_temperature="K"))))
+            app.load_result(folder)
+            app.discard.set("100"); app.analysis_end.set("200"); app.analyze()
+            app.tabs.select(1); root.update()
+            self.assertIn("Internal temperature: mean 300", app.sampling_caption.get())
+            self.assertIn("Declared thermal degrees: 9", app.sampling_caption.get())
+            self.assertEqual(app.sampling_plots[0].x_label, "Time (ps)")
+            self.assertEqual(app.sampling_plots[0].analysis_window, (100,200))
+            self.assertTrue(app.sampling_plots[0].find_withtag("excluded"))
+            app.select_step(100)
+            self.assertEqual(app.sampling_plots[0].cursor,100)
+
     def test_load_run_plot_and_close(self):
         import tkinter as tk
         from matterweave_gui.app import App

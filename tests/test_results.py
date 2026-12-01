@@ -81,3 +81,27 @@ class Results(TestCase):
         self.assertAlmostEqual(result["upper"]-3.5, 2.570582*stdev(range(1,7))/sqrt(6))
         with self.assertRaises(ValueError):
             replica_summary([1])
+
+    def test_sampling_diagnostics_use_selected_observations_and_declared_degrees(self):
+        from matterweave_gui.results import sampling_diagnostics, sampling_caption
+        self.path.write_text('step,total,temperature,internal_temperature,full_temperature,com_kinetic_fraction,com_px,com_py,com_pz\n'
+            '0,0,999,999,999,.5,9,8,7\n1,0,300,299,290,.01,.1,.2,.3\n2,0,302,301,292,.02,-.2,.1,.4\n3,0,999,999,999,.5,9,8,7\n')
+        metadata = dict(sampling=dict(thermal_dof=9, momentum='initial projection'), target_temperature=300)
+        result = sampling_diagnostics(Measurements(self.path), metadata, discard_step=1, end_step=3)
+        self.assertEqual(result['observed']['internal_temperature']['mean'], 300.)
+        self.assertEqual(result['observed']['com_kinetic_fraction']['observations'], 2)
+        self.assertAlmostEqual(result['observed']['internal_temperature']['sample_variance'], 2.)
+        self.assertAlmostEqual(result['kinetic_variance_ratio'], 2/(2*300**2/9))
+        self.assertIn('0.4', sampling_caption(result))
+        self.assertIn('Declared thermal degrees: 9', sampling_caption(result))
+        unknown = sampling_diagnostics(Measurements(self.path), {}, discard_step=1, end_step=3)
+        self.assertIsNone(unknown['thermal_dof'])
+        self.assertIsNone(unknown['kinetic_variance_ratio'])
+
+    def test_missing_internal_temperature_is_not_invented(self):
+        from matterweave_gui.results import sampling_diagnostics, sampling_caption
+        self.write([(0,0,300,''),(1,0,301,'')])
+        result = sampling_diagnostics(Measurements(self.path), dict(thermal_dof=3, target_temperature=300))
+        self.assertNotIn('internal_temperature', result['observed'])
+        self.assertIsNone(result['kinetic_variance_ratio'])
+        self.assertIn('Internal temperature: not recorded', sampling_caption(result))

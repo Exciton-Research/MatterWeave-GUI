@@ -13,7 +13,7 @@ from tkinter import filedialog, messagebox, ttk
 
 from .session import Samples, Session, has_arrays, inspect_input
 from .playback import Playback
-from .results import Measurements, replica_summary
+from .results import Measurements, replica_summary, sampling_diagnostics, sampling_caption
 
 BG = "#f3f5f7"
 INK = "#172b3a"
@@ -126,6 +126,7 @@ class App:
         self.block_steps = tk.StringVar(value="100")
         self.cursor_caption = tk.StringVar(value="Click a saved plot or scrub the trajectory to select recorded measurements.")
         self.statistics_caption = tk.StringVar(value="Select an observable and analysis interval. Means include equilibration unless you exclude it.")
+        self.sampling_caption = tk.StringVar(value="Open saved measurements to inspect recorded thermal diagnostics.")
         self.source = tk.StringVar()
         self.mode = tk.StringVar(value="Run file")
         self.steps = tk.StringVar()
@@ -211,6 +212,23 @@ class App:
         self.tabs.pack(fill="both", expand=True)
         measurements = ttk.Frame(self.tabs, padding=12)
         self.tabs.add(measurements, text="Measurements")
+        sampling = ttk.Frame(self.tabs, padding=12)
+        self.tabs.add(sampling, text="Sampling diagnostics")
+        ttk.Label(sampling, text="Thermal sampling", font=("TkDefaultFont", 16, "bold")).pack(anchor="w")
+        ttk.Label(sampling, text="Uses the interval selected in Measurements. Missing quantities remain unrecorded.",
+                  foreground=MUTED).pack(anchor="w", pady=(6, 10))
+        ttk.Label(sampling, textvariable=self.sampling_caption, wraplength=720, justify="left").pack(anchor="w", pady=(0, 8))
+        sampling_grid = ttk.Frame(sampling)
+        sampling_grid.pack(fill="both", expand=True)
+        sampling_grid.rowconfigure(0, weight=1)
+        sampling_grid.columnconfigure((0, 1), weight=1)
+        self.sampling_plots = []
+        for title, key, color in (("Internal temperature", "internal_temperature", ACCENT),
+                                  ("COM kinetic fraction", "com_kinetic_fraction", "#466bc1")):
+            plot = Plot(sampling_grid, title, key, color)
+            plot.grid(row=0, column=len(self.sampling_plots), sticky="nsew", padx=(0, 8))
+            plot.on_select = self.select_step
+            self.sampling_plots.append(plot)
         self.playback = Playback(self.tabs)
         self.playback.on_frame = self.frame_selected
         self.tabs.add(self.playback, text="Particle trajectory")
@@ -350,6 +368,9 @@ class App:
         self.cursor_step = None
         self.cursor_caption.set("Live measurements; recorded-frame selection is available when this run finishes.")
         self.statistics_caption.set("Full saved-run analysis is available when this run finishes.")
+        self.sampling_caption.set("Sampling diagnostics are available after the run finishes.")
+        for plot in self.sampling_plots:
+            plot.update_rows(())
         for plot in self.plots:
             plot.cursor = None
             plot.title = plot.base_title
@@ -467,6 +488,7 @@ class App:
         self.analysis_end.set("")
         self.block_steps.set(str(max(1, (measurements.last_step-measurements.first_step)//8)))
         self.statistics_caption.set("Means include equilibration unless you exclude it. End is exclusive; a blank end includes the last observation.")
+        self.update_sampling()
         self.status.set(f"Saved measurements: {folder}")
         if metadata.get("note"):
             self.status.set(metadata["note"])
@@ -503,7 +525,7 @@ class App:
             return
         row = self.measurements.at_step(step)
         self.cursor_step = step
-        for plot in self.plots:
+        for plot in self.plots+self.sampling_plots:
             plot.cursor = step
             plot.redraw()
         values = " | ".join(f"{key}={row[key]:.6g}" for key in ("temperature", "pressure", "total") if key in row)
@@ -544,8 +566,27 @@ class App:
             else:
                 text += "Block uncertainty unavailable: need regular observations and at least two complete blocks."
             self.statistics_caption.set(text)
+            self.update_sampling()
         except (ValueError, OSError, csv.Error) as exc:
             self.statistics_caption.set(str(exc))
+
+    def update_sampling(self):
+        if self.measurements is None:
+            return
+        try:
+            record = sampling_diagnostics(self.measurements, self.result_metadata, **self.analysis_settings())
+            self.sampling_caption.set(sampling_caption(record))
+            dt, unit = self.result_metadata.get("dt"), self.result_metadata.get("time_unit")
+            dynamic = type(dt) in (int, float) and isfinite(dt) and dt > 0 and unit
+            units = self.result_metadata.get("units", {})
+            for plot in self.sampling_plots:
+                plot.x_scale, plot.x_label = (dt, f"Time ({unit})") if dynamic else (1., "Step")
+                plot.analysis_window = record["discard_step"], record["end_step"]
+                suffix = units.get(plot.key, "") if isinstance(units, dict) else str(units)
+                plot.title = plot.base_title+(f" ({suffix})" if suffix else "")
+                plot.update_rows(self.samples.rows)
+        except (ValueError, OSError, csv.Error) as exc:
+            self.sampling_caption.set(str(exc))
 
     def compare_selected(self):
         selected = self.study_table.selection()

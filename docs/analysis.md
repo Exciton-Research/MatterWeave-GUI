@@ -97,3 +97,19 @@ rejects observables with different unit labels, including a missing label
 mixed with a declared one. Matching branches from distinct root replicas can
 be compared; stiffness uncertainty must be calculated from whole paired
 root-replica estimates in the study analysis.
+
+## Thermal sampling diagnostics
+
+The Sampling diagnostics tab uses the same discard and exclusive end steps as
+Measurements. It shows the declared thermal degrees and momentum policy, means
+of reported/internal/full-3N temperatures, the center-of-mass kinetic fraction,
+and the maximum absolute recorded momentum component. The two plots share
+physical time and the selected window. Values are read from the recorded data;
+missing quantities are labeled "not recorded".
+
+When internal temperature, target temperature and thermal degrees `g` are
+recorded, the tab compares its sample variance with the classical canonical
+expectation `2*Ttarget^2/g`. A ratio near one does not certify equilibration.
+Correlated frames do not become independent replicas, and this diagnostic
+supplies no confidence interval or pass/fail status. Unknown degrees are never
+inferred from a particle count.
