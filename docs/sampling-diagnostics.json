@@ -1,0 +1,18 @@
+{
+  "case": "cu-confirm-864-T300-r0",
+  "source_archive": "benchmarks/results/copper-confirmation",
+  "source_sha256": {
+    "energies.csv.gz": "9899619905e60d57f3ef38018cb65cdb2145d37798c8d986efd7ea0a3d7b6c89",
+    "run.json": "2b151211e91873f296c5dae14ee48d1157cc500ce36e3381f4130111b05511ea"
+  },
+  "window": {
+    "discard_step": 8000,
+    "end_step": 32000,
+    "block_steps": 2000
+  },
+  "dt_ps": 0.002,
+  "thermal_dof": 2589,
+  "gui_commit": "31f28b93ea406a1e33f24511ad3a8f2617f0702b",
+  "screenshot_sha256": "fd484083bce073e207bec50eee4d93f3ca365470d93bbdd47f2ee1ae45266f8f",
+  "method": "Actual Tk window on private Xvfb display; real saved measurements, no generated data."
+}

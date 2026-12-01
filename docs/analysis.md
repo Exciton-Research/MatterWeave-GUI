@@ -113,3 +113,9 @@ expectation `2*Ttarget^2/g`. A ratio near one does not certify equilibration.
 Correlated frames do not become independent replicas, and this diagnostic
 supplies no confidence interval or pass/fail status. Unknown degrees are never
 inferred from a particle count.
+
+The example below shows the completed 864-atom 300-K copper NPT run over
+[16,64) ps, with 2589 declared thermal degrees. The displayed tiny COM
+fraction reflects numerical roundoff in the zero-momentum constraint.
+
+![Recorded copper thermal sampling diagnostics](sampling-diagnostics.png)
