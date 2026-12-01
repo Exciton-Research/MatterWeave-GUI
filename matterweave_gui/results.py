@@ -194,7 +194,7 @@ def sampling_diagnostics(measurements, metadata, *, discard_step=0, end_step=Non
         expected = 2*target**2/dof if target is not None and dof is not None else None
     except OverflowError as exc:
         raise ValueError('thermal target exceeds the analysis numerical range') from exc
-    if expected is not None and not isfinite(expected):
+    if expected is not None and (not isfinite(expected) or expected <= 0):
         raise ValueError('thermal target exceeds the analysis numerical range')
     internal = observed.get('internal_temperature', {})
     variance = internal.get('sample_variance')
