@@ -50,6 +50,10 @@ its requirements are separate from the engine package. See the engine's
 
 Use **Open saved result** to reopen a run directory. Saved plots sample the
 whole run, including its first and last measurement, with at most 1,200 points.
+Click a plot or scrub the trajectory to synchronize its cursor with the
+nearest saved frame and recorded scalar measurements. Values come from the
+complete CSV through a sparse file index, rather than from the plotted sample.
+The caption states the observed step when it differs from the selected frame.
 The **Particle trajectory** tab plays the actual saved frames, lets you scrub
 through steps and rotate the view by dragging. New runs record coordinates
 every 20 completed steps, including the initial and final frames. Playback
@@ -66,6 +70,11 @@ and restarts display step numbers without assuming a time origin.
 The **Experiments** tab opens the `summary.json` produced by
 `experiments/run.py`, including failed runs and continuation differences.
 Select a case to open its recorded output, when that directory is present.
+Use Shift/Ctrl selection to compare 2-8 runs. The comparison plots actual
+replica curves and reports separate run means. An approximate Student interval
+is shown only for distinct replica identifiers, matching conditions, matching
+analysis intervals and an identified study protocol. Mixed conditions remain
+plottable without an aggregated replica interval.
 The collector uses the same process runner as the desktop. See
 `experiments/protocol.json` for its 48-case fixed model-fluid design. With
 NumPy installed, run it from this checkout using a new output directory:
@@ -110,6 +119,13 @@ This desktop operates the installed engine's supported models; it does not
 assign force fields, infer chemical bonds or interpret LAMMPS input scripts.
 Coordinates, model coefficients and consistent units come from the input.
 Temperature uses the engine's active degrees of freedom.
+
+The Measurements tab can exclude initial steps and use an exclusive end step.
+Block lengths are in completed integration steps. Complete block means and
+their standard error are separate from uncertainty across independent replicas.
+The interface states the untested independence assumption; it does not infer
+equilibration or assign independence to individual frames. See
+[saved-run analysis](docs/analysis.md) for interval and sampling conventions.
 
 Playback shows centers colored by type or XYZ label, with arbitrary display
 radii. It does not depict molecular bonds, sphere sizes, rigid-body orientation

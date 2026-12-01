@@ -1,6 +1,7 @@
 """File-backed playback of the engine's unwrapped custom dumps and plain XYZ."""
 
 from dataclasses import dataclass
+from bisect import bisect_left
 from itertools import product
 from math import cos, floor, isfinite, sin
 from pathlib import Path
@@ -132,6 +133,14 @@ class Trajectory:
 
     def __len__(self):
         return len(self.offsets)
+
+    def nearest_index(self, step):
+        index = bisect_left(self.steps, step)
+        if index == len(self.steps):
+            return index-1
+        if index and step-self.steps[index-1] <= self.steps[index]-step:
+            return index-1
+        return index
 
     def __getitem__(self, index):
         with self.path.open("rb") as stream:

@@ -12,6 +12,38 @@ from unittest import TestCase, skipUnless
 @skipUnless(importlib.util.find_spec("tkinter") is not None and
             (os.environ.get("DISPLAY") or os.name == "nt"), "requires Tk and a desktop display")
 class Desktop(TestCase):
+    def test_comparison_distinguishes_replicas_from_mixed_conditions(self):
+        import tkinter as tk
+        from matterweave_gui.app import App
+        root = tk.Tk()
+        self.addCleanup(lambda: root.destroy() if root.winfo_exists() else None)
+        app = App(root)
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            records = []
+            for replica, value in enumerate((1., 3.)):
+                data = folder/str(replica)
+                data.mkdir()
+                (data/"energies.csv").write_text("step,total,temperature\n"+"".join(f"{i},0,{value}\n" for i in range(4)))
+                records.append(dict(name=f"replica-{replica}", family="temperature", status="completed", dt=.1,
+                                    replica=replica, target=1.6, initial_temperature=.2,
+                                    metrics=dict(mean_temperature=value), result_directory=str(replica)))
+            summary = folder/"summary.json"
+            summary.write_text(json.dumps(dict(protocol_sha256="fixed-plan", failed=0, cases=records, limitations="Test controls.")))
+            app.load_study(summary)
+            app.study_table.selection_set(("0", "1"))
+            app.compare_selected()
+            self.assertIn("Replica mean 2", app.comparison_caption.get())
+            self.assertIn("independent replicas", app.comparison_caption.get())
+            self.assertEqual(len(app.comparison_plot.series), 2)
+            app.study_records["1"]["target"] = 2.
+            app.compare_selected()
+            self.assertIn("No replica interval", app.comparison_caption.get())
+            app.study_records["1"]["target"] = 1.6
+            app.study_records["1"]["replica"] = 0
+            app.compare_selected()
+            self.assertIn("No replica interval", app.comparison_caption.get())
+
     def test_load_run_plot_and_close(self):
         import tkinter as tk
         from matterweave_gui.app import App
@@ -41,6 +73,14 @@ class Desktop(TestCase):
             app.playback.position.set(1)
             app.playback.draw()
             self.assertIn("step 10", app.playback.caption.get())
+            self.assertIn("observed step 10", app.cursor_caption.get())
+            self.assertEqual(app.plots[0].cursor, 10)
+            app.select_step(1)
+            self.assertEqual(app.playback.position.get(), 0)
+            self.assertIn("observed step 0", app.cursor_caption.get())
+            app.block_steps.set("5")
+            app.analyze()
+            self.assertIn("complete time blocks", app.statistics_caption.get())
             self.assertTrue(app.playback.canvas.find_all())
             app.load_result(app.last_output)
             self.assertEqual(app.playback.position.get(), 0)

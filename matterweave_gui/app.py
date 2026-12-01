@@ -1,6 +1,7 @@
 """Tk desktop controls and plots, with no third-party plotting dependency."""
 
 from datetime import datetime
+import csv
 import json
 from math import isfinite
 from pathlib import Path
@@ -12,7 +13,7 @@ from tkinter import filedialog, messagebox, ttk
 
 from .session import Samples, Session, has_arrays, inspect_input
 from .playback import Playback
-from .results import load_samples
+from .results import Measurements, replica_summary
 
 BG = "#f3f5f7"
 INK = "#172b3a"
@@ -24,26 +25,49 @@ class Plot(tk.Canvas):
     def __init__(self, parent, title, key, color):
         super().__init__(parent, background="white", highlightthickness=0, height=220)
         self.title, self.key, self.color = title, key, color
+        self.base_title = title
         self.rows = ()
+        self.series = None
+        self.cursor = None
+        self.on_select = None
+        self.bounds = None
         self.bind("<Configure>", lambda event: self.redraw())
+        self.bind("<Button-1>", self.select)
 
     def update_rows(self, rows):
         self.rows = tuple(rows)
+        self.series = None
         self.redraw()
+
+    def update_series(self, series):
+        self.series = series
+        self.redraw()
+
+    def select(self, event):
+        if self.bounds is not None and self.on_select is not None:
+            left, right, lower, upper = self.bounds
+            fraction = min(1., max(0., (event.x-left)/max(right-left, 1)))
+            self.on_select(lower+fraction*(upper-lower))
 
     def redraw(self):
         self.delete("all")
+        self.bounds = None
         width, height = self.winfo_width(), self.winfo_height()
         self.create_text(18, 20, text=self.title, anchor="w", fill=INK, font=("TkDefaultFont", 11, "bold"))
         left, top, right, bottom = 66, 53, width-20, height-35
+        if self.series:
+            top += 15*((len(self.series)+1)//2)
         if right <= left or bottom <= top:
             return
-        points = [(r["step"], r[self.key]) for r in self.rows
-                  if self.key in r and isfinite(r[self.key])]
+        series = self.series or [("", self.rows, self.color)]
+        curves = [(name, [(r["step"], r[self.key]) for r in rows if self.key in r and isfinite(r[self.key])], color)
+                  for name, rows, color in series]
+        points = [point for _, values, _ in curves for point in values]
         if not points:
             self.create_text(width/2, height/2, text="Waiting for simulation data", fill=MUTED)
             return
-        xmin, xmax = points[0][0], points[-1][0]
+        xmin, xmax = min(p[0] for p in points), max(p[0] for p in points)
+        self.bounds = left, right, xmin, xmax
         ymin, ymax = min(p[1] for p in points), max(p[1] for p in points)
         padding = max((ymax-ymin)*.08, abs(ymin)*.01, 1e-8)
         ymin, ymax = ymin-padding, ymax+padding
@@ -54,17 +78,25 @@ class Plot(tk.Canvas):
             self.create_text(left-9, y, text=f"{value:.4g}", anchor="e", fill=MUTED, font=("TkDefaultFont", 9))
         for step, anchor, x in ((xmin, "w", left), (xmax, "e", right)):
             self.create_text(x, bottom+15, text=f"{int(step)}", anchor=anchor, fill=MUTED, font=("TkDefaultFont", 9))
-        coords = []
-        for x, y in points:
-            coords.extend((left+(right-left)*(x-xmin)/max(xmax-xmin, 1),
-                           bottom-(bottom-top)*(y-ymin)/(ymax-ymin)))
-        if len(coords) >= 4:
-            self.create_line(*coords, fill=self.color, width=2)
-        else:
-            x, y = coords
-            self.create_oval(x-2, y-2, x+2, y+2, fill=self.color, outline="")
-        self.create_text(right, 21, text=f"{points[-1][1]:.6g}", anchor="e", fill=self.color,
-                         font=("TkDefaultFont", 12, "bold"))
+        for index, (name, values, color) in enumerate(curves):
+            coords = []
+            for x, y in values:
+                coords.extend((left+(right-left)*(x-xmin)/max(xmax-xmin, 1),
+                               bottom-(bottom-top)*(y-ymin)/(ymax-ymin)))
+            if len(coords) >= 4:
+                self.create_line(*coords, fill=color, width=2)
+            elif coords:
+                x, y = coords
+                self.create_oval(x-2, y-2, x+2, y+2, fill=color, outline="")
+            if self.series:
+                self.create_text(left+(index%2)*(right-left)/2, 45+(index//2)*15, text=name[:40],
+                                 anchor="w", fill=color, font=("TkDefaultFont", 9))
+        if self.cursor is not None and xmin <= self.cursor <= xmax:
+            x = left+(right-left)*(self.cursor-xmin)/max(xmax-xmin, 1)
+            self.create_line(x, top, x, bottom, fill=INK, dash=(3, 3), tags="cursor")
+        if not self.series:
+            self.create_text(right, 21, text=f"{points[-1][1]:.6g}", anchor="e", fill=self.color,
+                             font=("TkDefaultFont", 12, "bold"))
 
 
 class App:
@@ -74,6 +106,15 @@ class App:
         self.running = self.closing = False
         self.export_thread = None
         self.export_events = Queue()
+        self.measurements = None
+        self.cursor_step = None
+        self.study_protocol = None
+        self.observable = tk.StringVar(value="temperature")
+        self.discard = tk.StringVar(value="0")
+        self.analysis_end = tk.StringVar()
+        self.block_steps = tk.StringVar(value="100")
+        self.cursor_caption = tk.StringVar(value="Click a saved plot or scrub the trajectory to select recorded measurements.")
+        self.statistics_caption = tk.StringVar(value="Select an observable and analysis interval. Means include equilibration unless you exclude it.")
         self.source = tk.StringVar()
         self.mode = tk.StringVar(value="Run file")
         self.steps = tk.StringVar()
@@ -160,6 +201,7 @@ class App:
         measurements = ttk.Frame(self.tabs, padding=12)
         self.tabs.add(measurements, text="Measurements")
         self.playback = Playback(self.tabs)
+        self.playback.on_frame = self.frame_selected
         self.tabs.add(self.playback, text="Particle trajectory")
         study = ttk.Frame(self.tabs, padding=12)
         self.tabs.add(study, text="Experiments")
@@ -180,9 +222,31 @@ class App:
         scroll.pack(side="right", fill="y")
         self.study_table.pack(fill="both", expand=True)
         ttk.Button(study, text="Open selected run", command=self.open_study_run).pack(anchor="w", pady=10)
+        ttk.Button(study, text="Compare selected replicas (2-8)", command=self.compare_selected).pack(anchor="w", pady=(0, 8))
+        comparison = ttk.Frame(self.tabs, padding=12)
+        self.tabs.add(comparison, text="Replica comparison")
+        self.comparison_plot = Plot(comparison, "Replica measurements", "temperature", ACCENT)
+        self.comparison_plot.pack(fill="both", expand=True)
+        self.comparison_caption = tk.StringVar(value="Select 2-8 runs in the Experiments table. The Measurements observable sets the comparison.")
+        ttk.Label(comparison, textvariable=self.comparison_caption, wraplength=720).pack(anchor="w", pady=10)
         ttk.Label(measurements, text="Live measurements", font=("TkDefaultFont", 16, "bold")).pack(anchor="w")
-        ttk.Label(measurements, text="Temperature follows the engine's active degrees of freedom. Units follow the input model.",
+        ttk.Label(measurements, text="Input-model units. Click a plot to select its nearest recorded trajectory frame.",
                   foreground=MUTED).pack(anchor="w", pady=(6, 15))
+        analysis = ttk.Frame(measurements)
+        analysis.pack(fill="x", pady=(0, 6))
+        ttk.Combobox(analysis, textvariable=self.observable, values=("temperature", "pressure", "total", "potential"),
+                     state="readonly", width=12).grid(row=0, column=0, padx=(0, 8))
+        for column, (label, variable) in enumerate((("Discard before", self.discard), ("End (exclusive)", self.analysis_end),
+                                                  ("Block steps", self.block_steps)), 1):
+            box = ttk.Frame(analysis)
+            box.grid(row=0, column=column, padx=(0, 8))
+            ttk.Label(box, text=label, font=("TkDefaultFont", 8)).pack(anchor="w")
+            ttk.Entry(box, textvariable=variable, width=10).pack()
+        ttk.Button(analysis, text="Analyze", command=self.analyze).grid(row=0, column=4)
+        ttk.Label(measurements, textvariable=self.cursor_caption, wraplength=720,
+                  font=("TkDefaultFont", 9)).pack(anchor="w", pady=4)
+        ttk.Label(measurements, textvariable=self.statistics_caption, wraplength=720,
+                  font=("TkDefaultFont", 9), foreground=MUTED).pack(anchor="w", pady=(0, 8))
         grid = ttk.Frame(measurements)
         grid.pack(fill="both", expand=True)
         for i in range(2):
@@ -197,6 +261,7 @@ class App:
             plot.grid(row=i//2, column=i%2, sticky="nsew", padx=(0, 10) if i%2 == 0 else 0,
                       pady=(0, 10) if i < 2 else 0)
             self.plots.append(plot)
+            plot.on_select = self.select_step
         ttk.Label(root, textvariable=self.status, padding=(24, 12), wraplength=1120).pack(fill="x")
         root.protocol("WM_DELETE_WINDOW", self.close)
         root.after(50, self.poll)
@@ -264,6 +329,13 @@ class App:
             messagebox.showerror("Simulation could not start", str(exc))
             return
         self.samples = Samples()
+        self.measurements = None
+        self.cursor_step = None
+        self.cursor_caption.set("Live measurements; recorded-frame selection is available when this run finishes.")
+        self.statistics_caption.set("Full saved-run analysis is available when this run finishes.")
+        for plot in self.plots:
+            plot.cursor = None
+            plot.title = plot.base_title
         self.playback.clear()
         self.export_button.configure(state="disabled")
         self.set_running(True)
@@ -310,11 +382,17 @@ class App:
                 result = f"RMS energy/N: {metrics['rms_energy_displacement_per_particle']:.5g}"
             elif record["family"] == "temperature":
                 result = f"Mean T: {metrics['mean_temperature']:.5g}; target: {record['target']}"
-            else:
+            elif "mean_coordination" in metrics:
                 result = f"Coordination: {metrics['mean_coordination']:.5g}"
+            elif record.get("primary_metric", {}).get("value") is not None:
+                primary = record["primary_metric"]
+                result = f"{primary['label']}: {primary['value']:.5g} {primary.get('unit', '')}"
+            else:
+                result = "Recorded results available"
             display.append((record, result))
         self.study_table.delete(*self.study_table.get_children())
         self.study_folder = path.parent
+        self.study_protocol = summary.get("protocol_sha256")
         self.study_records = {}
         for index, (record, result) in enumerate(display):
             key = str(index)
@@ -330,12 +408,21 @@ class App:
         folder = self.study_folder/record["result_directory"]
         try:
             self.load_result(folder)
+            window = record.get("analysis_window", {})
+            if window:
+                self.discard.set(str(window.get("discard_step", 0)))
+                self.analysis_end.set(str(window.get("end_step", "")))
+                self.block_steps.set(str(window.get("block_steps", 100)))
+                self.analyze()
             self.tabs.select(self.playback)
         except (OSError, ValueError, KeyError) as exc:
             messagebox.showerror("Recorded run unavailable", "This summary needs its recorded run directory. "+str(exc))
 
     def load_result(self, folder):
-        samples = load_samples(folder/"energies.csv")
+        measurements = Measurements(folder/"energies.csv")
+        samples = measurements.sample()
+        self.measurements = measurements
+        self.cursor_step = None
         self.samples = samples
         self.last_output = folder
         for plot in self.plots:
@@ -343,6 +430,17 @@ class App:
         self.playback.clear()
         self.export_button.configure(state="disabled")
         metadata = json.loads((folder/"run.json").read_text()) if (folder/"run.json").exists() else {}
+        units = metadata.get("units", {})
+        for plot in self.plots:
+            unit = units.get(plot.key, "") if isinstance(units, dict) else str(units)
+            title = metadata.get("observables", {}).get(plot.key, plot.base_title)
+            plot.title = title+(f" ({unit})" if unit else "")
+            plot.cursor = None
+            plot.redraw()
+        self.discard.set(str(measurements.first_step))
+        self.analysis_end.set("")
+        self.block_steps.set(str(max(1, (measurements.last_step-measurements.first_step)//8)))
+        self.statistics_caption.set("Means include equilibration unless you exclude it. End is exclusive; a blank end includes the last observation.")
         self.status.set(f"Saved measurements: {folder}")
         if metadata.get("status") == "failed":
             self.status.set(f"Failed run: measurements retained; inspect run.log in {folder}")
@@ -353,6 +451,82 @@ class App:
                 self.playback.load(path, dt=metadata.get("dt"))
                 self.export_button.configure(state="normal")
                 break
+
+    def frame_selected(self, step):
+        if self.measurements is None or self.cursor_step == step:
+            return
+        row = self.measurements.at_step(step)
+        self.cursor_step = step
+        for plot in self.plots:
+            plot.cursor = step
+            plot.redraw()
+        values = " | ".join(f"{key}={row[key]:.6g}" for key in ("temperature", "pressure", "total") if key in row)
+        self.cursor_caption.set(f"Frame/selection step {step:g} | observed step {row['step']} | {values}")
+
+    def select_step(self, step):
+        if self.measurements is None:
+            return
+        if self.playback.trajectory is not None:
+            self.playback.seek_step(step)
+        else:
+            self.frame_selected(step)
+
+    def analysis_settings(self):
+        return dict(discard_step=int(self.discard.get()),
+                    end_step=int(self.analysis_end.get()) if self.analysis_end.get().strip() else None,
+                    block_steps=int(self.block_steps.get()))
+
+    def analyze(self):
+        if self.measurements is None:
+            self.statistics_caption.set("Full saved-run analysis is available after the run finishes.")
+            return
+        try:
+            result = self.measurements.statistics(self.observable.get(), **self.analysis_settings())
+            text = f"Mean {result['mean']:.6g} | {result['observations']} observations | {result['blocks']} complete time blocks. "
+            if result["block_standard_error"] is not None:
+                text += f"SE of block means {result['block_standard_error']:.4g} (assumes independent blocks; dependence untested)."
+            else:
+                text += "Block uncertainty unavailable: need regular observations and at least two complete blocks."
+            self.statistics_caption.set(text)
+        except (ValueError, OSError, csv.Error) as exc:
+            self.statistics_caption.set(str(exc))
+
+    def compare_selected(self):
+        selected = self.study_table.selection()
+        if self.running or not 2 <= len(selected) <= 8:
+            self.status.set("Select 2-8 saved runs while no simulation is running.")
+            return
+        palette = (ACCENT, "#466bc1", "#be7442", "#8359a0", "#77962f", "#bb5261", "#3c9099", "#837448")
+        series, means, records, intervals = [], [], [], []
+        key = self.observable.get()
+        try:
+            for index, item in enumerate(selected):
+                record = self.study_records[item]
+                if record["status"] != "completed":
+                    raise ValueError("failed runs remain listed; select completed runs for a comparison")
+                data = Measurements(self.study_folder/record["result_directory"]/"energies.csv")
+                window = record.get("analysis_window") or self.analysis_settings()
+                statistic = data.statistics(key, **window)
+                intervals.append((statistic["discard_step"], statistic["end_step"]))
+                means.append(statistic["mean"])
+                records.append(record)
+                series.append((record["name"], tuple(data.sample().rows), palette[index]))
+            fields = ("family", "model", "dt", "initial_temperature", "target", "activation", "particles", "ensemble")
+            conditions = {tuple(record.get(field) for field in fields) for record in records}
+            identifiers = [record.get("replica") for record in records]
+            caption = "Individual observation-weighted means: "+", ".join(f"{value:.6g}" for value in means)+". "
+            if self.study_protocol and len(conditions) == 1 and len(set(intervals)) == 1 and None not in identifiers and len(set(identifiers)) == len(records):
+                result = replica_summary(means)
+                caption += f"Replica mean {result['mean']:.6g}; approximate 95% Student interval [{result['lower']:.6g}, {result['upper']:.6g}]. Assumes independent replicas; coverage is unverified."
+            else:
+                caption += "No replica interval: mixed/unknown conditions or repeated replica identifiers."
+            self.comparison_plot.key = key
+            self.comparison_plot.title = "Recorded replica comparison: "+key
+            self.comparison_plot.update_series(series)
+            self.comparison_caption.set(caption)
+            self.tabs.select(self.comparison_plot.master)
+        except (OSError, ValueError, KeyError, TypeError, csv.Error) as exc:
+            self.status.set("Comparison could not open: "+str(exc))
 
     def export_video(self):
         if self.playback.trajectory is None or (self.export_thread and self.export_thread.is_alive()):

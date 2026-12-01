@@ -1,22 +1,150 @@
 """Read saved measurements with a bounded, full-run display sample."""
 
 import csv
+from bisect import bisect_right
+from math import isfinite, sqrt
 from pathlib import Path
+from statistics import mean, stdev
 
 from .media import selected_indices
 from .session import Samples
 
 
-def load_samples(path, limit=1200):
-    path = Path(path)
-    with path.open(newline="") as stream:
-        count = sum(1 for _ in csv.DictReader(stream))
-    if not count:
-        raise ValueError("result has no measurements")
-    indices = set(selected_indices(count, limit))
-    samples = Samples(limit=limit)
-    with path.open(newline="") as stream:
-        for index, row in enumerate(csv.DictReader(stream)):
+def _numeric(row):
+    values = {key: float(value) for key, value in row.items()
+              if key != "stage" and key is not None and value not in (None, "")}
+    if not all(map(isfinite, values.values())):
+        raise ValueError("measurements contain a nonfinite value")
+    values["step"] = int(row["step"])
+    if row.get("stage"):
+        values["stage"] = row["stage"]
+    return values
+
+
+class Measurements:
+    """Sparse CSV index: exact cursor values without retaining every row."""
+
+    def __init__(self, path):
+        self.path = Path(path)
+        self.anchors, self.offsets = [], []
+        self.count, self.first_step, self.last_step = 0, None, None
+        self.cadence = None
+        regular = True
+        with self.path.open(newline="", encoding="utf-8") as stream:
+            reader = csv.DictReader(iter(stream.readline, ""))
+            self.fields = reader.fieldnames
+            if not self.fields or not {"step", "total"}.issubset(self.fields):
+                raise ValueError("result needs step and total energy columns")
+            while True:
+                offset = stream.tell()
+                try:
+                    row = next(reader)
+                except StopIteration:
+                    break
+                step = int(row["step"])
+                if self.last_step is not None:
+                    if step < self.last_step:
+                        raise ValueError("measurement steps must not decrease")
+                    gap = step-self.last_step
+                    if self.cadence is None:
+                        self.cadence = gap
+                    elif self.cadence != gap:
+                        regular = False
+                    if gap == 0:
+                        regular = False
+                if self.count % 256 == 0:
+                    self.anchors.append(step)
+                    self.offsets.append(offset)
+                if self.first_step is None:
+                    self.first_step = step
+                self.last_step = step
+                self.count += 1
+        if not self.count:
+            raise ValueError("result has no measurements")
+        self.regular = regular and bool(self.cadence)
+
+    def rows(self):
+        with self.path.open(newline="", encoding="utf-8") as stream:
+            yield from csv.DictReader(stream)
+
+    def sample(self, limit=1200):
+        indices = set(selected_indices(self.count, limit))
+        samples = Samples(limit=limit)
+        for index, row in enumerate(self.rows()):
             if index in indices:
                 samples.add(row)
-    return samples
+        return samples
+
+    def at_step(self, step):
+        anchor = max(0, bisect_right(self.anchors, step)-1)
+        before = None
+        with self.path.open(newline="", encoding="utf-8") as stream:
+            stream.seek(self.offsets[anchor])
+            reader = csv.DictReader(iter(stream.readline, ""), fieldnames=self.fields)
+            for raw in reader:
+                current = _numeric(raw)
+                if current["step"] > step:
+                    if before is None or current["step"]-step < step-before["step"]:
+                        return current
+                    return before
+                before = current
+        return before
+
+    def statistics(self, key, *, discard_step=0, end_step=None, block_steps=None):
+        if key not in self.fields or key == "stage":
+            raise ValueError("choose a numeric measurement present in this run")
+        end = self.last_step+max(self.cadence or 1, 1) if end_step is None else end_step
+        if end <= discard_step or block_steps is not None and block_steps < 1:
+            raise ValueError("analysis needs an increasing step interval and positive block length")
+        if block_steps and (end-discard_step)/block_steps > 10000:
+            raise ValueError("choose a longer block length (at most 10,000 blocks)")
+        count, average, m2 = 0, 0., 0.
+        blocks = {}
+        for raw in self.rows():
+            step = int(raw["step"])
+            if not discard_step <= step < end or raw.get(key) in (None, ""):
+                continue
+            value = float(raw[key])
+            if not isfinite(value):
+                raise ValueError("measurements contain a nonfinite value")
+            count += 1
+            difference = value-average
+            average += difference/count
+            m2 += difference*(value-average)
+            if block_steps:
+                index = (step-discard_step)//block_steps
+                center, size = blocks.get(index, (0., 0))
+                blocks[index] = center+(value-center)/(size+1), size+1
+        if not count:
+            raise ValueError("the selected interval has no observations")
+        if not isfinite(average) or not isfinite(m2):
+            raise ValueError("observations exceed the analysis numerical range")
+        coverage = min(end, self.last_step+max(self.cadence or 1, 1))
+        complete = [center for index, (center, size) in sorted(blocks.items())
+                    if discard_step+(index+1)*block_steps <= coverage] if block_steps else []
+        if not all(map(isfinite, complete)):
+            raise ValueError("block means exceed the analysis numerical range")
+        return dict(mean=average, observations=count, sample_sd=sqrt(max(0., m2/(count-1))) if count > 1 else None,
+                    block_means=complete, blocks=len(complete), regular_observations=self.regular,
+                    block_standard_error=stdev(complete)/sqrt(len(complete)) if len(complete) >= 2 and self.regular else None,
+                    discard_step=discard_step, end_step=end)
+
+
+def replica_summary(values):
+    """Pointwise Student interval across independently identified replicas."""
+    values = list(map(float, values))
+    if len(values) < 2 or not all(map(isfinite, values)):
+        raise ValueError("at least two finite replica means are needed")
+    critical = (12.706205, 4.302653, 3.182446, 2.776445, 2.570582, 2.446912, 2.364624,
+                2.306004, 2.262157, 2.228139, 2.200985, 2.178813, 2.160369, 2.144787,
+                2.131450, 2.119905, 2.109816, 2.100922, 2.093024, 2.085963, 2.079614,
+                2.073873, 2.068658, 2.063899, 2.059539, 2.055529, 2.051831, 2.048407,
+                2.045230, 2.042272)
+    degrees = min(len(values)-1, 30)
+    center = mean(values)
+    half = critical[degrees-1]*stdev(values)/sqrt(len(values))
+    return dict(mean=center, lower=center-half, upper=center+half, replicas=len(values), degrees=degrees)
+
+
+def load_samples(path, limit=1200):
+    return Measurements(path).sample(limit)

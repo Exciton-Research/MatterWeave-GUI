@@ -1,0 +1,65 @@
+# Inspecting saved runs and independent replicas
+
+The plot and particle view share a selected step. Clicking a plot chooses the
+nearest recorded trajectory frame; scrubbing the trajectory moves the plot
+cursors. The measurement caption reports the actual scalar-observation step.
+When a scalar observation and a coordinate frame have different recording
+intervals, the closest recorded observation is used, with ties choosing the
+earlier step. No physical values are interpolated. Repeated CSV steps use the
+last reported observation at that step.
+
+Plots retain at most 1,200 uniformly selected rows, including both endpoints.
+Cursor values use the complete CSV. Its index stores one file position per
+256 records, so cursor lookup does not retain every measurement in memory.
+Quoted stage names and multiline CSV fields are supported. Loading a large
+file still requires a complete scan and can briefly block the window.
+
+## Excluding equilibration and examining time blocks
+
+Choose temperature, pressure, total energy or potential energy. **Discard
+before** includes observations at that step or later. **End** is exclusive;
+leaving it blank includes the final observation. The default includes the
+whole run and is descriptive, rather than an equilibration decision. Study
+records can supply their declared analysis interval when opened through the
+Experiments tab.
+
+Means weight each recorded observation equally. Irregular recording intervals
+therefore do not imply a physical-time-weighted mean. The block length is in
+integration steps; blocks begin at the discard step. Incomplete final blocks
+are excluded from the block analysis but their observations still contribute
+to the selected-interval mean. At most 10,000 blocks can be requested.
+
+The block standard error is the sample standard deviation of complete block
+means divided by the square root of their count. It is available only with
+regular observations and at least two complete blocks. It assumes independent
+blocks; that assumption is explicitly untested. Vary the block duration and
+inspect slow modes before interpreting it. The application does not certify
+equilibration or calculate a confidence interval by treating every frame as
+independent.
+
+## Comparing replicas
+
+Select 2-8 entries in the Experiments table and choose **Compare selected
+replicas**. The observable selected in Measurements determines the displayed
+curves. Each run's mean uses its study-specified analysis window, when provided,
+or the current analysis controls. Displayed curves include the complete run
+range so that early behavior remains visible.
+
+An aggregated interval requires an identified protocol, matching model,
+ensemble, timestep, initial temperature, target, activation, particle count
+and actual analysis bounds, plus distinct replica identifiers. Mixed conditions
+or repeated identifiers produce individual curves and means without an
+aggregated interval. Protocol and replica labels describe the study design;
+they cannot prove that random streams or physical samples are independent.
+
+The reported pointwise interval is the mean of independent run means plus or
+minus the 97.5th-percentile Student critical value times their sample standard
+error. Up to 30 degrees of freedom use tabulated critical values; larger groups
+use the conservative 30-degree value. The interface currently compares at most
+eight runs. Correlated frames, time blocks and replayed trajectories are not
+additional independent replicas. Interval coverage and absence of sampling
+bias remain unverified.
+
+Units and custom observable titles can be supplied by `run.json`. For static
+material scans, a record should explicitly identify configuration indices and
+units rather than presenting them as elapsed molecular-dynamics time.

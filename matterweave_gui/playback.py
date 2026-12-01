@@ -13,6 +13,7 @@ class Playback(ttk.Frame):
         self.trajectory = None
         self.playing = False
         self.timer = None
+        self.on_frame = None
         self.yaw, self.pitch = .6, .4
         self.position = tk.DoubleVar(value=0)
         self.caption = tk.StringVar(value="Run a simulation or open a saved result to see recorded particles.")
@@ -70,6 +71,13 @@ class Playback(ttk.Frame):
         if self.dt is not None:
             text += f" | t = {frame.step*self.dt:.5g} (input units)"
         self.caption.set(text)
+        if self.on_frame is not None:
+            self.on_frame(frame.step)
+
+    def seek_step(self, step):
+        if self.trajectory is not None:
+            self.position.set(self.trajectory.nearest_index(step))
+            self.draw()
 
     def drag_start(self, event):
         self._drag = event.x, event.y
