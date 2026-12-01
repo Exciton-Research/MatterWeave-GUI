@@ -1,0 +1,23 @@
+{
+  "reason": "Scratch filesystem quota; preserve initial outputs and repeat identical inputs.",
+  "cases": [
+    "structure-r1-lambda0.3",
+    "structure-r1-lambda0.4",
+    "structure-r1-lambda1.0",
+    "structure-r2-lambda0.2",
+    "structure-r2-lambda0.3",
+    "structure-r2-lambda0.4",
+    "structure-r2-lambda1.0"
+  ],
+  "input_sha256": {
+    "structure-r1-lambda0.3": "0bfddbb6f0a0e7c7381dc1f63c9cdb8904e99c4809c4ab6524bdff7359d9a07a",
+    "structure-r1-lambda0.4": "299b6ba5c5dfdaf9426fd474d9e30be86f623140a4a88249d7ab5cc620ed1e11",
+    "structure-r1-lambda1.0": "024a98986f87b741d58b875196f0d15576053c207ea13663757d1494e9e340fa",
+    "structure-r2-lambda0.2": "e029be6019e0e7dc3160bfb5ac941eaaee55e2da3b3cccfcaf7266953c5f1ec5",
+    "structure-r2-lambda0.3": "c3058948da252943a0624a797d02d75378707aebfd6fa90276fa3ad333564d59",
+    "structure-r2-lambda0.4": "80077b29013319fd9eeb002515fefb819cd316516c5e2f1157c84fa29a1e7232",
+    "structure-r2-lambda1.0": "830ea26b71d9157b893dabb7718ee2afe2f179b3e4a923b8e92dafbe3429e0b3"
+  },
+  "recovery_sha256": "e0a60cd71d5086fc06f6cfc2bff925d18a16d6633897791026ad23e1bcda41aa",
+  "original_collector_log_sha256": "2e91335f37588b8574646e7120b75e119653e5f76900680fcb86d5dec56a402b"
+}

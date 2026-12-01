@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "purpose": "Classical model-fluid simulation experiments through the desktop session runner; not laboratory measurements or material predictions.",
+  "particles": 108,
+  "seeds": [71001, 71002, 71003, 71004],
+  "ordinary_model": {"epsilon": 1.0, "sigma": 1.0, "cutoff": 2.5, "cutoff_mode": "force_shift", "skin": 0.3},
+  "nve": {"replicas": 4, "density": 0.5, "temperature": 1.0, "warmup_time": 5.0, "duration": 4.0, "timesteps": [0.001, 0.002, 0.004, 0.008]},
+  "temperature": {"replicas": 3, "density": 0.5, "initial_temperatures": [0.2, 3.0], "targets": [0.8, 1.6], "dt": 0.002, "duration": 20.0, "discard_time": 5.0, "damp": 0.5},
+  "restart": {"replicas": 4, "density": 0.5, "temperature": 1.0, "dt": 0.002, "steps": 1000, "split": 400, "ensembles": ["nve", "langevin"], "damp": 0.5},
+  "structure": {"replicas": 3, "density": 0.2, "temperature": 1.5, "activations": [0.2, 0.3, 0.4, 1.0], "dt": 0.002, "duration": 20.0, "discard_time": 5.0, "damp": 0.5, "softness": 0.5, "exponent": 2.0, "cutoff": 2.5, "cutoff_mode": "force_shift", "bins": 50, "coordination_radius": 1.0},
+  "record_every": 100,
+  "analysis": "Retain all 48 cases, including failures. NVE: maximum and RMS total-energy displacement per particle from initial energy, equal physical duration and shared warmed state per replica. Temperature: per-replica mean after discard. Restart: all NPZ arrays and metadata compared exactly in one environment. Structure: pair RDF with finite-N shell normalization and coordination from recorded post-discard frames. Report per-replica results; do not treat correlated frames as independent replicas.",
+  "limitations": "Short fixed-density model-fluid runs. No calibrated confidence coverage, equilibration guarantee, bulk extrapolation, material accuracy or performance comparison. Videos show actual saved particle centers at display fps, without interpolation. Record source and protocol hashes before collection."
+}
