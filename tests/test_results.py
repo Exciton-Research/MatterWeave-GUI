@@ -20,6 +20,10 @@ class Results(TestCase):
         for wrong in ([('a',3.),('a',4.),('c',102.)],[('a',3.),('b',12.)],[(None,3.),('b',12.),('c',102.)]):
             with self.assertRaises(ValueError):paired_summary(a,wrong)
         with self.assertRaises(ValueError):replica_summary([-1e308,1e308])
+        for magnitude in (1e200,1e-200):
+            r=replica_summary([-magnitude,magnitude])
+            self.assertAlmostEqual(r['upper']/magnitude,12.706205,places=12)
+            self.assertAlmostEqual(r['lower']/magnitude,-12.706205,places=12)
 
     def setUp(self):
         temporary = TemporaryDirectory()

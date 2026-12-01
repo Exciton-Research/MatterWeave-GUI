@@ -150,7 +150,9 @@ def replica_summary(values):
                 2.045230, 2.042272)
     degrees = min(len(values)-1, 30)
     center = mean(values)
-    half = critical[degrees-1]*stdev(values)/sqrt(len(values))
+    scale = max(map(abs,values))
+    # Scaling avoids variance overflow and underflow on older Python versions.
+    half = (critical[degrees-1]*stdev(v/scale for v in values)/sqrt(len(values)))*scale if scale else 0.
     if not all(map(isfinite,(center,half,center-half,center+half))):
         raise ValueError("replica interval exceeds the finite numeric range")
     return dict(mean=center, lower=center-half, upper=center+half, replicas=len(values), degrees=degrees)

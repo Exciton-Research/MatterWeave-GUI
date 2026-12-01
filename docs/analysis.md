@@ -63,7 +63,7 @@ they cannot prove that random streams or physical samples are independent.
 The reported pointwise interval is the mean of independent run means plus or
 minus the 97.5th-percentile Student critical value times their sample standard
 error. Up to 30 degrees of freedom use tabulated critical values; larger groups
-use the conservative 30-degree value. The interface currently compares at most
+use the conservative 30-degree value. The independent-replica comparison accepts at most
 eight runs. Correlated frames, time blocks and replayed trajectories are not
 additional independent replicas. Interval coverage and absence of sampling
 bias remain unverified.
