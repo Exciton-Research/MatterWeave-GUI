@@ -91,9 +91,11 @@ class Trajectories(TestCase):
         import imageio_ffmpeg
         self.path.write_text(dump()+dump(20, "1 1 3 4 5\n2 2 6 7 8\n"))
         output = self.folder/"movie.mp4"
-        receipt = export_movie(self.path, output, fps=12, dt=.002)
+        receipt = export_movie(self.path, output, fps=12, dt=.002, time_unit="ps", title="Copper recording")
         self.assertEqual(receipt["steps"], [0, 20])
         self.assertFalse(receipt["interpolation"])
+        self.assertEqual(receipt["time_unit"], "ps")
+        self.assertEqual(receipt["title"], "Copper recording")
         self.assertEqual(json.loads(output.with_suffix(".mp4.json").read_text()), receipt)
         decoded = subprocess.check_output([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", str(output),
                                            "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])

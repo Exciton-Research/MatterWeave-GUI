@@ -71,3 +71,29 @@ bias remain unverified.
 Units and custom observable titles can be supplied by `run.json`. For static
 material scans, a record should explicitly identify configuration indices and
 units rather than presenting them as elapsed molecular-dynamics time.
+
+## Material measurements and physical time
+
+Every numeric CSV observable is available in the analysis selector, including
+lattice parameter, volume and individual pressure-tensor components. Selecting
+an additional observable replaces the lower-right potential-energy plot with
+that quantity. Declared units appear in its title and in the selected mean.
+
+With a positive constant `dt` and an explicit `time_unit` in `run.json`, plot
+axes show physical time. Cursor selection, discard/end bounds and block lengths
+still use the original integration steps. Clicking time 4 ps at dt=0.002 ps
+therefore selects recorded step 2000 without interpolating measurements.
+Playback captions and exported video receipts carry the same declared time
+unit. Metadata supplies labels; it does not convert numeric values.
+After analysis, observations outside its bounds occupy shaded plot regions.
+The unshaded interval identifies the requested selection, not a certified
+equilibrated interval. Comparisons show this selection only when their
+actual analysis bounds match.
+
+Replica aggregation additionally checks `condition_id`, deformation mode and
+strain amount. Opposite strains and different loading modes are paired study
+branches rather than independent replicas of one condition. A shared plot
+rejects observables with different unit labels, including a missing label
+mixed with a declared one. Matching branches from distinct root replicas can
+be compared; stiffness uncertainty must be calculated from whole paired
+root-replica estimates in the study analysis.

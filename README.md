@@ -56,6 +56,10 @@ complete CSV through a sparse file index, rather than from the plotted sample.
 The caption states the observed step when it differs from the selected frame.
 Compressed CSV and native dump/XYZ files can be opened directly. Decompress
 a working copy when seeking repeatedly through a large compressed trajectory.
+The analysis selector also exposes material quantities such as lattice,
+volume and stress components. Saved-run metadata supplies units and physical
+time axes; analysis intervals retain integration-step bounds. See
+`docs/analysis.md` for replica and paired-strain conventions.
 The **Particle trajectory** tab plays the actual saved frames, lets you scrub
 through steps and rotate the view by dragging. New runs record coordinates
 every 20 completed steps, including the initial and final frames. Playback

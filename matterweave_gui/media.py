@@ -21,7 +21,7 @@ def selected_indices(count, limit):
     return [round(i*(count-1)/max(size-1, 1)) for i in range(size)]
 
 
-def render_frame(frame, *, width=960, height=640, yaw=.6, pitch=.4, title="MatterWeave", dt=None):
+def render_frame(frame, *, width=960, height=640, yaw=.6, pitch=.4, title="MatterWeave", dt=None, time_unit="input time units"):
     from PIL import Image, ImageDraw
     canvas = Image.new("RGB", (width, height), "#142633")
     draw = ImageDraw.Draw(canvas)
@@ -33,14 +33,14 @@ def render_frame(frame, *, width=960, height=640, yaw=.6, pitch=.4, title="Matte
     draw.text((24, 20), title[:110], fill="#ffffff")
     caption = f"Step {frame.step} | {len(frame.positions)} particle centers"
     if dt is not None:
-        caption += f" | t = {frame.step*dt:.5g} (input time units)"
+        caption += f" | t = {frame.step*dt:.5g} ({time_unit})"
     draw.text((24, 42), caption, fill="#c3d4de")
     draw.text((24, height-27), "Recorded frames | display radii arbitrary | periodic axes wrapped", fill="#c3d4de")
     return canvas
 
 
 def export_movie(trajectory_path, destination, *, fps=24, max_frames=600, yaw=.6, pitch=.4,
-                 title="MatterWeave", dt=None):
+                 title="MatterWeave", dt=None, time_unit="input time units"):
     """Write an MP4 and a receipt containing every selected source step."""
     import imageio_ffmpeg
     if type(fps) is not int or fps < 1 or type(max_frames) is not int:
@@ -65,7 +65,7 @@ def export_movie(trajectory_path, destination, *, fps=24, max_frames=600, yaw=.6
                                            codec="libx264", pix_fmt_out="yuv420p", ffmpeg_log_level="error")
         writer.send(None)
         for index in indices:
-            frame = render_frame(trajectory[index], yaw=yaw, pitch=pitch, title=title, dt=dt)
+            frame = render_frame(trajectory[index], yaw=yaw, pitch=pitch, title=title, dt=dt, time_unit=time_unit)
             writer.send(frame.tobytes())
         writer.close()
         writer = None
@@ -75,7 +75,7 @@ def export_movie(trajectory_path, destination, *, fps=24, max_frames=600, yaw=.6
                 digest.update(block)
         record = dict(trajectory_sha256=digest.hexdigest(), source_frames=len(trajectory),
                       frame_indices=indices, steps=[trajectory.steps[i] for i in indices], fps=fps,
-                      dt=dt, yaw=yaw, pitch=pitch, title=title, interpolation=False,
+                      dt=dt, time_unit=time_unit, yaw=yaw, pitch=pitch, title=title, interpolation=False,
                       timing="Recorded frames at constant display fps; source step gaps may differ.")
         with receipt.open("x", encoding="ascii") as stream:
             own_receipt = True

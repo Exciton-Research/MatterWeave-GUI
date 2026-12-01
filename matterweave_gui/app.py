@@ -31,6 +31,8 @@ class Plot(tk.Canvas):
         self.cursor = None
         self.on_select = None
         self.bounds = None
+        self.x_scale, self.x_label = 1., "Step"
+        self.analysis_window = None
         self.bind("<Configure>", lambda event: self.redraw())
         self.bind("<Button-1>", self.select)
 
@@ -68,6 +70,13 @@ class Plot(tk.Canvas):
             return
         xmin, xmax = min(p[0] for p in points), max(p[0] for p in points)
         self.bounds = left, right, xmin, xmax
+        if self.analysis_window is not None:
+            discard, end = self.analysis_window
+            for lower, upper in ((xmin, min(xmax, discard)), (max(xmin, end), xmax) if end is not None else (xmax, xmax)):
+                if upper > lower:
+                    a = left+(right-left)*(lower-xmin)/max(xmax-xmin, 1)
+                    b = left+(right-left)*(upper-xmin)/max(xmax-xmin, 1)
+                    self.create_rectangle(a, top, b, bottom, fill="#eef0f3", outline="", tags="excluded")
         ymin, ymax = min(p[1] for p in points), max(p[1] for p in points)
         padding = max((ymax-ymin)*.08, abs(ymin)*.01, 1e-8)
         ymin, ymax = ymin-padding, ymax+padding
@@ -77,7 +86,8 @@ class Plot(tk.Canvas):
             self.create_line(left, y, right, y, fill="#e8edf0")
             self.create_text(left-9, y, text=f"{value:.4g}", anchor="e", fill=MUTED, font=("TkDefaultFont", 9))
         for step, anchor, x in ((xmin, "w", left), (xmax, "e", right)):
-            self.create_text(x, bottom+15, text=f"{int(step)}", anchor=anchor, fill=MUTED, font=("TkDefaultFont", 9))
+            self.create_text(x, bottom+15, text=f"{step*self.x_scale:.5g}", anchor=anchor, fill=MUTED, font=("TkDefaultFont", 9))
+        self.create_text((left+right)/2, bottom+15, text=self.x_label, fill=MUTED, font=("TkDefaultFont", 9))
         for index, (name, values, color) in enumerate(curves):
             coords = []
             for x, y in values:
@@ -235,8 +245,10 @@ class App:
                   foreground=MUTED).pack(anchor="w", pady=(6, 15))
         analysis = ttk.Frame(measurements)
         analysis.pack(fill="x", pady=(0, 6))
-        ttk.Combobox(analysis, textvariable=self.observable, values=("temperature", "pressure", "total", "potential"),
-                     state="readonly", width=12).grid(row=0, column=0, padx=(0, 8))
+        self.observable_box = ttk.Combobox(analysis, textvariable=self.observable,
+                     values=("temperature", "pressure", "total", "potential"), state="readonly", width=18)
+        self.observable_box.grid(row=0, column=0, padx=(0, 8))
+        self.observable_box.bind("<<ComboboxSelected>>", lambda event: self.select_observable())
         for column, (label, variable) in enumerate((("Discard before", self.discard), ("End (exclusive)", self.analysis_end),
                                                   ("Block steps", self.block_steps)), 1):
             box = ttk.Frame(analysis)
@@ -265,7 +277,8 @@ class App:
             plot.on_select = self.select_step
         ttk.Label(root, textvariable=self.status, padding=(24, 12), wraplength=1120).pack(fill="x")
         root.protocol("WM_DELETE_WINDOW", self.close)
-        root.after(50, self.poll)
+        root.bind("<Destroy>", self.destroyed, add="+")
+        self.poll_timer = root.after(50, self.poll)
 
     def _label(self, parent, text):
         ttk.Label(parent, text=text, foreground=MUTED, font=("TkDefaultFont", 9, "bold")).pack(anchor="w", pady=(0, 6))
@@ -331,12 +344,18 @@ class App:
             return
         self.samples = Samples()
         self.measurements = None
+        self.result_metadata = {}
+        self.observable.set("temperature")
+        self.observable_box.configure(values=("temperature", "pressure", "total", "potential"))
         self.cursor_step = None
         self.cursor_caption.set("Live measurements; recorded-frame selection is available when this run finishes.")
         self.statistics_caption.set("Full saved-run analysis is available when this run finishes.")
         for plot in self.plots:
             plot.cursor = None
             plot.title = plot.base_title
+            plot.x_scale, plot.x_label = 1., "Step"
+            plot.analysis_window = None
+        self.plots[-1].key = "potential"
         self.playback.clear()
         self.export_button.configure(state="disabled")
         self.set_running(True)
@@ -429,18 +448,17 @@ class App:
         self.samples = samples
         self.last_output = folder
         for plot in self.plots:
+            plot.analysis_window = None
             plot.update_rows(samples.rows)
         self.playback.clear()
         self.export_button.configure(state="disabled")
         metadata = json.loads((folder/"run.json").read_text()) if (folder/"run.json").exists() else {}
         self.result_metadata = metadata
-        units = metadata.get("units", {})
-        for plot in self.plots:
-            unit = units.get(plot.key, "") if isinstance(units, dict) else str(units)
-            title = metadata.get("observables", {}).get(plot.key, plot.base_title)
-            plot.title = title+(f" ({unit})" if unit else "")
-            plot.cursor = None
-            plot.redraw()
+        available = tuple(key for key in measurements.fields if key not in ("step", "stage"))
+        self.observable_box.configure(values=available)
+        if self.observable.get() not in available:
+            self.observable.set("temperature" if "temperature" in available else "total")
+        self.select_observable(analyze=False)
         self.discard.set(str(measurements.first_step))
         self.analysis_end.set("")
         self.block_steps.set(str(max(1, (measurements.last_step-measurements.first_step)//8)))
@@ -454,11 +472,27 @@ class App:
         for name in ("trajectory.dump", "trajectory.xyz", "trajectory.dump.gz", "trajectory.xyz.gz"):
             path = folder/name
             if path.exists():
-                self.playback.load(path, dt=metadata.get("dt"))
+                self.playback.load(path, dt=metadata.get("dt"), time_unit=metadata.get("time_unit", "input units"))
                 self.export_button.configure(state="normal")
                 break
         else:
             self.playback.caption.set("This saved result includes measurements without particle coordinates.")
+
+    def select_observable(self, analyze=True):
+        selected = self.observable.get()
+        self.plots[-1].key = selected if selected not in ("temperature", "pressure", "total", "potential") else "potential"
+        units = self.result_metadata.get("units", {})
+        dt, time_unit = self.result_metadata.get("dt"), self.result_metadata.get("time_unit")
+        physical_time = type(dt) in (int, float) and isfinite(dt) and dt > 0 and time_unit
+        for plot in self.plots:
+            unit = units.get(plot.key, "") if isinstance(units, dict) else str(units)
+            default = plot.base_title if plot.key in ("temperature", "pressure", "total", "potential") else plot.key.replace("_", " ").capitalize()
+            title = self.result_metadata.get("observables", {}).get(plot.key, default)
+            plot.title = title+(f" ({unit})" if unit else "")
+            plot.x_scale, plot.x_label = (dt, f"Time ({time_unit})") if physical_time else (1., "Step")
+            plot.update_rows(self.samples.rows)
+        if analyze:
+            self.analyze()
 
     def frame_selected(self, step):
         if self.measurements is None or self.cursor_step == step:
@@ -490,10 +524,15 @@ class App:
             return
         try:
             result = self.measurements.statistics(self.observable.get(), **self.analysis_settings())
+            for plot in self.plots:
+                plot.analysis_window = result["discard_step"], result["end_step"]
+                plot.redraw()
             dt = self.result_metadata.get("dt")
             dynamic = type(dt) in (float, int) and isfinite(dt) and dt > 0
             block_label = "time" if dynamic else "index"
-            text = f"Mean {result['mean']:.6g} | {result['observations']} observations | {result['blocks']} complete {block_label} blocks. "
+            units = self.result_metadata.get("units", {})
+            unit = units.get(self.observable.get(), "") if isinstance(units, dict) else str(units)
+            text = f"Mean {result['mean']:.6g} {unit} | {result['observations']} observations | {result['blocks']} complete {block_label} blocks. "
             if not dynamic:
                 text += "Block uncertainty withheld: no constant-timestep dynamic record is declared."
             elif result["block_standard_error"] is not None:
@@ -510,22 +549,30 @@ class App:
             self.status.set("Select 2-8 saved runs while no simulation is running.")
             return
         palette = (ACCENT, "#466bc1", "#be7442", "#8359a0", "#77962f", "#bb5261", "#3c9099", "#837448")
-        series, means, records, intervals = [], [], [], []
+        series, means, records, intervals, axes = [], [], [], [], []
         key = self.observable.get()
         try:
             for index, item in enumerate(selected):
                 record = self.study_records[item]
                 if record["status"] != "completed":
                     raise ValueError("failed runs remain listed; select completed runs for a comparison")
-                data = Measurements(self.study_folder/record["result_directory"]/"energies.csv")
+                folder = self.study_folder/record["result_directory"]
+                data = Measurements(folder/"energies.csv")
+                metadata = json.loads((folder/"run.json").read_text()) if (folder/"run.json").exists() else {}
+                units = metadata.get("units", {})
+                unit = units.get(key, "") if isinstance(units, dict) else str(units)
+                axes.append((metadata.get("dt"), metadata.get("time_unit")))
                 window = record.get("analysis_window") or self.analysis_settings()
                 statistic = data.statistics(key, **window)
                 intervals.append((statistic["discard_step"], statistic["end_step"],
-                                  data.cadence if data.regular else None, statistic["observations"]))
+                                  data.cadence if data.regular else None, statistic["observations"], unit, *axes[-1]))
                 means.append(statistic["mean"])
                 records.append(record)
                 series.append((record["name"], tuple(data.sample().rows), palette[index]))
-            fields = ("family", "model", "dt", "initial_temperature", "target", "activation", "particles", "ensemble")
+            fields = ("family", "model", "dt", "initial_temperature", "target", "activation", "particles", "ensemble",
+                      "condition_id", "mode", "amount")
+            if len({entry[4] for entry in intervals}) != 1:
+                raise ValueError("selected observables have different or unspecified units; choose matching units")
             conditions = {tuple(record.get(field) for field in fields) for record in records}
             identifiers = [record.get("replica") for record in records]
             caption = "Individual observation-weighted means: "+", ".join(f"{value:.6g}" for value in means)+". "
@@ -535,7 +582,12 @@ class App:
             else:
                 caption += "No replica interval: conditions, bounds, cadence or independent replica identifiers do not match."
             self.comparison_plot.key = key
-            self.comparison_plot.title = "Recorded replica comparison: "+key
+            self.comparison_plot.title = "Recorded replica comparison: "+key+(f" ({unit})" if unit else "")
+            dt, time_unit = axes[0]
+            physical_time = len(set(axes)) == 1 and type(dt) in (int, float) and isfinite(dt) and dt > 0 and time_unit
+            self.comparison_plot.x_scale, self.comparison_plot.x_label = (dt, f"Time ({time_unit})") if physical_time else (1., "Step")
+            windows = {(entry[0], entry[1]) for entry in intervals}
+            self.comparison_plot.analysis_window = next(iter(windows)) if len(windows) == 1 else None
             self.comparison_plot.update_series(series)
             self.comparison_caption.set(caption)
             self.tabs.select(self.comparison_plot.master)
@@ -552,11 +604,13 @@ class App:
         source = self.playback.trajectory.path
         yaw, pitch, dt = self.playback.yaw, self.playback.pitch, self.playback.dt
         title = self.result_metadata.get("video_title", self.result_metadata.get("note", "MatterWeave | recorded coordinates"))
+        time_unit = self.result_metadata.get("time_unit", "input time units")
 
         def export():
             try:
                 from .media import export_movie
-                export_movie(source, path, yaw=yaw, pitch=pitch, dt=dt, title=title)
+                export_movie(source, path, yaw=yaw, pitch=pitch, dt=dt, title=title,
+                             time_unit=time_unit)
                 self.export_events.put((True, f"Movie and source-frame receipt saved: {path}"))
             except ImportError:
                 self.export_events.put((False, "Video export requires the optional media extra: pip install 'matterweave-gui[media]'"))
@@ -575,6 +629,7 @@ class App:
         self.status.set("Stopping after a completed step. A NumPy run saves its checkpoint before exiting.")
 
     def poll(self):
+        self.poll_timer = None
         changed = False
         for _ in range(200):
             try:
@@ -608,7 +663,14 @@ class App:
         if self.closing and not self.session.active and not exporting:
             self.root.destroy()
             return
-        self.root.after(50, self.poll)
+        self.poll_timer = self.root.after(50, self.poll)
+
+    def destroyed(self, event):
+        if event.widget is self.root:
+            for timer in (self.poll_timer, self.playback.timer):
+                if timer is not None:
+                    self.root.after_cancel(timer)
+            self.poll_timer = self.playback.timer = None
 
     def close(self):
         if self.export_thread is not None and self.export_thread.is_alive():

@@ -11,6 +11,7 @@ class Playback(ttk.Frame):
     def __init__(self, parent):
         super().__init__(parent)
         self.trajectory = None
+        self.time_unit = "input units"
         self.playing = False
         self.timer = None
         self.on_frame = None
@@ -33,10 +34,11 @@ class Playback(ttk.Frame):
         ttk.Label(self, text="Drag to rotate. Colors identify types/labels; display radii are arbitrary.",
                   foreground="#607180").pack(anchor="w", padx=8, pady=8)
 
-    def load(self, path, dt=None):
+    def load(self, path, dt=None, time_unit="input units"):
         trajectory = Trajectory(path)
         self.clear()
         self.trajectory, self.dt = trajectory, dt
+        self.time_unit = time_unit
         self.scale.configure(to=max(1, len(trajectory)-1))
         self.button.configure(state="normal")
         self.position.set(0)
@@ -69,7 +71,7 @@ class Playback(ttk.Frame):
                                     fill=particle_color(label), outline="#d3eeeb")
         text = f"Frame {index+1}/{len(self.trajectory)} | step {frame.step} | {len(particles)} particle centers"
         if self.dt is not None:
-            text += f" | t = {frame.step*self.dt:.5g} (input units)"
+            text += f" | t = {frame.step*self.dt:.5g} ({self.time_unit})"
         self.caption.set(text)
         if self.on_frame is not None:
             self.on_frame(frame.step)

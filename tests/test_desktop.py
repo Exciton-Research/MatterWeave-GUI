@@ -12,6 +12,41 @@ from unittest import TestCase, skipUnless
 @skipUnless(importlib.util.find_spec("tkinter") is not None and
             (os.environ.get("DISPLAY") or os.name == "nt"), "requires Tk and a desktop display")
 class Desktop(TestCase):
+    def test_material_observables_keep_physical_axes_and_step_selection(self):
+        import tkinter as tk
+        from types import SimpleNamespace
+        from matterweave_gui.app import App
+        root = tk.Tk()
+        self.addCleanup(lambda: root.destroy() if root.winfo_exists() else None)
+        app = App(root)
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder/"energies.csv").write_text("step,total,temperature,pressure,lattice,volume,pxx\n"
+                "0,-3,300,0,3.61,1000,1\n100,-2,310,1,3.62,1010,2\n200,-1,300,0,3.63,1020,3\n")
+            (folder/"run.json").write_text(json.dumps(dict(dt=.002, time_unit="ps", status="completed",
+                units=dict(lattice="angstrom", temperature="K", volume="angstrom^3", pxx="GPa"))))
+            app.load_result(folder)
+            self.assertIn("lattice", app.observable_box["values"])
+            app.observable.set("lattice")
+            app.block_steps.set("100")
+            app.select_observable()
+            root.update()
+            plot = app.plots[-1]
+            self.assertEqual(plot.key, "lattice")
+            self.assertIn("angstrom", plot.title)
+            self.assertEqual(plot.x_label, "Time (ps)")
+            self.assertEqual(plot.x_scale, .002)
+            self.assertIn("Mean 3.62 angstrom", app.statistics_caption.get())
+            app.discard.set("100")
+            app.analysis_end.set("200")
+            app.analyze()
+            self.assertEqual(plot.analysis_window, (100, 200))
+            self.assertTrue(plot.find_withtag("excluded"))
+            left, right, _, _ = plot.bounds
+            plot.select(SimpleNamespace(x=(left+right)/2))
+            self.assertEqual(plot.cursor, 100)
+            self.assertIn("observed step 100", app.cursor_caption.get())
+
     def test_comparison_distinguishes_replicas_from_mixed_conditions(self):
         import tkinter as tk
         from matterweave_gui.app import App
@@ -43,6 +78,15 @@ class Desktop(TestCase):
             app.study_records["1"]["replica"] = 0
             app.compare_selected()
             self.assertIn("No replica interval", app.comparison_caption.get())
+            app.study_records["1"]["replica"] = 1
+            app.study_records["0"]["condition_id"] = "compression"
+            app.study_records["1"]["condition_id"] = "tension"
+            app.compare_selected()
+            self.assertIn("No replica interval", app.comparison_caption.get())
+            (folder/"0/run.json").write_text(json.dumps(dict(units=dict(temperature="K"))))
+            (folder/"1/run.json").write_text(json.dumps(dict(units=dict(temperature="C"))))
+            app.compare_selected()
+            self.assertIn("matching units", app.status.get())
 
     def test_load_run_plot_and_close(self):
         import tkinter as tk
