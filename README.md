@@ -74,6 +74,36 @@ NumPy installed, run it from this checkout using a new output directory:
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python experiments/run.py --out /tmp/mw-experiments --workers 4
 ```
 
+The completed collection is in `experiments/results/model-fluid-48/`: all 48
+case summaries, sampled measurement curves, a scientific figure in PNG/PDF,
+four MP4 videos with source-frame receipts, and four compressed complete runs.
+The NVE energy-displacement measurements follow approximately timestep squared;
+all eight tested NVE/Langevin continuations preserve every checkpoint block.
+Temperature means and replica variation remain explicit, including the cold
+starts toward T=1.6 whose group mean is about 1.628 over this finite run.
+Coordination within one sigma decreases from about 0.678 to 0.082 as activation
+increases from 0.2 to 1.0. These observations apply to the recorded model,
+settings and durations.
+
+Install `experiments/requirements.txt` in the development environment to
+generate plots and videos. Rebuild and independently verify the published
+artifacts using fresh output paths:
+
+```sh
+python experiments/report.py --data /tmp/mw-experiments --out build/report
+python experiments/verify.py experiments/results/model-fluid-48
+```
+
+The verifier checks artifact hashes, decodes every video to count its frames,
+and compares archived final coordinates with checkpoints. The result README
+explains extraction of the four selected runs for desktop playback. All other
+complete raw runs and the quota-interrupted first attempt remain in the ignored
+local `build/local-experiments/mw-gui-model-fluid-48/` directory. Seven cases
+were repeated with identical inputs after moving away from quota-limited
+scratch storage; `recovery.json` preserves the case list and hashes.
+
+![Playback of a recorded model-fluid run](docs/playback.png)
+
 ## Scope and limitations
 
 This desktop operates the installed engine's supported models; it does not
