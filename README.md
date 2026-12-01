@@ -60,6 +60,8 @@ The analysis selector also exposes material quantities such as lattice,
 volume and stress components. Saved-run metadata supplies units and physical
 time axes; analysis intervals retain integration-step bounds. See
 `docs/analysis.md` for replica and paired-strain conventions.
+
+![Four recorded copper replicas with physical units and selected analysis bounds](docs/copper-analysis.png)
 The **Particle trajectory** tab plays the actual saved frames, lets you scrub
 through steps and rotate the view by dragging. New runs record coordinates
 every 20 completed steps, including the initial and final frames. Playback

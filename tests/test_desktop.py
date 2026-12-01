@@ -27,6 +27,7 @@ class Desktop(TestCase):
                 units=dict(lattice="angstrom", temperature="K", volume="angstrom^3", pxx="GPa"))))
             app.load_result(folder)
             self.assertIn("lattice", app.observable_box["values"])
+            self.assertIn("Time: ps", app.summary.get())
             app.observable.set("lattice")
             app.block_steps.set("100")
             app.select_observable()

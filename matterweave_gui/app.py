@@ -132,7 +132,7 @@ class App:
         self.workers = tk.StringVar(value="1")
         self.destination = tk.StringVar(value=str(Path.cwd()/"matterweave-runs"))
         self.status = tk.StringVar(value="Open a run file to begin.")
-        self.summary = tk.StringVar(value="Reduced units\nAll calculations run on your computer.")
+        self.summary = tk.StringVar(value="Units follow the input model.\nAll calculations run on your computer.")
         root.title("MatterWeave | Simulation workspace")
         root.geometry("1180x800")
         root.minsize(980, 680)
@@ -454,6 +454,10 @@ class App:
         self.export_button.configure(state="disabled")
         metadata = json.loads((folder/"run.json").read_text()) if (folder/"run.json").exists() else {}
         self.result_metadata = metadata
+        units = metadata.get("units", {})
+        labels = list(dict.fromkeys(str(units[key]) for key in ("temperature", "pressure", "potential", "lattice") if units.get(key))) if isinstance(units, dict) else [str(units)]
+        self.summary.set("Saved measurements"+("\nUnits: "+", ".join(labels) if labels else "")+
+                         ("\nTime: "+str(metadata["time_unit"]) if metadata.get("time_unit") else ""))
         available = tuple(key for key in measurements.fields if key not in ("step", "stage"))
         self.observable_box.configure(values=available)
         if self.observable.get() not in available:
