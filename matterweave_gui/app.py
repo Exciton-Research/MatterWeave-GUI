@@ -237,7 +237,7 @@ class App:
         self.study_folder = None
         self.study_records = {}
         ttk.Button(study, text="Open experiment summary...", command=self.open_study).pack(anchor="w")
-        self.study_caption = tk.StringVar(value="Open summary.json from experiments/run.py to inspect every case, including failures.")
+        self.study_caption = tk.StringVar(value="Open a recorded summary.json to inspect every case, including failures.")
         ttk.Label(study, textvariable=self.study_caption, wraplength=720).pack(anchor="w", pady=12)
         self.study_table = ttk.Treeview(study, columns=("family", "result"), height=12)
         self.study_table.heading("#0", text="Case")
@@ -257,7 +257,7 @@ class App:
         self.tabs.add(comparison, text="Replica comparison")
         self.comparison_plot = Plot(comparison, "Replica measurements", "temperature", ACCENT)
         self.comparison_plot.pack(fill="both", expand=True)
-        self.comparison_caption = tk.StringVar(value="Select 2-8 runs in the Experiments table. The Measurements observable sets the comparison.")
+        self.comparison_caption = tk.StringVar(value="Choose an observable in Measurements. Compare 2-8 replicas or 4-16 runs from two paired conditions.")
         ttk.Label(comparison, textvariable=self.comparison_caption, wraplength=720).pack(anchor="w", pady=10)
         ttk.Label(measurements, text="Live measurements", font=("TkDefaultFont", 16, "bold")).pack(anchor="w")
         ttk.Label(measurements, text="Input-model units. Click a plot to select its nearest recorded trajectory frame.",
