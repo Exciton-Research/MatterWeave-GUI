@@ -49,6 +49,10 @@ class Sessions(TestCase):
             rows = list(csv.DictReader(stream))
         self.assertEqual([int(row["step"]) for row in rows], list(range(9)))
         self.assertFalse((output/"checkpoint.npz").exists())
+        from matterweave_gui.trajectory import Trajectory
+        self.assertEqual(Trajectory(output/"trajectory.xyz").steps, [0, 8])
+        self.assertEqual(json.loads((output/"input.json").read_text()), spec())
+        self.assertEqual(json.loads((output/"run.json").read_text())["status"], "completed")
         with self.assertRaises(FileExistsError):
             session.start(self.source, output)
 
@@ -115,3 +119,5 @@ class Sessions(TestCase):
         self.assertEqual(rows[0]["stage"], 'heat, "slowly"')
         self.assertEqual(rows[-1]["stage"], "production")
         self.assertEqual(rows[-1]["step"], "12")
+        from matterweave_gui.trajectory import Trajectory
+        self.assertEqual(Trajectory(second/"trajectory.dump").steps, [5, 12])

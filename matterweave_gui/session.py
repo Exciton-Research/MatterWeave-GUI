@@ -4,11 +4,13 @@ from collections import deque
 import csv
 from dataclasses import dataclass
 import importlib.util
+import hashlib
 import json
 from pathlib import Path
 from queue import Queue
 import subprocess
 import sys
+from time import monotonic
 from tempfile import TemporaryDirectory, TemporaryFile
 from threading import Thread
 
@@ -65,7 +67,7 @@ class Session:
     def active(self):
         return self.thread is not None and self.thread.is_alive()
 
-    def start(self, source, output, *, resume=False, steps=None, workers=1):
+    def start(self, source, output, *, resume=False, steps=None, workers=1, record_every=20):
         if self.active:
             raise ValueError("a simulation is already running")
         source, output = Path(source).resolve(), Path(output).resolve()
@@ -81,18 +83,45 @@ class Session:
             raise ValueError("steps must be a nonnegative integer")
         if resume and steps is None:
             raise ValueError("enter the number of steps to advance on restart")
+        if type(record_every) is not int or record_every < 1:
+            raise ValueError("trajectory interval must be a positive integer")
         if arrays and info is not None and not info.periodic:
             arrays = False  # Open boundaries use the reference engine.
             if workers != 1:
                 raise ValueError("open boundaries require one worker")
         # A new directory prevents overwriting existing logs or checkpoints.
         output.mkdir(parents=True, exist_ok=False)
+        snapshot = output/("input.npz" if resume else "input.json")
+        import shutil
+        shutil.copyfile(source, snapshot)
+        dependencies = []
+        dt = None
+        if not resume:
+            from matterweave.runfile import read_run
+            run = read_run(source)
+            dependencies = list(run.source_paths)
+            dt = run.dt if not run.protocol else None
+        sources = {}
+        # Keep hashing compatible with Python 3.10 and close every source handle.
+        for path in dict.fromkeys([source]+dependencies):
+            digest = hashlib.sha256()
+            with Path(path).open("rb") as stream:
+                for block in iter(lambda: stream.read(1024*1024), b""):
+                    digest.update(block)
+            sources[str(path)] = digest.hexdigest()
+        trajectory = "trajectory.dump" if resume or info.periodic else "trajectory.xyz"
+        self.manifest = dict(version=1, source=str(source), source_sha256=sources,
+                             python=sys.version, dt=dt, trajectory=trajectory,
+                             record_every=record_every, status="running", resumed=resume)
+        (output/"run.json").write_text(json.dumps(self.manifest, indent=2)+"\n", encoding="ascii")
         self._scratch = TemporaryDirectory(prefix="matterweave-gui-")
         self.stop_path = Path(self._scratch.name)/"stop"
         command = [sys.executable, "-u", "-m", "matterweave",
                    "--resume" if resume else "--input", str(source),
                    "--backend", "numpy" if arrays else "python", "--temperature",
                    "--workers", str(workers), "--stop-file", str(self.stop_path)]
+        command += ["--dump", str(output/trajectory), "--dump-every", str(record_every),
+                    "--dump-format", "lammps" if trajectory.endswith(".dump") else "xyz"]
         if resume or info.periodic:
             command += ["--pressure"]
         if arrays:
@@ -103,6 +132,9 @@ class Session:
         self.thread.start()
 
     def _run(self, command, output):
+        started = monotonic()
+        code = None
+        event = ("error", "Simulation did not finish")
         try:
             with TemporaryFile(mode="w+t") as errors, (output/"energies.csv").open("w", newline="") as log:
                 self.process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=errors,
@@ -121,15 +153,23 @@ class Session:
                 message = errors.read()
                 (output/"run.log").write_text(message, encoding="utf-8")
                 (output/"command.json").write_text(json.dumps(command, indent=2)+"\n", encoding="ascii")
-                self.events.put(("error" if code else "done", message or str(output)))
+                event = ("error" if code else "done", message or str(output))
         except (OSError, ValueError, csv.Error) as exc:
-            self.events.put(("error", str(exc)))
+            event = ("error", str(exc))
         finally:
             if self.process is not None and self.process.poll() is None:
                 self.process.terminate()
                 self.process.wait()
+            self.manifest["stop_requested"] = self.stop_path is not None and self.stop_path.exists()
             if self._scratch is not None:
                 self._scratch.cleanup()
+            self.manifest.update(status="completed" if code == 0 else "failed", exit_code=code,
+                                 elapsed_seconds=monotonic()-started)
+            try:
+                (output/"run.json").write_text(json.dumps(self.manifest, indent=2)+"\n", encoding="ascii")
+            except OSError as exc:
+                event = ("error", f"Could not save the run record: {exc}")
+            self.events.put(event)
 
     def stop(self):
         if self.active and self.stop_path is not None:

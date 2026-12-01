@@ -35,3 +35,21 @@ class Desktop(TestCase):
             self.assertEqual(len(app.samples.rows), 11)
             self.assertTrue((app.last_output/"energies.csv").is_file())
             self.assertTrue(any(plot.find_all() for plot in app.plots))
+            self.assertEqual(app.playback.trajectory.steps, [0, 10])
+            app.tabs.select(app.playback)
+            root.update()
+            app.playback.position.set(1)
+            app.playback.draw()
+            self.assertIn("step 10", app.playback.caption.get())
+            self.assertTrue(app.playback.canvas.find_all())
+            app.load_result(app.last_output)
+            self.assertEqual(app.playback.position.get(), 0)
+            summary = Path(tmp)/"summary.json"
+            summary.write_text(json.dumps(dict(failed=1, limitations="Model-fluid controls only.", cases=[
+                dict(name="restart-difference", family="restart", status="completed",
+                     metrics=dict(exact_continuation=False), result_directory="missing"),
+                dict(name="failed-case", family="structure", status="failed", error="sampling failed",
+                     result_directory="missing") ])))
+            app.load_study(summary)
+            self.assertIn("DIFFERENT", app.study_table.item("0", "values")[1])
+            self.assertIn("FAILED", app.study_table.item("1", "values")[1])
