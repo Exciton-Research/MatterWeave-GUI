@@ -90,6 +90,13 @@ direction. These are paired run means; the tool does not calculate elastic
 constants from opposite strains. Interval coverage and independence remain
 assumptions of the recorded design.
 
+The example uses sixteen native unstrained copper controls: 600 K minus
+300 K at each of eight cold-parent reference volumes, over [16,48) ps.
+The parent differences are checked independently against every original CSV
+observation; `paired-conditions.json` retains their source hashes.
+
+![Eight real paired copper pressure controls](paired-conditions.png)
+
 
 Every numeric CSV observable is available in the analysis selector, including
 lattice parameter, volume and individual pressure-tensor components. Selecting
