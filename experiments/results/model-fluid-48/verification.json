@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "report_sha256": "7cae26cb541c85c809066005400f7bffabbb3fbcc34360032e7dac32fbf29477",
+  "movies": {
+    "temperature-r0-from3.0-to0.8": {
+      "decoded_frames": 101,
+      "duration_seconds": 8.41,
+      "final_step": 10000,
+      "final_positions_match_checkpoint": true
+    },
+    "temperature-r0-from0.2-to1.6": {
+      "decoded_frames": 101,
+      "duration_seconds": 8.41,
+      "final_step": 10000,
+      "final_positions_match_checkpoint": true
+    },
+    "structure-r0-lambda0.2": {
+      "decoded_frames": 101,
+      "duration_seconds": 8.41,
+      "final_step": 10000,
+      "final_positions_match_checkpoint": true
+    },
+    "structure-r0-lambda1.0": {
+      "decoded_frames": 101,
+      "duration_seconds": 8.41,
+      "final_step": 10000,
+      "final_positions_match_checkpoint": true
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "report_sha256": "470e19b41993dca0f757b7d29101866d8b01f7807ce592649f6ce0d22845a969",
+  "protocol_sha256": "125fb510fc767f5aaa3f345ae72ee4b4ad70d2aa6385a676c41520947e99eb53",
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.5",
+  "pillow": "13.0.0",
+  "ffmpeg": "n9.0.2-17-g2a571b6068-20260930",
+  "selected_cases": [
+    "temperature-r0-from3.0-to0.8",
+    "temperature-r0-from0.2-to1.6",
+    "structure-r0-lambda0.2",
+    "structure-r0-lambda1.0"
+  ],
+  "artifacts": {
+    "README.md": "22a9906f421d1f25914caab26f6ff38d6d4bb90773587a6fac01dbad4f365d31",
+    "curves.csv": "6ae59c33dbcd47f57a3bb525d23806e6ce9171dee2c3ea513d8741a1855339cf",
+    "environment.json": "09024b267fe51d1a3f2f2a359ee79259d41051b8ef45f90df059e31ce7dec2e6",
+    "experiments.pdf": "7d41e04aa4d2d0a3957a4f3c79a56b8ee449dbe44fd14103b1163a3552d21173",
+    "experiments.png": "67ce1cbf3e0f8df010b266e70d28ec5d394cf5635dd594ad5c0c0b7915bef236",
+    "protocol.json": "125fb510fc767f5aaa3f345ae72ee4b4ad70d2aa6385a676c41520947e99eb53",
+    "recovery.json": "61a36712886806453d127d81254f5b38feec51a93ef81a99862f9baf514f3fb2",
+    "structure-r0-lambda0.2.mp4": "673384cf6223425fff5900493a88aa0e715d90d9ca6c33c63eb1fd47f25c7310",
+    "structure-r0-lambda0.2.mp4.json": "8280d3d42f6c088158f3b2d8a8ce895482f743c63d7cd817a0400a6391149d1e",
+    "structure-r0-lambda0.2.png": "3a73cc49a731243424a610d651a191ef81a7af76d5851a47258b3637802737c5",
+    "structure-r0-lambda0.2.tar.gz": "2a36b53630c4c538202c3b9b24f0ec610ac55a07a19de646657c20d58d844735",
+    "structure-r0-lambda1.0.mp4": "37c6c2040fe5723bc86e0642a27361263bb9d7cf61409c5245589d9bd1b45848",
+    "structure-r0-lambda1.0.mp4.json": "b8cc915a5e608cce813eb72f2f7455105a68ccf0d6c465aa285c80e303391250",
+    "structure-r0-lambda1.0.png": "c93835e0e81cfd4dffe132963c5c82b35d73941467aaa24deb0f6912004efa01",
+    "structure-r0-lambda1.0.tar.gz": "f7230d4d38d1cf9aa1df3190487ca1c8a9e4a1126abf4f3c0ce222cd44d39bec",
+    "summary.json": "3311de63ce2500a70564765bc03d04a48aaa52c3117bbb2ba2ac00322488bc65",
+    "temperature-r0-from0.2-to1.6.mp4": "27bf3842ecac8052911f1173f53ce82888c7b22bb3731b7db35a21368190907b",
+    "temperature-r0-from0.2-to1.6.mp4.json": "feffbbc3df9e331a4444ff8e89883626fdf9a17d2340c8957d13ba64ae335f58",
+    "temperature-r0-from0.2-to1.6.png": "c5364db094d0e3ed3d5a7295380fec17585aa8580de9e55699764f4cd103845b",
+    "temperature-r0-from0.2-to1.6.tar.gz": "c1660e8eb565a8de694ec0febf48419be2f79b0dbad010e5b4d2fab632ea685b",
+    "temperature-r0-from3.0-to0.8.mp4": "18580fc2067a6e0b918e7d78cf7e4f7d6ccd312c54f26c385b448bc57e3a0a18",
+    "temperature-r0-from3.0-to0.8.mp4.json": "4a9f43e3bfcda32f021b9f96d863b2e930f23f46dde535d02238fc8fb1f4231b",
+    "temperature-r0-from3.0-to0.8.png": "22409a8b03442649dc8fb2bf773c5cf864750cfe4336266daac42697e947a0f2",
+    "temperature-r0-from3.0-to0.8.tar.gz": "0119d97ffdc2a84d3ed9972386e5b0f6a1a5396bec5ea80952385544221fa210"
+  }
+}
