@@ -105,3 +105,12 @@ class Results(TestCase):
         self.assertNotIn('internal_temperature', result['observed'])
         self.assertIsNone(result['kinetic_variance_ratio'])
         self.assertIn('Internal temperature: not recorded', sampling_caption(result))
+
+    def test_thermal_diagnostics_reject_numeric_overflow(self):
+        from matterweave_gui.results import sampling_diagnostics
+        self.write([(0,0,1e308,''),(1,0,-1e308,'')])
+        with self.assertRaisesRegex(ValueError, 'numerical range'):
+            sampling_diagnostics(Measurements(self.path), {})
+        self.write([(0,0,300,''),(1,0,301,'')])
+        with self.assertRaisesRegex(ValueError, 'numerical range'):
+            sampling_diagnostics(Measurements(self.path), dict(thermal_dof=3,target_temperature=1e308))

@@ -161,6 +161,8 @@ def load_samples(path, limit=1200):
 def sampling_diagnostics(measurements, metadata, *, discard_step=0, end_step=None, block_steps=None):
     """Summarize recorded thermal quantities without guessing missing degrees."""
     declared = metadata.get('sampling', {})
+    if not isinstance(declared, dict):
+        declared = {}
     dof = declared.get('thermal_dof', metadata.get('thermal_dof'))
     if type(dof) is not int or dof <= 0:
         dof = None
@@ -183,14 +185,21 @@ def sampling_diagnostics(measurements, metadata, *, discard_step=0, end_step=Non
                 raise ValueError('measurements contain a nonfinite thermal quantity')
             count, average, m2, maximum = state
             count += 1; delta = value-average; average += delta/count; m2 += delta*(value-average)
+            if not isfinite(average) or not isfinite(m2):
+                raise ValueError('thermal observations exceed the analysis numerical range')
             state[:] = count, average, m2, max(maximum, abs(value))
     observed = {key: dict(observations=n, mean=avg, sample_variance=max(0., m2/(n-1)) if n > 1 else None,
                          maximum_absolute=maximum) for key, (n, avg, m2, maximum) in stats.items() if n}
-    expected = 2*target**2/dof if target is not None and dof is not None else None
+    try:
+        expected = 2*target**2/dof if target is not None and dof is not None else None
+    except OverflowError as exc:
+        raise ValueError('thermal target exceeds the analysis numerical range') from exc
+    if expected is not None and not isfinite(expected):
+        raise ValueError('thermal target exceeds the analysis numerical range')
     internal = observed.get('internal_temperature', {})
     variance = internal.get('sample_variance')
-    return dict(thermal_dof=dof, momentum_policy=declared.get('momentum', 'not recorded'),
-                temperature_kind=declared.get('temperature_kind', 'not recorded'), target_temperature=target,
+    return dict(thermal_dof=dof, momentum_policy=str(declared.get('momentum') or 'not recorded'),
+                temperature_kind=str(declared.get('temperature_kind') or 'not recorded'), target_temperature=target,
                 discard_step=discard_step, end_step=end, observed=observed,
                 expected_internal_temperature_variance=expected,
                 kinetic_variance_ratio=variance/expected if variance is not None and expected is not None else None,
