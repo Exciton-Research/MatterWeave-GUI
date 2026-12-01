@@ -81,6 +81,9 @@ class Desktop(TestCase):
             app.block_steps.set("5")
             app.analyze()
             self.assertIn("complete time blocks", app.statistics_caption.get())
+            app.result_metadata["dt"] = None
+            app.analyze()
+            self.assertIn("Block uncertainty withheld", app.statistics_caption.get())
             self.assertTrue(app.playback.canvas.find_all())
             app.load_result(app.last_output)
             self.assertEqual(app.playback.position.get(), 0)

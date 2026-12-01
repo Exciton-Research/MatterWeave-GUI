@@ -1,6 +1,7 @@
 """Playback geometry and recording checks, including rejected partial output."""
 
 import csv
+import gzip
 import importlib.util
 import json
 import subprocess
@@ -35,6 +36,12 @@ class Trajectories(TestCase):
         self.assertAlmostEqual(frames[0].visible_positions()[0][0], 9.)
         self.assertEqual(frames[-1].positions[1], (6., 7., 8.))
         self.assertEqual(len(project(frames[0], 800, 600)[1]), 12)
+        compressed = self.folder/"trajectory.dump.gz"
+        with gzip.open(compressed, "wb") as stream:
+            stream.write(self.path.read_bytes())
+        zipped = Trajectory(compressed)
+        self.assertEqual(zipped.steps, frames.steps)
+        self.assertEqual(zipped[-1], frames[-1])
 
     def test_tilted_origin_and_nonperiodic_axis(self):
         self.path.write_text("ITEM: TIMESTEP\n2\nITEM: NUMBER OF ATOMS\n1\n"

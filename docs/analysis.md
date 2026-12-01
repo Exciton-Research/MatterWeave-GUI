@@ -14,6 +14,11 @@ Cursor values use the complete CSV. Its index stores one file position per
 Quoted stage names and multiline CSV fields are supported. Loading a large
 file still requires a complete scan and can briefly block the window.
 
+Compressed `energies.csv.gz`, `trajectory.dump.gz` and `trajectory.xyz.gz`
+files can be opened directly. Gzip seeks decompress the preceding stream,
+so interactive seeking can be slower for a large compressed file. Decompress
+a working copy when repeated long-range seeking is needed.
+
 ## Excluding equilibration and examining time blocks
 
 Choose temperature, pressure, total energy or potential energy. **Discard
@@ -31,7 +36,9 @@ to the selected-interval mean. At most 10,000 blocks can be requested.
 
 The block standard error is the sample standard deviation of complete block
 means divided by the square root of their count. It is available only with
-regular observations and at least two complete blocks. It assumes independent
+a declared positive constant timestep, regular observations and at least two
+complete blocks. Static series and records without constant-timestep metadata
+retain descriptive means without block uncertainty. It assumes independent
 blocks; that assumption is explicitly untested. Vary the block duration and
 inspect slow modes before interpreting it. The application does not certify
 equilibration or calculate a confidence interval by treating every frame as
@@ -47,7 +54,8 @@ range so that early behavior remains visible.
 
 An aggregated interval requires an identified protocol, matching model,
 ensemble, timestep, initial temperature, target, activation, particle count
-and actual analysis bounds, plus distinct replica identifiers. Mixed conditions
+and actual analysis bounds, regular recording cadence and observation count,
+plus distinct replica identifiers. Mixed conditions
 or repeated identifiers produce individual curves and means without an
 aggregated interval. Protocol and replica labels describe the study design;
 they cannot prove that random streams or physical samples are independent.

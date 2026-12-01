@@ -54,12 +54,14 @@ Click a plot or scrub the trajectory to synchronize its cursor with the
 nearest saved frame and recorded scalar measurements. Values come from the
 complete CSV through a sparse file index, rather than from the plotted sample.
 The caption states the observed step when it differs from the selected frame.
+Compressed CSV and native dump/XYZ files can be opened directly. Decompress
+a working copy when seeking repeatedly through a large compressed trajectory.
 The **Particle trajectory** tab plays the actual saved frames, lets you scrub
 through steps and rotate the view by dragging. New runs record coordinates
 every 20 completed steps, including the initial and final frames. Playback
 opens after the run finishes, including a cooperative stop.
 
-For optional MP4 export, install `pip install '.[media]'`. **Export MP4** runs
+For optional MP4 export, install `pip install '.[media]'`. **Export trajectory MP4** runs
 in a separate thread and writes a receipt beside the video with the trajectory
 hash, selected indices, source steps, camera and display frame rate. It samples
 at most 600 recorded frames and adds no interpolated dynamics. Videos use a

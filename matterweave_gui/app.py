@@ -107,6 +107,7 @@ class App:
         self.export_thread = None
         self.export_events = Queue()
         self.measurements = None
+        self.result_metadata = {}
         self.cursor_step = None
         self.study_protocol = None
         self.observable = tk.StringVar(value="temperature")
@@ -194,7 +195,7 @@ class App:
         toolbar.pack(fill="x", pady=(0, 12))
         self.load_button = ttk.Button(toolbar, text="Open saved result...", command=self.open_result)
         self.load_button.pack(side="left")
-        self.export_button = ttk.Button(toolbar, text="Export MP4...", command=self.export_video, state="disabled")
+        self.export_button = ttk.Button(toolbar, text="Export trajectory MP4...", command=self.export_video, state="disabled")
         self.export_button.pack(side="left", padx=8)
         self.tabs = ttk.Notebook(right)
         self.tabs.pack(fill="both", expand=True)
@@ -405,8 +406,10 @@ class App:
         if not selected or self.running:
             return
         record = self.study_records[selected[0]]
-        folder = self.study_folder/record["result_directory"]
         try:
+            if not record.get("result_directory"):
+                raise ValueError("This record has summary measurements; no particle run directory was included.")
+            folder = self.study_folder/record["result_directory"]
             self.load_result(folder)
             window = record.get("analysis_window", {})
             if window:
@@ -430,6 +433,7 @@ class App:
         self.playback.clear()
         self.export_button.configure(state="disabled")
         metadata = json.loads((folder/"run.json").read_text()) if (folder/"run.json").exists() else {}
+        self.result_metadata = metadata
         units = metadata.get("units", {})
         for plot in self.plots:
             unit = units.get(plot.key, "") if isinstance(units, dict) else str(units)
@@ -442,15 +446,19 @@ class App:
         self.block_steps.set(str(max(1, (measurements.last_step-measurements.first_step)//8)))
         self.statistics_caption.set("Means include equilibration unless you exclude it. End is exclusive; a blank end includes the last observation.")
         self.status.set(f"Saved measurements: {folder}")
+        if metadata.get("note"):
+            self.status.set(metadata["note"])
         if metadata.get("status") == "failed":
             self.status.set(f"Failed run: measurements retained; inspect run.log in {folder}")
             return
-        for name in ("trajectory.dump", "trajectory.xyz"):
+        for name in ("trajectory.dump", "trajectory.xyz", "trajectory.dump.gz", "trajectory.xyz.gz"):
             path = folder/name
             if path.exists():
                 self.playback.load(path, dt=metadata.get("dt"))
                 self.export_button.configure(state="normal")
                 break
+        else:
+            self.playback.caption.set("This saved result includes measurements without particle coordinates.")
 
     def frame_selected(self, step):
         if self.measurements is None or self.cursor_step == step:
@@ -482,8 +490,13 @@ class App:
             return
         try:
             result = self.measurements.statistics(self.observable.get(), **self.analysis_settings())
-            text = f"Mean {result['mean']:.6g} | {result['observations']} observations | {result['blocks']} complete time blocks. "
-            if result["block_standard_error"] is not None:
+            dt = self.result_metadata.get("dt")
+            dynamic = type(dt) in (float, int) and isfinite(dt) and dt > 0
+            block_label = "time" if dynamic else "index"
+            text = f"Mean {result['mean']:.6g} | {result['observations']} observations | {result['blocks']} complete {block_label} blocks. "
+            if not dynamic:
+                text += "Block uncertainty withheld: no constant-timestep dynamic record is declared."
+            elif result["block_standard_error"] is not None:
                 text += f"SE of block means {result['block_standard_error']:.4g} (assumes independent blocks; dependence untested)."
             else:
                 text += "Block uncertainty unavailable: need regular observations and at least two complete blocks."
@@ -507,7 +520,8 @@ class App:
                 data = Measurements(self.study_folder/record["result_directory"]/"energies.csv")
                 window = record.get("analysis_window") or self.analysis_settings()
                 statistic = data.statistics(key, **window)
-                intervals.append((statistic["discard_step"], statistic["end_step"]))
+                intervals.append((statistic["discard_step"], statistic["end_step"],
+                                  data.cadence if data.regular else None, statistic["observations"]))
                 means.append(statistic["mean"])
                 records.append(record)
                 series.append((record["name"], tuple(data.sample().rows), palette[index]))
@@ -515,11 +529,11 @@ class App:
             conditions = {tuple(record.get(field) for field in fields) for record in records}
             identifiers = [record.get("replica") for record in records]
             caption = "Individual observation-weighted means: "+", ".join(f"{value:.6g}" for value in means)+". "
-            if self.study_protocol and len(conditions) == 1 and len(set(intervals)) == 1 and None not in identifiers and len(set(identifiers)) == len(records):
+            if self.study_protocol and all(record.get("family") != "material" for record in records) and len(conditions) == 1 and len(set(intervals)) == 1 and intervals[0][2] is not None and None not in identifiers and len(set(identifiers)) == len(records):
                 result = replica_summary(means)
                 caption += f"Replica mean {result['mean']:.6g}; approximate 95% Student interval [{result['lower']:.6g}, {result['upper']:.6g}]. Assumes independent replicas; coverage is unverified."
             else:
-                caption += "No replica interval: mixed/unknown conditions or repeated replica identifiers."
+                caption += "No replica interval: conditions, bounds, cadence or independent replica identifiers do not match."
             self.comparison_plot.key = key
             self.comparison_plot.title = "Recorded replica comparison: "+key
             self.comparison_plot.update_series(series)
@@ -537,11 +551,12 @@ class App:
             return
         source = self.playback.trajectory.path
         yaw, pitch, dt = self.playback.yaw, self.playback.pitch, self.playback.dt
+        title = self.result_metadata.get("video_title", self.result_metadata.get("note", "MatterWeave | recorded coordinates"))
 
         def export():
             try:
                 from .media import export_movie
-                export_movie(source, path, yaw=yaw, pitch=pitch, dt=dt)
+                export_movie(source, path, yaw=yaw, pitch=pitch, dt=dt, title=title)
                 self.export_events.put((True, f"Movie and source-frame receipt saved: {path}"))
             except ImportError:
                 self.export_events.put((False, "Video export requires the optional media extra: pip install 'matterweave-gui[media]'"))

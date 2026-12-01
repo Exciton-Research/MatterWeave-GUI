@@ -1,6 +1,7 @@
 """Exact file-backed selection and uncertainty distinctions for saved data."""
 
 import csv
+import gzip
 from math import sqrt
 from pathlib import Path
 from statistics import mean, stdev
@@ -41,6 +42,18 @@ class Results(TestCase):
         self.assertEqual(result["block_means"], [5.5, 9.5, 13.5, 17.5])
         self.assertAlmostEqual(result["block_standard_error"], stdev([5.5,9.5,13.5,17.5])/2)
         self.assertGreater(result["block_standard_error"], result["sample_sd"]/sqrt(16))
+
+    def test_gzip_measurements_keep_exact_selection_and_statistics(self):
+        self.write((i*10, i, i/10, "") for i in range(600))
+        plain = Measurements(self.path)
+        expected = plain.statistics("temperature", discard_step=100, end_step=5000, block_steps=100)
+        compressed = self.path.with_suffix(".csv.gz")
+        with gzip.open(compressed, "wb") as stream:
+            stream.write(self.path.read_bytes())
+        self.path.unlink()
+        data = Measurements(self.path)
+        self.assertEqual(data.at_step(5110)["temperature"], 51.1)
+        self.assertEqual(data.statistics("temperature", discard_step=100, end_step=5000, block_steps=100), expected)
 
     def test_incomplete_blocks_and_irregular_cadence_have_no_spurious_precision(self):
         self.write((i, 0, i, "") for i in range(10))

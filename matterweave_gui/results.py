@@ -1,6 +1,7 @@
 """Read saved measurements with a bounded, full-run display sample."""
 
 import csv
+import gzip
 from bisect import bisect_right
 from math import isfinite, sqrt
 from pathlib import Path
@@ -26,11 +27,13 @@ class Measurements:
 
     def __init__(self, path):
         self.path = Path(path)
+        if not self.path.exists() and self.path.with_suffix(self.path.suffix+".gz").exists():
+            self.path = self.path.with_suffix(self.path.suffix+".gz")
         self.anchors, self.offsets = [], []
         self.count, self.first_step, self.last_step = 0, None, None
         self.cadence = None
         regular = True
-        with self.path.open(newline="", encoding="utf-8") as stream:
+        with self.open() as stream:
             reader = csv.DictReader(iter(stream.readline, ""))
             self.fields = reader.fieldnames
             if not self.fields or not {"step", "total"}.issubset(self.fields):
@@ -63,8 +66,13 @@ class Measurements:
             raise ValueError("result has no measurements")
         self.regular = regular and bool(self.cadence)
 
+    def open(self):
+        if self.path.suffix == ".gz":
+            return gzip.open(self.path, "rt", newline="", encoding="utf-8")
+        return self.path.open(newline="", encoding="utf-8")
+
     def rows(self):
-        with self.path.open(newline="", encoding="utf-8") as stream:
+        with self.open() as stream:
             yield from csv.DictReader(stream)
 
     def sample(self, limit=1200):
@@ -78,7 +86,7 @@ class Measurements:
     def at_step(self, step):
         anchor = max(0, bisect_right(self.anchors, step)-1)
         before = None
-        with self.path.open(newline="", encoding="utf-8") as stream:
+        with self.open() as stream:
             stream.seek(self.offsets[anchor])
             reader = csv.DictReader(iter(stream.readline, ""), fieldnames=self.fields)
             for raw in reader:

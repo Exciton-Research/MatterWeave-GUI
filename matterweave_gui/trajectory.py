@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from bisect import bisect_left
+import gzip
 from itertools import product
 from math import cos, floor, isfinite, sin
 from pathlib import Path
@@ -115,10 +116,10 @@ class Trajectory:
 
     def __init__(self, path, *, max_atoms=10000, max_frames=100000):
         self.path = Path(path)
-        self.xyz = self.path.suffix.lower() == ".xyz"
+        self.xyz = self.path.name.lower().endswith((".xyz", ".xyz.gz"))
         self.max_atoms = max_atoms
         self.offsets, self.steps = [], []
-        with self.path.open("rb") as stream:
+        with self.open() as stream:
             while stream.peek(1):
                 if len(self.offsets) >= max_frames:
                     raise ValueError(f"playback supports at most {max_frames} saved frames")
@@ -143,9 +144,12 @@ class Trajectory:
         return index
 
     def __getitem__(self, index):
-        with self.path.open("rb") as stream:
+        with self.open() as stream:
             stream.seek(self.offsets[index])
             return _read(stream, self.xyz, self.max_atoms)
+
+    def open(self):
+        return gzip.open(self.path, "rb") if self.path.suffix == ".gz" else self.path.open("rb")
 
 
 def project(frame, width, height, yaw=.6, pitch=.4):

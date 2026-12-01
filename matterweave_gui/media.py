@@ -75,7 +75,7 @@ def export_movie(trajectory_path, destination, *, fps=24, max_frames=600, yaw=.6
                 digest.update(block)
         record = dict(trajectory_sha256=digest.hexdigest(), source_frames=len(trajectory),
                       frame_indices=indices, steps=[trajectory.steps[i] for i in indices], fps=fps,
-                      dt=dt, yaw=yaw, pitch=pitch, interpolation=False,
+                      dt=dt, yaw=yaw, pitch=pitch, title=title, interpolation=False,
                       timing="Recorded frames at constant display fps; source step gaps may differ.")
         with receipt.open("x", encoding="ascii") as stream:
             own_receipt = True
