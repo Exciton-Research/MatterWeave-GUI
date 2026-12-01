@@ -74,6 +74,23 @@ units rather than presenting them as elapsed molecular-dynamics time.
 
 ## Material measurements and physical time
 
+For two conditions prepared from the same independent parents, select 4-16
+runs and choose **Compare paired conditions**. The tool matches explicit
+`root_name` or `baseline_case` identities, calculates B minus A for each
+parent, and forms its interval across those paired differences. Matching
+replica numbers alone never establishes pairing. Each condition must contain
+the same 2-8 distinct parents; repeated, missing or unmatched parents withhold
+the interval.
+
+Model, particle count, ensemble, declared thermal count and units must match.
+Physical observation windows and cadence must match too. Different integration
+timesteps are supported when their recorded physical windows agree. The plot
+shows one mean difference per matched parent, with an explicitly stated
+direction. These are paired run means; the tool does not calculate elastic
+constants from opposite strains. Interval coverage and independence remain
+assumptions of the recorded design.
+
+
 Every numeric CSV observable is available in the analysis selector, including
 lattice parameter, volume and individual pressure-tensor components. Selecting
 an additional observable replaces the lower-right potential-energy plot with

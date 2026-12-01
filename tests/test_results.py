@@ -8,10 +8,19 @@ from statistics import mean, stdev
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from matterweave_gui.results import Measurements, replica_summary
+from matterweave_gui.results import Measurements, replica_summary, paired_summary
 
 
 class Results(TestCase):
+    def test_parent_pairing_retains_covariance_and_rejects_reused_or_missing_parents(self):
+        a=[('a',1.),('b',10.),('c',100.)];b=[('c',102.),('a',3.),('b',12.)]
+        r=paired_summary(a,b)
+        self.assertEqual(r['differences'],[2.,2.,2.]);self.assertEqual(r['mean'],2.)
+        self.assertEqual(r['lower'],2.);self.assertEqual(r['upper'],2.)
+        for wrong in ([('a',3.),('a',4.),('c',102.)],[('a',3.),('b',12.)],[(None,3.),('b',12.),('c',102.)]):
+            with self.assertRaises(ValueError):paired_summary(a,wrong)
+        with self.assertRaises(ValueError):replica_summary([-1e308,1e308])
+
     def setUp(self):
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)

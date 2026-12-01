@@ -3,7 +3,7 @@
 from datetime import datetime
 import csv
 import json
-from math import isfinite
+from math import isfinite, isclose
 from pathlib import Path
 from queue import Empty, Queue
 from threading import Thread
@@ -13,7 +13,7 @@ from tkinter import filedialog, messagebox, ttk
 
 from .session import Samples, Session, has_arrays, inspect_input
 from .playback import Playback
-from .results import Measurements, replica_summary, sampling_diagnostics, sampling_caption
+from .results import Measurements, replica_summary, paired_summary, sampling_diagnostics, sampling_caption
 
 BG = "#f3f5f7"
 INK = "#172b3a"
@@ -252,6 +252,7 @@ class App:
         self.study_table.pack(fill="both", expand=True)
         ttk.Button(study, text="Open selected run", command=self.open_study_run).pack(anchor="w", pady=10)
         ttk.Button(study, text="Compare selected replicas (2-8)", command=self.compare_selected).pack(anchor="w", pady=(0, 8))
+        ttk.Button(study, text="Compare paired conditions (4-16 runs)", command=self.compare_paired).pack(anchor="w", pady=(0, 8))
         comparison = ttk.Frame(self.tabs, padding=12)
         self.tabs.add(comparison, text="Replica comparison")
         self.comparison_plot = Plot(comparison, "Replica measurements", "temperature", ACCENT)
@@ -638,6 +639,54 @@ class App:
             self.tabs.select(self.comparison_plot.master)
         except (OSError, ValueError, KeyError, TypeError, csv.Error) as exc:
             self.status.set("Comparison could not open: "+str(exc))
+
+    def compare_paired(self):
+        selected=self.study_table.selection()
+        if self.running or not self.study_protocol or not 4<=len(selected)<=16:
+            self.comparison_plot.update_rows(())
+            self.comparison_caption.set('No paired interval: select two conditions with 2-8 matched parents each.')
+            self.status.set("Select 4-16 completed runs from a recorded protocol, with two matched conditions.")
+            return
+        key=self.observable.get();groups={};examples={};common=None;window=None
+        try:
+            for item in selected:
+                record=self.study_records[item]
+                if record['status']!='completed':raise ValueError("failed runs cannot enter an interval")
+                condition=record.get('condition_id')
+                if not condition:raise ValueError("paired comparisons require declared conditions")
+                folder=self.study_folder/record['result_directory']
+                metadata=json.loads((folder/'run.json').read_text())
+                parent=record.get('root_name') or record.get('baseline_case')
+                unit=metadata.get('units',{}).get(key)
+                specification=(record.get('model'),record.get('particles'),record.get('ensemble'),
+                               metadata.get('thermal_dof'),unit,metadata.get('time_unit'))
+                if any(value is None or value=='' for value in specification):
+                    raise ValueError("paired comparisons need model, size, ensemble, thermal count and units")
+                if common is not None and specification!=common:raise ValueError("the selected model, size, ensemble or units differ")
+                common=specification;dt=metadata.get('dt')
+                if type(dt) not in (int,float) or not isfinite(dt) or dt<=0:raise ValueError("a positive recorded timestep is needed")
+                data=Measurements(folder/'energies.csv')
+                if not data.regular or data.cadence is None:raise ValueError("regular observation times are needed")
+                statistic=data.statistics(key,**(record.get('analysis_window') or self.analysis_settings()))
+                physical=(statistic['discard_step']*dt,statistic['end_step']*dt,data.cadence*dt)
+                if window is not None and not all(isclose(a,b,rel_tol=1e-12,abs_tol=0.) for a,b in zip(physical,window)):
+                    raise ValueError("paired conditions need the same physical window and observation cadence")
+                window=physical;groups.setdefault(condition,[]).append((parent,statistic['mean']));examples.setdefault(condition,record['name'])
+            if len(groups)!=2:raise ValueError("select exactly two declared conditions")
+            first,second=groups;result=paired_summary(groups[first],groups[second])
+            self.comparison_plot.key=key;self.comparison_plot.title=f"Paired run means: B - A ({common[4]})"
+            self.comparison_plot.x_scale=1.;self.comparison_plot.x_label='Matched parent index'
+            self.comparison_plot.analysis_window=None;self.comparison_plot.cursor=None
+            self.comparison_plot.update_rows([dict(step=i+1,**{key:v}) for i,v in enumerate(result['differences'])])
+            self.comparison_caption.set(f"A: {examples[first]}; B: {examples[second]}. "
+                f"B - A mean {result['mean']:.6g} {common[4]}; approximate 95% paired Student interval "
+                f"[{result['lower']:.6g}, {result['upper']:.6g}], {result['replicas']} matched parents. "
+                "Assumes independent parents; coverage is unverified. This compares run means and does not compute stiffness.")
+            self.tabs.select(self.comparison_plot.master)
+        except (OSError,ValueError,KeyError,TypeError,csv.Error,OverflowError) as exc:
+            self.comparison_plot.update_rows(())
+            self.comparison_caption.set('No paired interval: '+str(exc))
+            self.status.set('Paired comparison unavailable: '+str(exc))
 
     def export_video(self):
         if self.playback.trajectory is None or (self.export_thread and self.export_thread.is_alive()):

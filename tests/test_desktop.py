@@ -12,6 +12,34 @@ from unittest import TestCase, skipUnless
 @skipUnless(importlib.util.find_spec("tkinter") is not None and
             (os.environ.get("DISPLAY") or os.name == "nt"), "requires Tk and a desktop display")
 class Desktop(TestCase):
+    def test_paired_conditions_use_shared_parents_and_equal_physical_windows(self):
+        import tkinter as tk
+        from matterweave_gui.app import App
+        root=tk.Tk();self.addCleanup(lambda:root.destroy() if root.winfo_exists() else None);app=App(root)
+        with TemporaryDirectory() as tmp:
+            folder=Path(tmp);records=[]
+            for condition,dt in (('A',.002),('B',.001)):
+                for replica in range(2):
+                    data=folder/f'{condition}{replica}';data.mkdir()
+                    value=(1.,10.)[replica]+(2. if condition=='B' else 0.)
+                    cadence=round(.05/dt)
+                    (data/'energies.csv').write_text('step,total,temperature\n'+''.join(f'{i*cadence},0,{value}\n' for i in range(5)))
+                    (data/'run.json').write_text(json.dumps(dict(dt=dt,time_unit='ps',thermal_dof=321,units=dict(temperature='K'))))
+                    records.append(dict(name=data.name,status='completed',family='copper-path',condition_id=condition,
+                        model='Cu',particles=108,ensemble='NVT',replica=replica,root_name=f'parent-{replica}',
+                        result_directory=data.name,analysis_window=dict(discard_step=0,end_step=4*cadence,block_steps=cadence)))
+            path=folder/'summary.json';path.write_text(json.dumps(dict(cases=records,failed=0,protocol_sha256='fixed',limitations='Synthetic UI control.')))
+            app.load_study(path);app.study_table.selection_set(('0','1','2','3'));app.compare_paired();root.update()
+            self.assertIn('B - A mean 2 K',app.comparison_caption.get())
+            self.assertIn('2 matched parents',app.comparison_caption.get())
+            self.assertEqual([r['temperature'] for r in app.comparison_plot.rows],[2.,2.])
+            app.study_records['3']['root_name']='unmatched';app.compare_paired()
+            self.assertIn('same parents',app.status.get());self.assertEqual(app.comparison_plot.rows,())
+            app.study_records['3']['root_name']='parent-1'
+            metadata=json.loads((folder/'B1/run.json').read_text());metadata['dt']=.002
+            (folder/'B1/run.json').write_text(json.dumps(metadata));app.compare_paired()
+            self.assertIn('physical window',app.status.get())
+
     def test_material_observables_keep_physical_axes_and_step_selection(self):
         import tkinter as tk
         from types import SimpleNamespace

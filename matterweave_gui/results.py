@@ -151,7 +151,27 @@ def replica_summary(values):
     degrees = min(len(values)-1, 30)
     center = mean(values)
     half = critical[degrees-1]*stdev(values)/sqrt(len(values))
+    if not all(map(isfinite,(center,half,center-half,center+half))):
+        raise ValueError("replica interval exceeds the finite numeric range")
     return dict(mean=center, lower=center-half, upper=center+half, replicas=len(values), degrees=degrees)
+
+
+def paired_summary(left, right):
+    """Compare run means using explicit parent identities, never replica numbers."""
+    groups=[]
+    for rows in (left,right):
+        rows=list(rows);mapping={}
+        for parent,value in rows:
+            if not isinstance(parent,str) or not parent:
+                raise ValueError("paired comparisons require explicit parent identities")
+            if parent in mapping:raise ValueError("a parent occurs twice in one condition")
+            mapping[parent]=float(value)
+        if not 2<=len(mapping)<=8:raise ValueError("select 2-8 independent parents per condition")
+        groups.append(mapping)
+    a,b=groups
+    if set(a)!=set(b):raise ValueError("the two conditions do not share the same parents")
+    parents=sorted(a);differences=[b[parent]-a[parent] for parent in parents]
+    return dict(replica_summary(differences),parents=parents,differences=differences,direction='second minus first')
 
 
 def load_samples(path, limit=1200):
