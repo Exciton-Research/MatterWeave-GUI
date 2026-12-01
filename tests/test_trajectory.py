@@ -55,6 +55,22 @@ class Trajectories(TestCase):
         self.assertTrue(0 <= fractional[0] < 1)
         self.assertGreater(fractional[1], 1)
 
+    def test_selected_gzip_frames_stream_in_recorded_order(self):
+        import gzip
+        self.path.write_text("".join("ITEM: TIMESTEP\n"+str(i)+"\nITEM: NUMBER OF ATOMS\n1\n"
+            "ITEM: BOX BOUNDS pp pp pp\n0 8\n0 8\n0 8\nITEM: ATOMS id type xu yu zu\n1 1 "+str(i/10)+" 0 0\n" for i in range(40)))
+        compressed = self.path.with_suffix('.dump.gz')
+        with gzip.open(compressed, 'wb') as stream:
+            stream.write(self.path.read_bytes())
+        frames = Trajectory(compressed)
+        selected = list(frames.iter_frames((0, 7, 21, 39)))
+        self.assertEqual([f.step for f in selected], [0, 7, 21, 39])
+        self.assertEqual(selected, [frames[i] for i in (0, 7, 21, 39)])
+        self.assertEqual([f.step for f in frames.iter_frames()], list(range(40)))
+        for indices in ((3, 2), (0, 0), (-1,), (40,)):
+            with self.assertRaises(ValueError):
+                list(frames.iter_frames(indices))
+
     def test_incomplete_duplicate_nonfinite_and_size_bounds(self):
         for content in (dump().rstrip("\n"), dump(atoms="1 1 0 0 0\n1 1 1 1 1\n"),
                         dump(atoms="1 1 nan 0 0\n2 1 1 1 1\n"), dump()+dump()):

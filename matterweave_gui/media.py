@@ -64,8 +64,8 @@ def export_movie(trajectory_path, destination, *, fps=24, max_frames=600, yaw=.6
         writer = imageio_ffmpeg.write_frames(str(destination), (960, 640), fps=fps,
                                            codec="libx264", pix_fmt_out="yuv420p", ffmpeg_log_level="error")
         writer.send(None)
-        for index in indices:
-            frame = render_frame(trajectory[index], yaw=yaw, pitch=pitch, title=title, dt=dt, time_unit=time_unit)
+        for snapshot in trajectory.iter_frames(indices):
+            frame = render_frame(snapshot, yaw=yaw, pitch=pitch, title=title, dt=dt, time_unit=time_unit)
             writer.send(frame.tobytes())
         writer.close()
         writer = None

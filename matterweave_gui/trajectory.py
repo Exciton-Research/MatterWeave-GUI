@@ -148,6 +148,18 @@ class Trajectory:
             stream.seek(self.offsets[index])
             return _read(stream, self.xyz, self.max_atoms)
 
+    def iter_frames(self, indices=None):
+        """Read increasing selected frames through one stream, including gzip."""
+        selection = range(len(self)) if indices is None else indices
+        previous = -1
+        with self.open() as stream:
+            for index in selection:
+                if type(index) is not int or not 0 <= index < len(self) or index <= previous:
+                    raise ValueError("selected frame indices must increase within the trajectory")
+                stream.seek(self.offsets[index])
+                yield _read(stream, self.xyz, self.max_atoms)
+                previous = index
+
     def open(self):
         return gzip.open(self.path, "rb") if self.path.suffix == ".gz" else self.path.open("rb")
 

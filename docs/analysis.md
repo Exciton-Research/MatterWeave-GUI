@@ -119,3 +119,9 @@ The example below shows the completed 864-atom 300-K copper NPT run over
 fraction reflects numerical roundoff in the zero-momentum constraint.
 
 ![Recorded copper thermal sampling diagnostics](sampling-diagnostics.png)
+
+Movie export visits selected frames in recorded order through one open reader
+after indexing. For gzip input this avoids repeatedly decompressing the earlier
+trajectory for each selected frame. The receipt retains the exact selected
+indices and physical steps; the exporter keeps the existing display frame rate
+and does not interpolate coordinates.
