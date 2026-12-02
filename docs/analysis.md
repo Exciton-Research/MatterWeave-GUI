@@ -2,12 +2,18 @@
 
 ## Filtering experiments and reading elastic responses
 
-The Experiments tab filters saved records by **Model**, **Target (K)** and
-**Atoms**. Filters can be combined and reset to **All**. Missing metadata is
+The Experiments tab filters saved records by **Model**, **Target** and
+**Particles**. Targets retain the recorded units; the copper targets are in
+kelvin. Filters can be combined and reset to **All**. Missing metadata is
 shown as **Not recorded**. Filtering changes the visible selection without
 discarding cases, failures, parent identities or recorded analysis windows.
 Changing a filter clears the selected runs so a hidden run cannot enter a
 comparison accidentally.
+Selecting a row shows its complete case name beneath the table. Both result
+tables have scrollbars so narrow windows can expose the complete columns.
+The **Views** menu lists every tab by its full name; Ctrl+Tab also cycles
+between them. Scientific interpretation remains visible at the minimum
+window size while the result table scrolls.
 
 ![Actual Mishin 600-K, 864-atom study filter](experiment-filters.png)
 

@@ -247,7 +247,7 @@ class App:
         filters.pack(fill="x", pady=(8,0))
         self.study_filters = {}
         self.study_filter_boxes = {}
-        for field,label in (('model','Model'),('target','Target (K)'),('particles','Atoms')):
+        for field,label in (('model','Model'),('target','Target'),('particles','Particles')):
             ttk.Label(filters,text=label).pack(side="left",padx=(0,4))
             variable=tk.StringVar(value='All');self.study_filters[field]=variable
             box=ttk.Combobox(filters,textvariable=variable,values=('All',),state='readonly',width=14)
@@ -256,17 +256,23 @@ class App:
         self.study_caption = tk.StringVar(value="Open a recorded summary.json to inspect every case, including failures.")
         self.study_description=self.study_caption.get()
         ttk.Label(study, textvariable=self.study_caption, wraplength=720).pack(anchor="w", pady=12)
-        self.study_table = ttk.Treeview(study, columns=("family", "result"), height=12)
+        study_grid=ttk.Frame(study);study_grid.pack(fill='both',expand=True)
+        study_grid.rowconfigure(0,weight=1);study_grid.columnconfigure(0,weight=1)
+        self.study_table = ttk.Treeview(study_grid, columns=("family", "result"), height=12)
         self.study_table.heading("#0", text="Case")
         self.study_table.heading("family", text="Experiment")
         self.study_table.heading("result", text="Recorded result")
-        self.study_table.column("#0", width=320)
-        self.study_table.column("family", width=100)
-        self.study_table.column("result", width=250)
-        scroll = ttk.Scrollbar(study, orient="vertical", command=self.study_table.yview)
-        self.study_table.configure(yscrollcommand=scroll.set)
-        scroll.pack(side="right", fill="y")
-        self.study_table.pack(fill="both", expand=True)
+        self.study_table.column("#0", width=320,stretch=False)
+        self.study_table.column("family", width=100,stretch=False)
+        self.study_table.column("result", width=250,stretch=False)
+        scroll = ttk.Scrollbar(study_grid, orient="vertical", command=self.study_table.yview)
+        horizontal=ttk.Scrollbar(study_grid,orient='horizontal',command=self.study_table.xview)
+        self.study_table.configure(yscrollcommand=scroll.set,xscrollcommand=horizontal.set)
+        scroll.grid(row=0,column=1,sticky='ns');horizontal.grid(row=1,column=0,sticky='ew')
+        self.study_table.grid(row=0,column=0,sticky='nsew')
+        self.study_selection_caption=tk.StringVar(value='Select a row to read its complete recorded case name.')
+        ttk.Label(study,textvariable=self.study_selection_caption,wraplength=720,justify='left').pack(anchor='w',pady=4)
+        self.study_table.bind('<<TreeviewSelect>>',lambda event:self.show_study_selection())
         ttk.Button(study, text="Open selected run", command=self.open_study_run).pack(anchor="w", pady=10)
         ttk.Button(study, text="Compare selected replicas (2-8)", command=self.compare_selected).pack(anchor="w", pady=(0, 8))
         ttk.Button(study, text="Compare paired conditions (4-16 runs)", command=self.compare_paired).pack(anchor="w", pady=(0, 8))
@@ -278,16 +284,25 @@ class App:
         self.science_box.pack(fill='x',pady=8)
         self.science_box.bind('<<ComboboxSelected>>',lambda event:self.show_science())
         self.science_caption=tk.StringVar(value='Open a published copper path or stress-convention analysis.json.')
-        ttk.Label(science,textvariable=self.science_caption,wraplength=720,justify='left').pack(anchor='w',pady=(0,8))
-        self.science_table=ttk.Treeview(science,columns=('estimate',),show='tree headings',height=13)
-        self.science_table.heading('#0',text='State or path');self.science_table.column('#0',width=310)
+        self.science_caption_label=ttk.Label(science,textvariable=self.science_caption,wraplength=720,justify='left')
+        self.science_caption_label.pack(anchor='w',pady=(0,8))
+        science_grid=ttk.Frame(science);science_grid.pack(fill='both',expand=True)
+        science_grid.rowconfigure(0,weight=1);science_grid.columnconfigure(0,weight=1)
+        self.science_table=ttk.Treeview(science_grid,columns=('estimate',),show='tree headings',height=13)
+        self.science_table.heading('#0',text='State or path');self.science_table.column('#0',width=310,stretch=False)
         self.science_table.heading('estimate',text='Mean [pointwise 95% interval]')
-        self.science_table.column('estimate',width=360)
-        self.science_table.pack(fill='both',expand=True)
-        ttk.Label(science,text='Eight original parents per temperature group; paired paths retain covariance.\n'
+        self.science_table.column('estimate',width=360,stretch=False)
+        science_y=ttk.Scrollbar(science_grid,orient='vertical',command=self.science_table.yview)
+        science_x=ttk.Scrollbar(science_grid,orient='horizontal',command=self.science_table.xview)
+        self.science_table.configure(yscrollcommand=science_y.set,xscrollcommand=science_x.set)
+        self.science_table.grid(row=0,column=0,sticky='nsew')
+        science_y.grid(row=0,column=1,sticky='ns');science_x.grid(row=1,column=0,sticky='ew')
+        self.science_footer=ttk.Label(science,text='Eight original parents per temperature group; paired paths retain covariance.\n'
             'Coverage is uncalibrated. Stress transformation preserves the loaded states.\n'
             'Fractions depend on model, path and stress convention; they are not clipped to [0,1].',
-            wraplength=720,justify='left').pack(anchor='w',pady=8)
+            wraplength=720,justify='left')
+        self.science_footer.pack(side='bottom',anchor='w',pady=8,before=science_grid)
+        science.bind('<Configure>',lambda event:self.wrap_science(event.width))
         comparison = ttk.Frame(self.tabs, padding=12)
         self.tabs.add(comparison, text="Replica comparison")
         self.comparison_plot = Plot(comparison, "Replica measurements", "temperature", ACCENT)
@@ -329,6 +344,12 @@ class App:
                       pady=(0, 10) if i < 2 else 0)
             self.plots.append(plot)
             plot.on_select = self.select_step
+        self.view_menu=tk.Menu(toolbar,tearoff=False)
+        for tab in self.tabs.tabs():
+            self.view_menu.add_command(label=self.tabs.tab(tab,'text'),command=lambda selected=tab:self.tabs.select(selected))
+        self.view_button=ttk.Menubutton(toolbar,text='Views',menu=self.view_menu)
+        self.view_button.pack(side='left',padx=8)
+        self.tabs.enable_traversal()
         ttk.Label(root, textvariable=self.status, padding=(24, 12), wraplength=1120).pack(fill="x")
         root.protocol("WM_DELETE_WINDOW", self.close)
         root.bind("<Destroy>", self.destroyed, add="+")
@@ -489,6 +510,13 @@ class App:
             else:self.study_table.detach(key)
         self.study_caption.set(f'{len(selected)} visible / '+self.study_description)
 
+    def show_study_selection(self):
+        selected=[key for key in self.study_table.selection() if key in self.study_records]
+        text='Select a row to read its complete recorded case name.'
+        if selected:
+            text=(f'{len(selected)} selected. First case: ' if len(selected)>1 else '')+self.study_records[selected[0]]['name']
+        self.study_selection_caption.set(text)
+
     def open_science(self):
         path=filedialog.askopenfilename(title='Open scientific analysis',filetypes=[('JSON analysis','*.json')])
         if path:
@@ -517,6 +545,10 @@ class App:
             self.science_table.insert('','end',text=key.capitalize()+' volume fraction',values=(interval_text(value),))
         self.science_caption.set(f"{self.science_path.name}\n{entry['label']}\n"
             'Saved parent-level estimates; A/B share cold parents, C/D share warm parents. The groups are independent.')
+
+    def wrap_science(self,width):
+        for label in (self.science_caption_label,self.science_footer):
+            label.configure(wraplength=max(180,width-24))
 
     def open_study_run(self):
         selected = self.study_table.selection()

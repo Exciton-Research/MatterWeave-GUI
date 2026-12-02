@@ -6,7 +6,7 @@ test_scientific_states_and_filters_survive_reloading (test_desktop.Desktop) ... 
 test_thermal_sampling_tab_uses_physical_time_and_selected_window (test_desktop.Desktop) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 2.824s
+Ran 6 tests in 6.167s
 
 OK
-/home/tshi/lammps/matterweave-gui/build/copper-response-science.png
+/home/tshi/lammps/matterweave-gui/build/elastic-response-minimum.png

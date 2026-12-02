@@ -17,7 +17,7 @@ def _interval(value):
     if value is None:
         return None
     fields = ('mean','lower','upper')
-    if not all(isinstance(value.get(k),(int,float)) and isfinite(value[k]) for k in fields):
+    if not all(isinstance(value.get(k),(int,float)) and not isinstance(value[k],bool) and isfinite(value[k]) for k in fields):
         raise ValueError('scientific interval needs finite mean and bounds')
     if not value['lower'] <= value['mean'] <= value['upper']:
         raise ValueError('scientific interval bounds are reversed')
@@ -36,6 +36,8 @@ def science_entries(report):
         else:
             responses = [('cauchy',name,value) for name,value in path['components'].items()]
         for convention,quantity,response in responses:
+            if any(response['states'][key].get('n')!=8 or response['states'][key].get('degrees')!=7 for key in 'ABCD'):
+                raise ValueError('this scientific view requires recorded eight-parent state intervals')
             states = {key:_interval(response['states'][key]) for key in 'ABCD'}
             if any(value is None for value in states.values()):
                 raise ValueError('four recorded states are required')
@@ -44,7 +46,9 @@ def science_entries(report):
             campaign = path['campaign']
             model = path.get('model','mishin' if campaign=='mishin' else 'u3')
             particles = path.get('particles',1372 if campaign=='large' else 864)
-            label = f"{model} | N={particles} | {path['engine']} | {quantity} | {convention}"
+            engine_label={'native':'MatterWeave','lammps':'LAMMPS'}.get(path['engine'],path['engine'])
+            stress_label={'cauchy':'Cauchy','second_piola':'Second Piola'}[convention]
+            label = f"{model} | N={particles} | {engine_label} | {quantity} | {stress_label}"
             entries.append(dict(label=label,model=model,particles=particles,engine=path['engine'],
                 quantity=quantity,convention=convention,states=states,fractions=fractions,contrasts=contrasts))
     if not entries or len({e['label'] for e in entries}) != len(entries):

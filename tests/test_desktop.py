@@ -25,13 +25,21 @@ class Desktop(TestCase):
             app.load_study(path);app.study_filters['target'].set('600');app.filter_study()
             self.assertEqual(app.study_table.get_children(),('1',))
             self.assertEqual(len(app.study_records),2)
+            app.study_table.selection_set(('1',));app.show_study_selection()
+            self.assertEqual(app.study_selection_caption.get(),'1')
             app.load_study(path);self.assertEqual(app.study_table.get_children(),('0','1'))
             path=folder/'analysis.json';path.write_text(json.dumps(report()));app.load_science(path);root.update()
             self.assertEqual(len(app.science_table.get_children()),7)
             app.science_choice.set(app.science_box['values'][1]);app.show_science()
-            self.assertIn('second_piola',app.science_caption.get())
+            self.assertIn('Second Piola',app.science_caption.get())
             text=' '.join(str(app.science_table.item(i)) for i in app.science_table.get_children())
             self.assertIn('Withheld',text);self.assertIn('1.200000',text)
+            root.geometry('980x680');root.update()
+            self.assertTrue(app.science_footer.winfo_ismapped())
+            self.assertLessEqual(app.science_footer.winfo_y()+app.science_footer.winfo_height(),app.science_footer.master.winfo_height())
+            self.assertEqual(app.view_menu.index('end'),5)
+            app.view_menu.invoke(5);root.update()
+            self.assertEqual(app.tabs.tab(app.tabs.select(),'text'),'Replica comparison')
 
     def test_paired_conditions_use_shared_parents_and_equal_physical_windows(self):
         import tkinter as tk
