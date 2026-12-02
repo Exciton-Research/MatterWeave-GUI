@@ -9,7 +9,7 @@ from queue import Empty, Queue
 from threading import Thread
 from zipfile import BadZipFile
 import tkinter as tk
-from tkinter import filedialog, messagebox, ttk
+from tkinter import filedialog, font as tkfont, messagebox, ttk
 
 from .session import Samples, Session, has_arrays, inspect_input
 from .playback import Playback
@@ -68,6 +68,15 @@ class Plot(tk.Canvas):
         if not points:
             self.create_text(width/2, height/2, text="Waiting for simulation data", fill=MUTED)
             return
+        ymin, ymax = min(p[1] for p in points), max(p[1] for p in points)
+        padding = max((ymax-ymin)*.08, abs(ymin)*.01, 1e-8)
+        ymin, ymax = ymin-padding, ymax+padding
+        ticks = [f"{ymax-(ymax-ymin)*i/3:.4g}" for i in range(4)]
+        tick_font = ("TkDefaultFont", 9)
+        metrics = tkfont.Font(root=self, font=tick_font)
+        left = max(left, max(metrics.measure(label) for label in ticks)+20)
+        if right <= left:
+            return
         xmin, xmax = min(p[0] for p in points), max(p[0] for p in points)
         self.bounds = left, right, xmin, xmax
         if self.analysis_window is not None:
@@ -77,14 +86,10 @@ class Plot(tk.Canvas):
                     a = left+(right-left)*(lower-xmin)/max(xmax-xmin, 1)
                     b = left+(right-left)*(upper-xmin)/max(xmax-xmin, 1)
                     self.create_rectangle(a, top, b, bottom, fill="#eef0f3", outline="", tags="excluded")
-        ymin, ymax = min(p[1] for p in points), max(p[1] for p in points)
-        padding = max((ymax-ymin)*.08, abs(ymin)*.01, 1e-8)
-        ymin, ymax = ymin-padding, ymax+padding
-        for i in range(4):
+        for i, label in enumerate(ticks):
             y = top + (bottom-top)*i/3
-            value = ymax - (ymax-ymin)*i/3
             self.create_line(left, y, right, y, fill="#e8edf0")
-            self.create_text(left-9, y, text=f"{value:.4g}", anchor="e", fill=MUTED, font=("TkDefaultFont", 9))
+            self.create_text(left-9, y, text=label, anchor="e", fill=MUTED, font=tick_font)
         for step, anchor, x in ((xmin, "w", left), (xmax, "e", right)):
             self.create_text(x, bottom+15, text=f"{step*self.x_scale:.5g}", anchor=anchor, fill=MUTED, font=("TkDefaultFont", 9))
         self.create_text((left+right)/2, bottom+15, text=self.x_label, fill=MUTED, font=("TkDefaultFont", 9))

@@ -26,6 +26,6 @@ test_sorted_ids_periodic_wrapping_and_seeking (test_trajectory.Trajectories.test
 test_tilted_origin_and_nonperiodic_axis (test_trajectory.Trajectories.test_tilted_origin_and_nonperiodic_axis) ... ok
 
 ----------------------------------------------------------------------
-Ran 26 tests in 38.830s
+Ran 26 tests in 24.774s
 
 OK (skipped=5)

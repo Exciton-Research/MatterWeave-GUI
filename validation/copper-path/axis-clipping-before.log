@@ -1,0 +1,26 @@
+test_comparison_distinguishes_replicas_from_mixed_conditions (test_desktop.Desktop) ... ok
+test_load_run_plot_and_close (test_desktop.Desktop) ... ok
+test_material_observables_keep_physical_axes_and_step_selection (test_desktop.Desktop) ... FAIL
+test_paired_conditions_use_shared_parents_and_equal_physical_windows (test_desktop.Desktop) ... ok
+test_thermal_sampling_tab_uses_physical_time_and_selected_window (test_desktop.Desktop) ... ok
+
+======================================================================
+FAIL: test_material_observables_keep_physical_axes_and_step_selection (test_desktop.Desktop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tshi/lammps/matterweave-gui/tests/test_desktop.py", line 84, in test_material_observables_keep_physical_axes_and_step_selection
+    self.assertGreaterEqual(plot.bbox(item)[0],0)
+AssertionError: -4 not greater than or equal to 0
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.693s
+
+FAILED (failures=1)
+Traceback (most recent call last):
+  File "/tmp/mw-gui-full-path-display.py", line 18, in <module>
+    subprocess.run(['/tmp/gpview-jammy-root/usr/bin/python3.10','-S','-m','unittest','discover','-s','tests','-p','test_desktop.py','-v'],env=gui_env,cwd=base,check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/tmp/gpview-jammy-root/usr/bin/python3.10', '-S', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_desktop.py', '-v']' returned non-zero exit status 1.

@@ -5,7 +5,7 @@ test_paired_conditions_use_shared_parents_and_equal_physical_windows (test_deskt
 test_thermal_sampling_tab_uses_physical_time_and_selected_window (test_desktop.Desktop) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 6.414s
+Ran 5 tests in 5.061s
 
 OK
-/home/tshi/lammps/matterweave-gui/build/copper-path-guidance-desktop.png
+/home/tshi/lammps/matterweave-gui/build/copper-path-full-study.png

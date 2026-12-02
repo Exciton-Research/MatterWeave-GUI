@@ -49,10 +49,10 @@ class Desktop(TestCase):
         app = App(root)
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)
-            (folder/"energies.csv").write_text("step,total,temperature,pressure,lattice,volume,pxx\n"
-                "0,-3,300,0,3.61,1000,1\n100,-2,310,1,3.62,1010,2\n200,-1,300,0,3.63,1020,3\n")
+            (folder/"energies.csv").write_text("step,total,temperature,pressure,lattice,volume,pxx,pxy\n"
+                "0,-3,300,0,3.61,1000,1,.007643\n100,-2,310,1,3.62,1010,2,.003048\n200,-1,300,0,3.63,1020,3,-.00653739\n")
             (folder/"run.json").write_text(json.dumps(dict(dt=.002, time_unit="ps", status="completed",
-                units=dict(lattice="angstrom", temperature="K", volume="angstrom^3", pxx="GPa"))))
+                units=dict(lattice="angstrom", temperature="K", volume="angstrom^3", pxx="GPa", pxy="GPa"))))
             app.load_result(folder)
             self.assertIn("lattice", app.observable_box["values"])
             self.assertIn("Time: ps", app.summary.get())
@@ -75,6 +75,14 @@ class Desktop(TestCase):
             plot.select(SimpleNamespace(x=(left+right)/2))
             self.assertEqual(plot.cursor, 100)
             self.assertIn("observed step 100", app.cursor_caption.get())
+            app.observable.set("pxy"); app.select_observable()
+            root.geometry("980x680"); root.update()
+            labels=[item for item in plot.find_all() if plot.type(item)=='text'
+                    and plot.itemcget(item,'anchor')=='e' and float(plot.coords(item)[0])<plot.bounds[0]]
+            self.assertEqual(len(labels),4)
+            for item in labels:
+                self.assertGreaterEqual(plot.bbox(item)[0],0)
+                self.assertLessEqual(plot.bbox(item)[2],plot.winfo_width())
 
     def test_comparison_distinguishes_replicas_from_mixed_conditions(self):
         import tkinter as tk

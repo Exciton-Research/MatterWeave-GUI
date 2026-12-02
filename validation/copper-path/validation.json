@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "base_commit": "ad80ab6abd8b9fb705d75ed8fd9bf3a83dcba5e4",
+  "base_commit": "ca43dfdbb18ccfdf0aff54fa6866997d665c7186",
   "unique_test_cases": 26,
   "headless_python": "3.14.4",
   "headless_numpy": "2.5.5",
@@ -20,7 +20,7 @@
   "runtime_sha256": {
     "matterweave_gui/__init__.py": "89f019b7fa18f94fbdd9de7b03d78150826187095c8278be459e6b8f825c3235",
     "matterweave_gui/__main__.py": "d47a62d4f4125db64faaa4ef39b64042fa9a5eae61097f37c8bb743c75483827",
-    "matterweave_gui/app.py": "2c0fb46e3d991a30c9c0adb387ac589ef227a342f6eb68741995ebba75820382",
+    "matterweave_gui/app.py": "7d7db76d92e52d873e739a7c1ccde399d406a9679c9ee58b0fe77f96bccc5dac",
     "matterweave_gui/media.py": "6c6fb620280cbf117c03f1f2b6d0a2bf7cf0df67e404f74d9a1f3b595d7208b9",
     "matterweave_gui/playback.py": "b3ce93e5fd58092020e9c17624731dd22ce12b18c0e4c3a07b497a59ee33748c",
     "matterweave_gui/results.py": "4987e6c03603a976192ee99141c0ae7405dc7585c761d6201b9d2560a5f817ee",
@@ -28,15 +28,26 @@
     "matterweave_gui/trajectory.py": "81081eaf101584de8e69142a3b7a045f266d4aa1f6473df25ba0d5a4c333a884"
   },
   "test_sha256": {
-    "tests/test_desktop.py": "792a1f508753347f7a1a8d2a55f9428125ae02c54ef53016f9fadcd991fe3fcb",
+    "tests/test_desktop.py": "9504c6234015f7ba7673bcb092e3c4db48c27a36319b52d7c2db5fddfae9e59d",
     "tests/test_results.py": "fd2c5b056f17fedf266ab407f346179b61083ba0b0c9d353be4e9b0fd6a2b01c",
     "tests/test_session.py": "8a1bb08dc7c8ae5359e9bf9df8aae4f9919b3ac24098c886dacc012037005dfe",
     "tests/test_trajectory.py": "3b8a5f28e04e814d127450d343029d809eb37d19da6dc2e7229392d919ead20a"
   },
   "artifacts": {
-    "README.md": "684121788e7a3fdd8c625b5c6c6e54df3953a7da8878a32abef89881ca9c4a23",
-    "desktop.log": "af077ca6aaa8035beefa62b427ec03b7a1e954d7af874140d97d4a921138576f",
-    "headless.log": "61e348c3609878ccf96ea6137d7468ba23a62e16d1140f2d79c67afd3339f76a"
+    "README.md": "b1e2220cee6e6b3bfd86111256f961478611d5205f8e970eaff0c0c4046c2775",
+    "axis-clipping-before.log": "9f9a9e8ffc4d07c2a14e078aef3574cc7767672938aedffac7395ca5d18904e5",
+    "desktop.log": "0ea137fd1576af263110e7b4cd72ba9c7e269b7cead2e19493c4b2f7c57adf78",
+    "headless.log": "2a152924ffb50a89116034a9939be3ca4edd486da27fd53c88375121ba12e47e"
   },
-  "scope": "Exact tested module bytes, then committed with this receipt; the base commit is context, not a claim that the preceding app.py bytes were tested."
+  "scope": "Exact tested module bytes, then committed with this receipt; the base commit is context, not a claim that the preceding app.py bytes were tested.",
+  "plot_clipping_regression": {
+    "baseline_failed": true,
+    "after_passed": true,
+    "minimum_window": [
+      980,
+      680
+    ],
+    "before_log": "axis-clipping-before.log",
+    "scope": "Small signed pressure tick labels remain wholly inside the actual Tk canvas."
+  }
 }
