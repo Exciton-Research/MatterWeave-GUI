@@ -43,6 +43,7 @@ class Curvature(TestCase):
         entry = self.read(report())[0]
         with TemporaryDirectory() as tmp:
             path = Path(tmp)/'curve.csv'; export_csv(entry, 'Shear vs increment', path)
+            self.assertNotIn(b'\r', path.read_bytes())
             with path.open() as stream:
                 rows = list(csv.DictReader(stream))
         self.assertEqual(len(rows), 15)

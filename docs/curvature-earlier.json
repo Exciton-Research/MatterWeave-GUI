@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "analysis_sha256": "9967168e8ae3a6869a2a83e117f58b6183142b669afb247ccee1dbf81084b9a6",
+  "definition_sha256": "6b5ffb2f50d0c567be0b076fdb04593d78ef4eac0a89f7ea47d8ffa14a0be0a2",
+  "condition": "mishin-N864-T600 | earlier study",
+  "mode": "Shear vs increment",
+  "conditions": 3,
+  "table_rows": [
+    [
+      "0.0001",
+      "64.876916 [64.451364, 65.302468]"
+    ],
+    [
+      "Reference",
+      "64.927665 [64.907533, 64.947797]"
+    ],
+    [
+      "Reference",
+      "64.916596 [64.887662, 64.945530]"
+    ]
+  ],
+  "footer": "Earlier study: only one recorded increment; convergence is not established. Curvature window [64,160) ps; any earlier strain window is labeled separately. Pointwise 95% Student intervals across eight parents (7 degrees of freedom). Coverage is uncalibrated; estimates are conditional on the recorded window, increment and shell width. These diagnostics do not certify equilibration.",
+  "geometry": [
+    980,
+    680
+  ],
+  "footer_visible": true,
+  "real_curvature_views_verified": 9,
+  "source_protocol_sha256": "6b5ffb2f50d0c567be0b076fdb04593d78ef4eac0a89f7ea47d8ffa14a0be0a2",
+  "scope": "Real earlier archive; one increment, not a convergence demonstration. All nine scientific views checked against original bounds. Selected CSV/PNG/PDF exports include source and definition provenance.",
+  "python310_plotting": {
+    "passed": true,
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+    "numpy": "1.24.4",
+    "matplotlib": "3.8.4",
+    "conditions": 3,
+    "views": 9,
+    "files": 36
+  },
+  "export_csv_identical_across_python_versions": true,
+  "svg_provenance_verified": 18,
+  "module_sha256": {
+    "__init__.py": "89f019b7fa18f94fbdd9de7b03d78150826187095c8278be459e6b8f825c3235",
+    "__main__.py": "d47a62d4f4125db64faaa4ef39b64042fa9a5eae61097f37c8bb743c75483827",
+    "app.py": "e1131107ec696250fc3138b3d2e64f643b71c6f21bee38e6bf569976ed0ba090",
+    "curvature.py": "73d4ad5e406fcc40ccd1be2701666e6536cf4a62de65592c38ce39ccacb4abbf",
+    "curvature_view.py": "523d5b3141ad2d7868dbc2f471aa4bec65de89dbaa35980df57305ced90ad50a",
+    "media.py": "6c6fb620280cbf117c03f1f2b6d0a2bf7cf0df67e404f74d9a1f3b595d7208b9",
+    "playback.py": "b3ce93e5fd58092020e9c17624731dd22ce12b18c0e4c3a07b497a59ee33748c",
+    "results.py": "4987e6c03603a976192ee99141c0ae7405dc7585c761d6201b9d2560a5f817ee",
+    "science.py": "b0eb6b5d97868e912243254f76cd0e67afa2077d22a18ac11b165fb229ec582d",
+    "session.py": "d8149abeae09f3729940b97372be7fafec39a4ed83d5d2e04c53375e05710a72",
+    "trajectory.py": "81081eaf101584de8e69142a3b7a045f266d4aa1f6473df25ba0d5a4c333a884"
+  },
+  "portable_csv_newlines": true,
+  "artifacts_sha256": {
+    "docs/curvature-earlier.png": "985cabcad3347e9eca1377ec6392cb651426bcb9b6ef1a9da82e5be8e4809248",
+    "validation/copper-ensemble/earlier-mishin.csv": "a4669fce971d6905817c587610933553e1fd2a4466bce2c89bc489e9890ec526",
+    "validation/copper-ensemble/earlier-mishin.png": "d8978a2efa573e8383b6f7fd3af26e63bfbc95952531fd5685cad773abf529f8",
+    "validation/copper-ensemble/earlier-mishin.pdf": "f8baa262c0cc7563270c12c4e2b0fbca53dcdec637c9f0b655c39953a39acadc"
+  }
+}

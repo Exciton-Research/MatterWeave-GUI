@@ -148,7 +148,7 @@ def export_csv(entry, mode, path):
         fields = ('source_sha256', 'definition_sha256', 'definition_kind', 'condition', 'mode', 'kind', 'estimator', 'parameter', 'parameter_unit',
                   'mean_GPa', 'lower_GPa', 'upper_GPa', 'parents', 'degrees', 'diagnostic_margin_GPa',
                   'within_margin', 'uncertainty')
-        writer = csv.DictWriter(stream, fieldnames=fields); writer.writeheader()
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\n'); writer.writeheader()
         for kind, groups in (('curve', view['curves']), ('reference', view['references'])):
             for group in groups:
                 for value in group['points'] if kind == 'curve' else [group]:

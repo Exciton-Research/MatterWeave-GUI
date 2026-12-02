@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "distinct_tests": 36,
+  "real_tk_cases": 7,
+  "module_sha256": {
+    "__init__.py": "89f019b7fa18f94fbdd9de7b03d78150826187095c8278be459e6b8f825c3235",
+    "__main__.py": "d47a62d4f4125db64faaa4ef39b64042fa9a5eae61097f37c8bb743c75483827",
+    "app.py": "e1131107ec696250fc3138b3d2e64f643b71c6f21bee38e6bf569976ed0ba090",
+    "curvature.py": "73d4ad5e406fcc40ccd1be2701666e6536cf4a62de65592c38ce39ccacb4abbf",
+    "curvature_view.py": "523d5b3141ad2d7868dbc2f471aa4bec65de89dbaa35980df57305ced90ad50a",
+    "media.py": "6c6fb620280cbf117c03f1f2b6d0a2bf7cf0df67e404f74d9a1f3b595d7208b9",
+    "playback.py": "b3ce93e5fd58092020e9c17624731dd22ce12b18c0e4c3a07b497a59ee33748c",
+    "results.py": "4987e6c03603a976192ee99141c0ae7405dc7585c761d6201b9d2560a5f817ee",
+    "science.py": "b0eb6b5d97868e912243254f76cd0e67afa2077d22a18ac11b165fb229ec582d",
+    "session.py": "d8149abeae09f3729940b97372be7fafec39a4ed83d5d2e04c53375e05710a72",
+    "trajectory.py": "81081eaf101584de8e69142a3b7a045f266d4aa1f6473df25ba0d5a4c333a884"
+  },
+  "executions": {
+    "py314-headless": {
+      "tests": 36,
+      "skips": 7,
+      "passed": true,
+      "log": "py314-headless.log",
+      "sha256": "14c4a83344d100c25fbf10fa65229448ddb71c263d06f4e2448e6e8c1709c1a7"
+    },
+    "py310-desktop": {
+      "tests": 36,
+      "skips": 0,
+      "passed": true,
+      "log": "py310-desktop.log",
+      "sha256": "c661f1389138e6ecc54c2a49a5d0879301980382b048d6e12e9e4831f7ebd701"
+    }
+  },
+  "actual_earlier_analysis": {
+    "conditions": 3,
+    "views": 9,
+    "minimum_window_pixels": [
+      980,
+      680
+    ],
+    "scientific_view_sha256": "fb07387efa35e8f8b8d9eb696167e3c633e5b894c5c7f92da6dd589e335942a0",
+    "python310_plotting": {
+      "passed": true,
+      "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+      "numpy": "1.24.4",
+      "matplotlib": "3.8.4",
+      "conditions": 3,
+      "views": 9,
+      "files": 36
+    },
+    "python314_plotting": {
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "matplotlib": "3.11.2"
+    },
+    "csv_identical_across_python_versions": true,
+    "svg_provenance_descriptions_verified": 18
+  },
+  "artifacts": {
+    "earlier-mishin.csv": "a4669fce971d6905817c587610933553e1fd2a4466bce2c89bc489e9890ec526",
+    "earlier-mishin.pdf": "f8baa262c0cc7563270c12c4e2b0fbca53dcdec637c9f0b655c39953a39acadc",
+    "earlier-mishin.png": "d8978a2efa573e8383b6f7fd3af26e63bfbc95952531fd5685cad773abf529f8",
+    "py310-desktop.log": "c661f1389138e6ecc54c2a49a5d0879301980382b048d6e12e9e4831f7ebd701",
+    "py314-headless.log": "14c4a83344d100c25fbf10fa65229448ddb71c263d06f4e2448e6e8c1709c1a7"
+  },
+  "scope": "All 36 distinct GUI tests pass with Python 3.10 and isolated Tk/NumPy/media dependencies. The separate headless Python 3.14 run explicitly skips its seven display tests. Actual earlier scientific views and all figure formats are checked separately; earlier one-increment data do not establish convergence. Fresh-data reading and package checks have later receipts."
+}
