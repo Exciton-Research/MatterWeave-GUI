@@ -45,13 +45,16 @@ class Curvature(TestCase):
             path = Path(tmp)/'curve.csv'; export_csv(entry, 'Shear vs increment', path)
             with path.open() as stream:
                 rows = list(csv.DictReader(stream))
-        self.assertEqual(len(rows), 9)
+        self.assertEqual(len(rows), 15)
         refs = [r for r in rows if r['kind'] == 'reference']
         self.assertEqual(len(refs), 3)
         self.assertTrue(all(r['parameter'] == r['parameter_unit'] == '' for r in refs))
         self.assertTrue(all(r['source_sha256'] == entry['source_sha256'] for r in rows))
         self.assertEqual(rows[0]['lower_GPa'], '69.9')
         self.assertIn('uncalibrated', rows[0]['uncertainty'])
+        self.assertEqual(rows[-1]['kind'], 'diagnostic')
+        self.assertEqual(rows[-1]['diagnostic_margin_GPa'], '0.2')
+        self.assertEqual(rows[-1]['within_margin'], 'True')
         self.assertEqual(entry['modes']['Shear vs shell width']['parameter_unit'], 'angstrom')
 
     def test_inconclusive_difference_is_displayable_but_false_pass_is_rejected(self):

@@ -41,8 +41,10 @@ reference is invented for that cold case.
 
 **Export CSV...** writes the selected mode's complete mean and interval bounds,
 parameter units, condition, source analysis SHA256 and uncertainty qualifications.
-Reference bands have an empty parameter field. **Export figure...** writes a PNG,
-PDF or SVG with the source hash in its metadata and caption, using the optional
+Reference bands have an empty parameter field. The CSV also retains every paired
+numerical diagnostic, its declared margin and its saved decision, with empty
+increment fields. **Export figure...** writes a PNG, PDF or SVG with the source
+hash in its metadata and caption, using the optional
 `plots` extra described in the README. Exporting a figure runs in the background;
 closing waits for an active export. Export uses the selected saved estimates,
 without fitting, extrapolating, filtering failed numerical checks or treating

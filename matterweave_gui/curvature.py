@@ -140,7 +140,8 @@ def export_csv(entry, mode, path):
     view = entry['modes'][mode]
     with Path(path).open('w', newline='', encoding='utf-8') as stream:
         fields = ('source_sha256', 'condition', 'mode', 'kind', 'estimator', 'parameter', 'parameter_unit',
-                  'mean_GPa', 'lower_GPa', 'upper_GPa', 'uncertainty')
+                  'mean_GPa', 'lower_GPa', 'upper_GPa', 'parents', 'degrees', 'diagnostic_margin_GPa',
+                  'within_margin', 'uncertainty')
         writer = csv.DictWriter(stream, fieldnames=fields); writer.writeheader()
         for kind, groups in (('curve', view['curves']), ('reference', view['references'])):
             for group in groups:
@@ -148,7 +149,12 @@ def export_csv(entry, mode, path):
                     writer.writerow(dict(source_sha256=entry['source_sha256'], condition=entry['label'], mode=mode,
                         kind=kind, estimator=group['label'], parameter=value.get('parameter', ''),
                         parameter_unit=view['parameter_unit'] if kind == 'curve' else '', mean_GPa=value['mean'],
-                        lower_GPa=value['lower'], upper_GPa=value['upper'], uncertainty=entry['note']))
+                        lower_GPa=value['lower'], upper_GPa=value['upper'], parents=8, degrees=7, uncertainty=entry['note']))
+        for value in entry['checks']:
+            writer.writerow(dict(source_sha256=entry['source_sha256'], condition=entry['label'], mode=mode,
+                kind='diagnostic', estimator=value['name'], mean_GPa=value['mean'], lower_GPa=value['lower'],
+                upper_GPa=value['upper'], parents=8, degrees=7, diagnostic_margin_GPa=value['margin'],
+                within_margin=value['within_margin'], uncertainty=entry['note']))
 
 
 def export_figure(entry, mode, path):
