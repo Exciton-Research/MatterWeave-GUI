@@ -14,12 +14,14 @@ UNCERTAINTY = ('Pointwise 95% Student intervals across eight parents (7 degrees 
 
 
 def interval(value):
-    if value.get('n') != 8 or value.get('degrees') != 7:
+    if not isinstance(value, dict) or value.get('n') != 8 or value.get('degrees') != 7:
         raise ValueError('Recorded eight-parent intervals with 7 degrees of freedom are required')
     return _interval(value)
 
 
 def positive(value):
+    if isinstance(value, bool):
+        raise ValueError('Increments and shell widths must be positive and finite')
     value = float(value)
     if not isfinite(value) or value <= 0:
         raise ValueError('Increments and shell widths must be positive and finite')

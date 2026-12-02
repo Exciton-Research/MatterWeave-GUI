@@ -39,6 +39,14 @@ shear reference comes from an earlier, explicitly labeled [32,96) ps window;
 the later uniaxial C11/C12 results are not relabeled as C44. No Green-shear strain
 reference is invented for that cold case.
 
+![Actual archived Mishin one-increment response at the minimum window size](curvature-earlier.png)
+
+This example reads the three earlier-study conditions and selects the
+864-atom Mishin 600-K response. The single point and both finite-strain
+bands come directly from the saved intervals; a line between invented
+increments is not drawn. The table scrolls while the uncertainty explanation
+remains visible at 980 by 680 pixels.
+
 **Export CSV...** writes the selected mode's complete mean and interval bounds,
 parameter units, condition, source analysis SHA256 and uncertainty qualifications.
 The definition hash identifies the adjacent earlier protocol bytes, or the
