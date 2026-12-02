@@ -119,39 +119,45 @@ def load_analysis(path):
     schema = report.get('schema')
     if schema == 'matterweave-copper-ensemble-v1':
         protocol = report['analysis_protocol']; entries = [_new(c, protocol) for c in report['conditions']]
+        definition = json.dumps(protocol, sort_keys=True, separators=(',', ':'), allow_nan=False).encode('ascii')
+        definition_kind = 'Canonical embedded analysis protocol (sorted compact JSON)'
         if len(entries) != 8:
             raise ValueError('The fresh confirmation requires all eight model/corner conditions')
         identities = {(c['condition']['model'], c['condition']['corner']) for c in report['conditions']}
         if identities != {(model, corner) for model in ('u3', 'mishin') for corner in 'ABCD'}:
             raise ValueError('Both complete model/corner sets are required')
     elif schema == 'matterweave-copper-response-v1':
-        protocol = json.loads(path.with_name('protocol.json').read_bytes())
+        definition = path.with_name('protocol.json').read_bytes(); protocol = json.loads(definition)
+        definition_kind = 'Adjacent original protocol.json bytes'
         entries = [_old(c, protocol) for c in report['conditions']]
     else:
         raise ValueError('Choose a copper ensemble or response analysis.json')
     if not entries or len({e['label'] for e in entries}) != len(entries):
         raise ValueError('Recorded conditions must be distinct and nonempty')
     for entry in entries:
-        entry.update(source_sha256=sha256(payload).hexdigest(), source_path=str(path.resolve()), schema=schema)
+        entry.update(source_sha256=sha256(payload).hexdigest(), source_path=str(path.resolve()), schema=schema,
+                     definition_sha256=sha256(definition).hexdigest(), definition_kind=definition_kind)
     return entries
 
 
 def export_csv(entry, mode, path):
     view = entry['modes'][mode]
     with Path(path).open('w', newline='', encoding='utf-8') as stream:
-        fields = ('source_sha256', 'condition', 'mode', 'kind', 'estimator', 'parameter', 'parameter_unit',
+        fields = ('source_sha256', 'definition_sha256', 'definition_kind', 'condition', 'mode', 'kind', 'estimator', 'parameter', 'parameter_unit',
                   'mean_GPa', 'lower_GPa', 'upper_GPa', 'parents', 'degrees', 'diagnostic_margin_GPa',
                   'within_margin', 'uncertainty')
         writer = csv.DictWriter(stream, fieldnames=fields); writer.writeheader()
         for kind, groups in (('curve', view['curves']), ('reference', view['references'])):
             for group in groups:
                 for value in group['points'] if kind == 'curve' else [group]:
-                    writer.writerow(dict(source_sha256=entry['source_sha256'], condition=entry['label'], mode=mode,
+                    writer.writerow(dict(source_sha256=entry['source_sha256'], definition_sha256=entry['definition_sha256'],
+                        definition_kind=entry['definition_kind'], condition=entry['label'], mode=mode,
                         kind=kind, estimator=group['label'], parameter=value.get('parameter', ''),
                         parameter_unit=view['parameter_unit'] if kind == 'curve' else '', mean_GPa=value['mean'],
                         lower_GPa=value['lower'], upper_GPa=value['upper'], parents=8, degrees=7, uncertainty=entry['note']))
         for value in entry['checks']:
-            writer.writerow(dict(source_sha256=entry['source_sha256'], condition=entry['label'], mode=mode,
+            writer.writerow(dict(source_sha256=entry['source_sha256'], definition_sha256=entry['definition_sha256'],
+                definition_kind=entry['definition_kind'], condition=entry['label'], mode=mode,
                 kind='diagnostic', estimator=value['name'], mean_GPa=value['mean'], lower_GPa=value['lower'],
                 upper_GPa=value['upper'], parents=8, degrees=7, diagnostic_margin_GPa=value['margin'],
                 within_margin=value['within_margin'], uncertainty=entry['note']))
@@ -177,5 +183,7 @@ def export_figure(entry, mode, path):
     suffix = Path(path).suffix.lower()
     if suffix not in ('.png', '.pdf', '.svg'):
         raise ValueError('Choose a PNG, PDF or SVG figure')
-    metadata = {'Title': entry['label'], 'Subject': entry['note'], 'Keywords': entry['source_sha256']} if suffix == '.pdf' else {'Description': entry['note']+' Source SHA256: '+entry['source_sha256']}
+    provenance = (' Source SHA256: '+entry['source_sha256']+' Definition SHA256: '+entry['definition_sha256']+
+                  ' ('+entry['definition_kind']+')')
+    metadata = {'Title': entry['label'], 'Subject': entry['note']+provenance, 'Keywords': entry['source_sha256']} if suffix == '.pdf' else {'Description': entry['note']+provenance}
     figure.savefig(path, dpi=180, metadata=metadata)

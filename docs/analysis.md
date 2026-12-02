@@ -41,6 +41,10 @@ reference is invented for that cold case.
 
 **Export CSV...** writes the selected mode's complete mean and interval bounds,
 parameter units, condition, source analysis SHA256 and uncertainty qualifications.
+The definition hash identifies the adjacent earlier protocol bytes, or the
+fresh report's embedded analysis protocol serialized as sorted compact JSON.
+Changing an earlier protocol therefore changes export provenance even if
+the analysis file itself stays identical.
 Reference bands have an empty parameter field. The CSV also retains every paired
 numerical diagnostic, its declared margin and its saved decision, with empty
 increment fields. **Export figure...** writes a PNG, PDF or SVG with the source

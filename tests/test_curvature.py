@@ -89,7 +89,12 @@ class Curvature(TestCase):
                 load_analysis(path)
             (folder/'protocol.json').write_text(json.dumps(dict(born_increment=.0001, conditions=[value['conditions'][0]['condition']])))
             entry = load_analysis(path)[0]
+            protocol = json.loads((folder/'protocol.json').read_text()); protocol['born_increment'] = .0003
+            (folder/'protocol.json').write_text(json.dumps(protocol)); changed = load_analysis(path)[0]
         mode = entry['modes']['Shear vs increment']
         self.assertEqual(len(mode['curves'][0]['points']), 1)
         self.assertEqual(mode['references'], [])
         self.assertIn('convergence is not established', entry['note'])
+        self.assertEqual(entry['source_sha256'], changed['source_sha256'])
+        self.assertNotEqual(entry['definition_sha256'], changed['definition_sha256'])
+        self.assertEqual(changed['modes']['Shear vs increment']['curves'][0]['points'][0]['parameter'], .0003)
