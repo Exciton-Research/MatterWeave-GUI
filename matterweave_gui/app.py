@@ -882,6 +882,8 @@ class App:
         if ((self.export_thread is not None and self.export_thread.is_alive()) or
                 (self.curvature.export_thread is not None and self.curvature.export_thread.is_alive())):
             self.closing = True
+            if self.session.active:
+                self.session.stop()
             self.status.set("Closing when the export finishes.")
             return
         if self.session.active:

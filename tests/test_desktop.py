@@ -36,10 +36,16 @@ class Desktop(TestCase):
             self.assertEqual(app.curvature.plot.view['parameter_unit'], 'angstrom')
             self.assertFalse(app.curvature.plot.find_withtag('reference'))
             from types import SimpleNamespace
+            from unittest.mock import Mock
+            original_session = app.session
+            stopping = Mock()
+            app.session = SimpleNamespace(active=True, stop=stopping)
             app.curvature.export_thread = SimpleNamespace(is_alive=lambda: True)
             app.close()
             self.assertTrue(app.closing)
             self.assertTrue(root.winfo_exists())
+            stopping.assert_called_once_with()
+            app.session = original_session
             app.curvature.export_thread = None
 
     def test_scientific_states_and_filters_survive_reloading(self):
