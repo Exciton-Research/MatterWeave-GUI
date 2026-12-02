@@ -12,6 +12,36 @@ from unittest import TestCase, skipUnless
 @skipUnless(importlib.util.find_spec("tkinter") is not None and
             (os.environ.get("DISPLAY") or os.name == "nt"), "requires Tk and a desktop display")
 class Desktop(TestCase):
+    def test_curvature_plot_and_uncertainty_remain_usable_at_minimum_size(self):
+        import tkinter as tk
+        from matterweave_gui.app import App
+        from test_curvature import report
+        root = tk.Tk(); self.addCleanup(lambda: root.destroy() if root.winfo_exists() else None)
+        app = App(root); root.geometry('980x680')
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/'analysis.json'; path.write_text(json.dumps(report()))
+            app.curvature.load(path); app.view_menu.invoke(6); root.update()
+            self.assertEqual(app.tabs.tab(app.tabs.select(), 'text'), 'Curvature')
+            self.assertEqual(len(app.curvature.condition_box['values']), 8)
+            self.assertTrue(app.curvature.plot.find_withtag('interval'))
+            self.assertTrue(app.curvature.plot.find_withtag('reference'))
+            self.assertEqual(len(app.curvature.table.get_children()), 15)
+            footer = app.curvature.footer
+            self.assertTrue(footer.winfo_ismapped())
+            self.assertLessEqual(footer.winfo_y()+footer.winfo_height(), footer.master.winfo_height())
+            self.assertIn('uncalibrated', footer.cget('text'))
+            for item in app.curvature.plot.find_withtag('ylabel'):
+                self.assertGreaterEqual(app.curvature.plot.bbox(item)[0], 0)
+            app.curvature.mode.set('Cutoff boundary vs shell width'); app.curvature.show(); root.update()
+            self.assertEqual(app.curvature.plot.view['parameter_unit'], 'angstrom')
+            self.assertFalse(app.curvature.plot.find_withtag('reference'))
+            from types import SimpleNamespace
+            app.curvature.export_thread = SimpleNamespace(is_alive=lambda: True)
+            app.close()
+            self.assertTrue(app.closing)
+            self.assertTrue(root.winfo_exists())
+            app.curvature.export_thread = None
+
     def test_scientific_states_and_filters_survive_reloading(self):
         import tkinter as tk
         from matterweave_gui.app import App
@@ -37,7 +67,7 @@ class Desktop(TestCase):
             root.geometry('980x680');root.update()
             self.assertTrue(app.science_footer.winfo_ismapped())
             self.assertLessEqual(app.science_footer.winfo_y()+app.science_footer.winfo_height(),app.science_footer.master.winfo_height())
-            self.assertEqual(app.view_menu.index('end'),5)
+            self.assertEqual(app.view_menu.index('end'),6)
             app.view_menu.invoke(5);root.update()
             self.assertEqual(app.tabs.tab(app.tabs.select(),'text'),'Replica comparison')
 

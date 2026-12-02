@@ -27,7 +27,7 @@ def _interval(value):
 def science_entries(report):
     """Accept the published path or stress-convention analysis schemas."""
     entries = []
-    transformed = report.get('schema') == 'matterweave-copper-stress-v1'
+    transformed = report.get('schema') in ('matterweave-copper-stress-v1', 'matterweave-copper-ensemble-v1')
     if not transformed and not all(k in report for k in ('settings','paths','replica_stiffness')):
         raise ValueError('choose a copper path or stress-convention analysis.json')
     for path in report['paths']:

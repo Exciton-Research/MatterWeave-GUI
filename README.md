@@ -39,6 +39,18 @@ its requirements are separate from the engine package. See the engine's
 The GUI source archive includes the analysis guide, screenshots, experiment
 drivers and tests. Recorded benchmark trajectories remain checkout evidence.
 
+The **Curvature** tab reads complete saved copper ensemble or response analyses,
+plots recorded derivative increments and cutoff shell widths with parent-level
+intervals, and compares them with finite-strain results. CSV export uses the
+standard library. For PNG, PDF and SVG figure export, install the optional extra:
+
+```sh
+python -m pip install '.[plots]'
+```
+
+The local canvas plot remains available without this extra. See `docs/analysis.md`
+for estimator definitions, numerical diagnostics and uncertainty qualifications.
+
 ## Use
 
 1. Open a JSON file, such as the engine's `examples/liquid-protocol.json`.

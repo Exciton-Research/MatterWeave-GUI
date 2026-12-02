@@ -13,6 +13,7 @@ readme = "README.md"
 [project.optional-dependencies]
 arrays = ["matterweave[arrays]>=0.2.0"]
 media = ["pillow>=10", "imageio-ffmpeg>=0.6"]
+plots = ["matplotlib>=3.8"]
 
 [project.scripts]
 matterweave-gui = "matterweave_gui.__main__:main"

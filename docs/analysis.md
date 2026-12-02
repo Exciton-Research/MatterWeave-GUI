@@ -1,5 +1,53 @@
 # Inspecting saved runs and independent replicas
 
+## Curvature, cutoff and finite-strain comparisons
+
+In **Curvature**, choose **Open curvature analysis...** and open the engine's
+`benchmarks/results/copper-ensemble/analysis.json` after the complete confirmation
+has been published. Each of the eight conditions identifies the potential,
+864 atoms, actual temperature and reference-volume preparation temperature.
+The common analysis window is [64,160) ps. A/B share cold parents; C/D share warm
+parents. These are eight independent parents per condition, not 48 independent
+configurations per parent or 480 independent virial samples.
+
+Choose shear, Green shear or the affine term against the dimensionless strain
+increment. Energy and potential-virial differences are separate curves. The
+shell-width modes use angstroms on their own logarithmic axis: analytic regular
+curvature plus the cutoff boundary contribution, or the boundary contribution
+alone. The parameter units are never combined. Colors in the scrollable table
+identify curves and reference bands. Points and solid lines are recorded
+increment estimates; dashed lines and shaded bands are independent estimates
+at a fixed definition, not additional parameter observations.
+
+All curvature curves use MatterWeave configurations. LAMMPS supplies finite-strain
+MD reference bands. The systematic source energy/virial controls do not create a
+source fluctuation-trajectory estimate. The Green-shear mode uses the recorded
+normal-pressure correction and compares with second Piola response. Cauchy and
+second Piola values are distinct at loaded cross-volume states.
+
+The six numerical checks below the estimates retain their paired parent-level
+intervals. **Within margin** means the whole interval lies inside the declared
+numerical margin. **Not established** is an interpretable scientific result;
+the interface retains every point. Pointwise Student intervals have uncalibrated
+coverage. A plateau, an interval containing zero, or agreement with a finite
+strain calculation does not certify equilibration or a zero-increment limit.
+
+The earlier `benchmarks/results/copper-response/analysis.json` is also supported
+when its original `protocol.json` is beside it. It has only one recorded
+trajectory-curvature increment and cannot demonstrate convergence. Its cold
+shear reference comes from an earlier, explicitly labeled [32,96) ps window;
+the later uniaxial C11/C12 results are not relabeled as C44. No Green-shear strain
+reference is invented for that cold case.
+
+**Export CSV...** writes the selected mode's complete mean and interval bounds,
+parameter units, condition, source analysis SHA256 and uncertainty qualifications.
+Reference bands have an empty parameter field. **Export figure...** writes a PNG,
+PDF or SVG with the source hash in its metadata and caption, using the optional
+`plots` extra described in the README. Exporting a figure runs in the background;
+closing waits for an active export. Export uses the selected saved estimates,
+without fitting, extrapolating, filtering failed numerical checks or treating
+frames as additional parents.
+
 ## Filtering experiments and reading elastic responses
 
 The Experiments tab filters saved records by **Model**, **Target** and
@@ -20,6 +68,8 @@ window size while the result table scrolls.
 The Elastic response tab opens the engine's published
 `benchmarks/results/copper-path/analysis.json` or
 `benchmarks/results/copper-response/stress-conventions.json`.
+The complete `benchmarks/results/copper-ensemble/analysis.json` uses the same
+four-corner view for the fresh common-window finite-strain results.
 Choose the model, atom count, engine, response component and stress convention
 from the selector. The table shows all four states, both temperature-volume
 paths, their total and interaction, and both volume fractions with saved

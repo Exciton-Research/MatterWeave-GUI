@@ -15,6 +15,7 @@ from .session import Samples, Session, has_arrays, inspect_input
 from .playback import Playback
 from .results import Measurements, replica_summary, paired_summary, sampling_diagnostics, sampling_caption
 from .science import condition_value, filter_cases, science_entries, interval_text
+from .curvature_view import CurvatureView
 
 BG = "#f3f5f7"
 INK = "#172b3a"
@@ -344,6 +345,8 @@ class App:
                       pady=(0, 10) if i < 2 else 0)
             self.plots.append(plot)
             plot.on_select = self.select_step
+        self.curvature = CurvatureView(self.tabs)
+        self.tabs.add(self.curvature, text='Curvature')
         self.view_menu=tk.Menu(toolbar,tearoff=False)
         for tab in self.tabs.tabs():
             self.view_menu.add_command(label=self.tabs.tab(tab,'text'),command=lambda selected=tab:self.tabs.select(selected))
@@ -861,7 +864,8 @@ class App:
             self.run_button.configure(state="normal")
         except Empty:
             pass
-        exporting = self.export_thread is not None and self.export_thread.is_alive()
+        exporting = ((self.export_thread is not None and self.export_thread.is_alive()) or
+                     (self.curvature.export_thread is not None and self.curvature.export_thread.is_alive()))
         if self.closing and not self.session.active and not exporting:
             self.root.destroy()
             return
@@ -875,9 +879,10 @@ class App:
             self.poll_timer = self.playback.timer = None
 
     def close(self):
-        if self.export_thread is not None and self.export_thread.is_alive():
+        if ((self.export_thread is not None and self.export_thread.is_alive()) or
+                (self.curvature.export_thread is not None and self.curvature.export_thread.is_alive())):
             self.closing = True
-            self.status.set("Closing when the video export finishes.")
+            self.status.set("Closing when the export finishes.")
             return
         if self.session.active:
             self.closing = True
