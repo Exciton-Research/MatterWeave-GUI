@@ -36,6 +36,8 @@ how to proceed if Tk is missing. Users of the engine CLI do not need Tk.
 No package is installed or downloaded automatically at runtime. The GUI and
 its requirements are separate from the engine package. See the engine's
 `docs/installation.md` for optional features and offline wheel preparation.
+The GUI source archive includes the analysis guide, screenshots, experiment
+drivers and tests. Recorded benchmark trajectories remain checkout evidence.
 
 ## Use
 

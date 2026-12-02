@@ -1,0 +1,6 @@
+include README.md pyproject.toml
+recursive-include docs *.md *.png *.json
+include experiments/*.py experiments/protocol.json
+recursive-include tests *.py
+global-exclude *.py[cod]
+global-exclude __pycache__
