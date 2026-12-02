@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "visible_cases": 56,
+  "total_cases": 544,
+  "selection": "mishin | N=864 | native | C44 | second_piola",
+  "analysis_sha256": "74d20aa0515671d5713f48fe5e1ee394f3844580ddee02927c912af65d3bf95e",
+  "displayed_rows": [
+    "71.715964 [71.701417, 71.730510] GPa",
+    "71.278098 [71.251591, 71.304606] GPa",
+    "64.946260 [64.917771, 64.974750] GPa",
+    "65.835208 [65.819679, 65.850736] GPa",
+    "-0.437865 [-0.463375, -0.412356] GPa",
+    "-6.331838 [-6.370752, -6.292924] GPa",
+    "-5.880756 [-5.902033, -5.859478] GPa",
+    "-0.888948 [-0.916414, -0.861481] GPa",
+    "-6.769703 [-6.801692, -6.737715] GPa",
+    "-0.451082 [-0.488568, -0.413597] GPa",
+    "0.935320 [0.931569, 0.939070]",
+    "0.868687 [0.865075, 0.872300]"
+  ],
+  "caption": "stress-conventions.json\nmishin | N=864 | native | C44 | second_piola\nSaved parent-level estimates; A/B share cold parents, C/D share warm parents. The groups are independent.",
+  "analysis_path": "../matterweave/benchmarks/results/copper-response/stress-conventions.json",
+  "artifacts_sha256": {
+    "docs/elastic-response.png": "9bde7188b8cb5fd872cb37ae5b99deef8468ee045e86d2dee3734bc01ddf69b4",
+    "docs/experiment-filters.png": "513950e9b7e80145601bb8172124afeec4b0651970453388a5b609fd368fc114",
+    "matterweave_gui/__main__.py": "d47a62d4f4125db64faaa4ef39b64042fa9a5eae61097f37c8bb743c75483827",
+    "matterweave_gui/trajectory.py": "81081eaf101584de8e69142a3b7a045f266d4aa1f6473df25ba0d5a4c333a884",
+    "matterweave_gui/results.py": "4987e6c03603a976192ee99141c0ae7405dc7585c761d6201b9d2560a5f817ee",
+    "matterweave_gui/science.py": "f33d1787bf274343e46530bfe4c7fb2fa7f42a9c4bbec7e4115fb55e27efbb9e",
+    "matterweave_gui/app.py": "aeed4e7d3e559e56f2dda75dee0f070faa2a3b14dd5041a1d16123b9b384b062",
+    "matterweave_gui/playback.py": "b3ce93e5fd58092020e9c17624731dd22ce12b18c0e4c3a07b497a59ee33748c",
+    "matterweave_gui/__init__.py": "89f019b7fa18f94fbdd9de7b03d78150826187095c8278be459e6b8f825c3235",
+    "matterweave_gui/media.py": "6c6fb620280cbf117c03f1f2b6d0a2bf7cf0df67e404f74d9a1f3b595d7208b9",
+    "matterweave_gui/session.py": "d8149abeae09f3729940b97372be7fafec39a4ed83d5d2e04c53375e05710a72",
+    "tests/test_desktop.py": "a7c23e6786700be5b098c0e55bfdaa8928bfaae2a9ced7eed9548cfb252a701e",
+    "tests/test_results.py": "fd2c5b056f17fedf266ab407f346179b61083ba0b0c9d353be4e9b0fd6a2b01c",
+    "tests/test_science.py": "c6e53687ddfcdd7d14a96e6049fbd4ccc7f67de69c89ba5e1c27132f8938b7f3",
+    "tests/test_session.py": "8a1bb08dc7c8ae5359e9bf9df8aae4f9919b3ac24098c886dacc012037005dfe",
+    "tests/test_trajectory.py": "3b8a5f28e04e814d127450d343029d809eb37d19da6dc2e7229392d919ead20a",
+    "validation/copper-response/copper-response-desktop.log": "88647d8fe5652a99098fed2909242480a4e199cf4239ccd7ae46bf8a7cbf8fb9",
+    "validation/copper-response/copper-response-headless-full.log": "151ce8a384899f987bf744ef4382905fd902dffbb044f97dc5ca66d3de61d651"
+  }
+}

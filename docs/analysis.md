@@ -1,5 +1,39 @@
 # Inspecting saved runs and independent replicas
 
+## Filtering experiments and reading elastic responses
+
+The Experiments tab filters saved records by **Model**, **Target (K)** and
+**Atoms**. Filters can be combined and reset to **All**. Missing metadata is
+shown as **Not recorded**. Filtering changes the visible selection without
+discarding cases, failures, parent identities or recorded analysis windows.
+Changing a filter clears the selected runs so a hidden run cannot enter a
+comparison accidentally.
+
+![Actual Mishin 600-K, 864-atom study filter](experiment-filters.png)
+
+The Elastic response tab opens the engine's published
+`benchmarks/results/copper-path/analysis.json` or
+`benchmarks/results/copper-response/stress-conventions.json`.
+Choose the model, atom count, engine, response component and stress convention
+from the selector. The table shows all four states, both temperature-volume
+paths, their total and interaction, and both volume fractions with saved
+parent-level intervals. It reads the scientific analysis rather than
+estimating stiffness from a single pressure trace. The original path report
+contains C11, C12, C44 and B; the transformed report contains C44 for Cauchy
+and second Piola stress. These are different stress measures at the same
+loaded states, not an unloading procedure.
+
+![Actual Mishin four-corner second Piola response](elastic-response.png)
+
+The example loads all 544 earlier follow-up records and selects 56 Mishin
+600-K records, including eight NPT preparations and 48 NVT branches.
+The four-corner values are checked against the original analysis JSON.
+`elastic-response.json` records the input and image hashes and displayed
+values. Fractions are not clipped to [0,1]; an unresolved total withholds its
+fraction. Pointwise intervals have uncalibrated coverage, and recorded rows
+are not extra independent replicas. Eight parents supply each temperature
+group; A/B share cold parents and C/D share warm parents.
+
 The plot and particle view share a selected step. Clicking a plot chooses the
 nearest recorded trajectory frame; scrubbing the trajectory moves the plot
 cursors. The measurement caption reports the actual scalar-observation step.

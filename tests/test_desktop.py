@@ -12,6 +12,27 @@ from unittest import TestCase, skipUnless
 @skipUnless(importlib.util.find_spec("tkinter") is not None and
             (os.environ.get("DISPLAY") or os.name == "nt"), "requires Tk and a desktop display")
 class Desktop(TestCase):
+    def test_scientific_states_and_filters_survive_reloading(self):
+        import tkinter as tk
+        from matterweave_gui.app import App
+        from test_science import report
+        root=tk.Tk();self.addCleanup(lambda:root.destroy() if root.winfo_exists() else None);app=App(root)
+        with TemporaryDirectory() as tmp:
+            folder=Path(tmp);path=folder/'summary.json'
+            rows=[dict(name=str(i),status='completed',family='copper-path',model='u3',particles=108,target=t)
+                  for i,t in enumerate((300,600))]
+            path.write_text(json.dumps(dict(cases=rows,failed=0,limitations='Synthetic UI control.')))
+            app.load_study(path);app.study_filters['target'].set('600');app.filter_study()
+            self.assertEqual(app.study_table.get_children(),('1',))
+            self.assertEqual(len(app.study_records),2)
+            app.load_study(path);self.assertEqual(app.study_table.get_children(),('0','1'))
+            path=folder/'analysis.json';path.write_text(json.dumps(report()));app.load_science(path);root.update()
+            self.assertEqual(len(app.science_table.get_children()),7)
+            app.science_choice.set(app.science_box['values'][1]);app.show_science()
+            self.assertIn('second_piola',app.science_caption.get())
+            text=' '.join(str(app.science_table.item(i)) for i in app.science_table.get_children())
+            self.assertIn('Withheld',text);self.assertIn('1.200000',text)
+
     def test_paired_conditions_use_shared_parents_and_equal_physical_windows(self):
         import tkinter as tk
         from matterweave_gui.app import App

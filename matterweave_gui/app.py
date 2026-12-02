@@ -14,6 +14,7 @@ from tkinter import filedialog, font as tkfont, messagebox, ttk
 from .session import Samples, Session, has_arrays, inspect_input
 from .playback import Playback
 from .results import Measurements, replica_summary, paired_summary, sampling_diagnostics, sampling_caption
+from .science import condition_value, filter_cases, science_entries, interval_text
 
 BG = "#f3f5f7"
 INK = "#172b3a"
@@ -242,7 +243,18 @@ class App:
         self.study_folder = None
         self.study_records = {}
         ttk.Button(study, text="Open experiment summary...", command=self.open_study).pack(anchor="w")
+        filters = ttk.Frame(study)
+        filters.pack(fill="x", pady=(8,0))
+        self.study_filters = {}
+        self.study_filter_boxes = {}
+        for field,label in (('model','Model'),('target','Target (K)'),('particles','Atoms')):
+            ttk.Label(filters,text=label).pack(side="left",padx=(0,4))
+            variable=tk.StringVar(value='All');self.study_filters[field]=variable
+            box=ttk.Combobox(filters,textvariable=variable,values=('All',),state='readonly',width=14)
+            box.pack(side="left",padx=(0,12));self.study_filter_boxes[field]=box
+            box.bind('<<ComboboxSelected>>',lambda event:self.filter_study())
         self.study_caption = tk.StringVar(value="Open a recorded summary.json to inspect every case, including failures.")
+        self.study_description=self.study_caption.get()
         ttk.Label(study, textvariable=self.study_caption, wraplength=720).pack(anchor="w", pady=12)
         self.study_table = ttk.Treeview(study, columns=("family", "result"), height=12)
         self.study_table.heading("#0", text="Case")
@@ -258,6 +270,24 @@ class App:
         ttk.Button(study, text="Open selected run", command=self.open_study_run).pack(anchor="w", pady=10)
         ttk.Button(study, text="Compare selected replicas (2-8)", command=self.compare_selected).pack(anchor="w", pady=(0, 8))
         ttk.Button(study, text="Compare paired conditions (4-16 runs)", command=self.compare_paired).pack(anchor="w", pady=(0, 8))
+        science = ttk.Frame(self.tabs,padding=12)
+        self.tabs.add(science,text='Elastic response')
+        ttk.Button(science,text='Open scientific analysis...',command=self.open_science).pack(anchor='w')
+        self.science_choice=tk.StringVar()
+        self.science_box=ttk.Combobox(science,textvariable=self.science_choice,state='readonly',width=80)
+        self.science_box.pack(fill='x',pady=8)
+        self.science_box.bind('<<ComboboxSelected>>',lambda event:self.show_science())
+        self.science_caption=tk.StringVar(value='Open a published copper path or stress-convention analysis.json.')
+        ttk.Label(science,textvariable=self.science_caption,wraplength=720,justify='left').pack(anchor='w',pady=(0,8))
+        self.science_table=ttk.Treeview(science,columns=('estimate',),show='tree headings',height=13)
+        self.science_table.heading('#0',text='State or path');self.science_table.column('#0',width=310)
+        self.science_table.heading('estimate',text='Mean [pointwise 95% interval]')
+        self.science_table.column('estimate',width=360)
+        self.science_table.pack(fill='both',expand=True)
+        ttk.Label(science,text='Eight original parents per temperature group; paired paths retain covariance.\n'
+            'Coverage is uncalibrated. Stress transformation preserves the loaded states.\n'
+            'Fractions depend on model, path and stress convention; they are not clipped to [0,1].',
+            wraplength=720,justify='left').pack(anchor='w',pady=8)
         comparison = ttk.Frame(self.tabs, padding=12)
         self.tabs.add(comparison, text="Replica comparison")
         self.comparison_plot = Plot(comparison, "Replica measurements", "temperature", ACCENT)
@@ -437,7 +467,7 @@ class App:
             else:
                 result = "Recorded results available"
             display.append((record, result))
-        self.study_table.delete(*self.study_table.get_children())
+        self.study_table.delete(*self.study_records)
         self.study_folder = path.parent
         self.study_protocol = summary.get("protocol_sha256")
         self.study_records = {}
@@ -446,6 +476,47 @@ class App:
             self.study_records[key] = record
             self.study_table.insert("", "end", iid=key, text=record["name"], values=(record["family"], result))
         self.study_caption.set(f"{len(records)} cases | {summary['failed']} failed runs. "+summary["limitations"])
+        self.study_description=self.study_caption.get()
+        for field,variable in self.study_filters.items():
+            variable.set('All')
+            self.study_filter_boxes[field]['values']=('All',*sorted({condition_value(r,field) for r in records}))
+
+    def filter_study(self):
+        selected=filter_cases(self.study_records,{key:value.get() for key,value in self.study_filters.items()})
+        self.study_table.selection_remove(*self.study_table.selection())
+        for key in self.study_records:
+            if key in selected:self.study_table.move(key,'','end')
+            else:self.study_table.detach(key)
+        self.study_caption.set(f'{len(selected)} visible / '+self.study_description)
+
+    def open_science(self):
+        path=filedialog.askopenfilename(title='Open scientific analysis',filetypes=[('JSON analysis','*.json')])
+        if path:
+            try:self.load_science(Path(path))
+            except (OSError,ValueError,KeyError,TypeError) as exc:self.status.set(str(exc))
+
+    def load_science(self,path):
+        entries=science_entries(json.loads(Path(path).read_text()))
+        self.science_entries={entry['label']:entry for entry in entries}
+        self.science_path=Path(path)
+        self.science_box['values']=tuple(self.science_entries)
+        self.science_choice.set(entries[0]['label']);self.show_science()
+        self.tabs.select(self.science_box.master)
+
+    def show_science(self):
+        entry=self.science_entries[self.science_choice.get()]
+        self.science_table.delete(*self.science_table.get_children())
+        for key,label in (('A','A: 300 K, V300'),('B','B: 600 K, V300'),('C','C: 600 K, V600'),('D','D: 300 K, V600')):
+            self.science_table.insert('','end',text=label,values=(interval_text(entry['states'][key],'GPa'),))
+        labels=dict(temperature_at_cold_volume='B-A: heating at V300',volume_at_warm_temperature='C-B: dilation at 600 K',
+            volume_at_cold_temperature='D-A: dilation at 300 K',temperature_at_warm_volume='C-D: heating at V600',
+            total='C-A: total',mixed_difference='A-B+C-D: path interaction')
+        for key,value in entry['contrasts'].items():
+            self.science_table.insert('','end',text=labels.get(key,key),values=(interval_text(value,'GPa'),))
+        for key,value in entry['fractions'].items():
+            self.science_table.insert('','end',text=key.capitalize()+' volume fraction',values=(interval_text(value),))
+        self.science_caption.set(f"{self.science_path.name}\n{entry['label']}\n"
+            'Saved parent-level estimates; A/B share cold parents, C/D share warm parents. The groups are independent.')
 
     def open_study_run(self):
         selected = self.study_table.selection()
