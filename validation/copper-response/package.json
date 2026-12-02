@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "source_commit": "088f1b5cbdb8585e48dd2f1d3af20bb2d801598f",
+  "source_tree_clean_at_build": true,
+  "module_sha256": {
+    "__init__.py": "89f019b7fa18f94fbdd9de7b03d78150826187095c8278be459e6b8f825c3235",
+    "__main__.py": "d47a62d4f4125db64faaa4ef39b64042fa9a5eae61097f37c8bb743c75483827",
+    "app.py": "94e48d276af42a79265b9760a21d6eb962bfffbc4d74c0815d269babc639643d",
+    "media.py": "6c6fb620280cbf117c03f1f2b6d0a2bf7cf0df67e404f74d9a1f3b595d7208b9",
+    "playback.py": "b3ce93e5fd58092020e9c17624731dd22ce12b18c0e4c3a07b497a59ee33748c",
+    "results.py": "4987e6c03603a976192ee99141c0ae7405dc7585c761d6201b9d2560a5f817ee",
+    "science.py": "fd20982887d23d8e2db52a6de3cc8265d75155cd9dc5adfa65ed1f235ae2434c",
+    "session.py": "d8149abeae09f3729940b97372be7fafec39a4ed83d5d2e04c53375e05710a72",
+    "trajectory.py": "81081eaf101584de8e69142a3b7a045f266d4aa1f6473df25ba0d5a4c333a884"
+  },
+  "distributions": {
+    "matterweave_gui-0.1.0-py3-none-any.whl": "9afa770836175da71093d8c022da6e548b4b976001df481211903b8e35eecb8e",
+    "matterweave_gui-0.1.0.tar.gz": "668d5b88804e04f15040745daecec47900bade3ee262ce5bda349be60fccfdb6"
+  },
+  "documentation_driver_test_files_compared": 25,
+  "installed_reader": {
+    "four_corner_entries": 12,
+    "study_records": 120,
+    "filtered_records": 40,
+    "log_sha256": "29df0d5bb15201d3263cb9b3dd63053244b706030946c875977d60a11afba7ec"
+  },
+  "existing_tests": {
+    "reused_on_identical_module_bytes": true,
+    "distinct_cases": 31,
+    "headless_skips": 6,
+    "real_tk_cases": 6,
+    "headless_log_sha256": "20cdf929c0758632c937a2f235b74afe7187f6acce03d25c482cbfa1a870fa1c",
+    "desktop_log_sha256": "1880af6e04a7a453832189843fa9c28e3dfd13245fb047d5c4d854782a77ea60"
+  },
+  "scientific_view_sha256": "d73977937b3fac98de9fb87183163bc2b06a0e01300c3b02d9295a8d4a88d4db",
+  "scope": "Fresh local distributions with all module bytes and current source documentation compared; the isolated installed reader checks real published study data. Earlier tests apply to identical modules. No release publication."
+}
