@@ -1,0 +1,269 @@
+{
+  "passed": true,
+  "case_count": 544,
+  "study_summary_sha256": "301803cf8c57dc5ea3a6063c8edc174c0e3bbde4d734c3ad3e69f7d700b928c2",
+  "verification_sha256": "11183e367d05afaf46f22a6737205529e78d6f03e5e9f06a99be180ad73f477f",
+  "source_archive": "benchmarks/results/copper-path",
+  "opened_case": "cu-path-long2-N256-T300-r0-simple_xy_shear-+0.005",
+  "observable_available": true,
+  "observable": "pxy",
+  "unit": "GPa",
+  "pairs": 8,
+  "condition_A": "long2",
+  "condition_B": "fine1",
+  "mean": 0.0003676964583357034,
+  "lower": -0.003513835462629856,
+  "upper": 0.004249228379301263,
+  "differences": [
+    0.007288136149872393,
+    0.0024571655305683504,
+    -0.0008810523578373641,
+    -0.00359945806383577,
+    0.0036944168905775343,
+    0.0036189513377412608,
+    -0.003099195618491535,
+    -0.006537392201909242
+  ],
+  "parents": [
+    "cu-confirm-256-T300-r0",
+    "cu-confirm-256-T300-r1",
+    "cu-confirm-256-T300-r2",
+    "cu-confirm-256-T300-r3",
+    "cu-confirm-256-T300-r4",
+    "cu-confirm-256-T300-r5",
+    "cu-confirm-256-T300-r6",
+    "cu-confirm-256-T300-r7"
+  ],
+  "thermal_dof": 765,
+  "window_ps": [
+    32,
+    96
+  ],
+  "caption": "A: cu-path-long2-N256-T300-r0-simple_xy_shear-+0.005; B: cu-path-fine1-N256-T300-r0-simple_xy_shear-+0.005. B - A mean 0.000367696 GPa; approximate 95% paired Student interval [-0.00351384, 0.00424923], 8 matched parents. Assumes independent parents; coverage is unverified. This compares run means and does not compute stiffness.",
+  "source_sha256": {
+    "cu-path-long2-N256-T300-r0-simple_xy_shear-+0.005": {
+      "energies.csv.gz": "1bf8a24dcf662e0791ade52b875419a7787d60bf62fba0e824730e15fa368886",
+      "run.json": "fb17b3fb46e234f12a8f3b533ed5f38782368b23dc952fbf689fa3034a473543"
+    },
+    "cu-path-long2-N256-T300-r1-simple_xy_shear-+0.005": {
+      "energies.csv.gz": "6efab9c6d13bc91c5fbf9548b3dbcefc0672f9811009dc6e5a5a62573e183e37",
+      "run.json": "26e69b55d0cc29b238a4f3d4e6e4685185cb472b10544f40fe77465927890f1b"
+    },
+    "cu-path-long2-N256-T300-r2-simple_xy_shear-+0.005": {
+      "energies.csv.gz": "6d02607394b31b614af4c5340b9adc45aaa04284bb88086744c14bcf28d9f9b6",
+      "run.json": "7e30d40dfb7a0930f92b69f1b6dfa5262905d7c3c0fc677d539a6e4925c05be5"
+    },
+    "cu-path-long2-N256-T300-r3-simple_xy_shear-+0.005": {
+      "energies.csv.gz": "b579289a9a1913a05544adcba5c0ed39d951e00fd1c774dcc71cb71e861620de",
+      "run.json": "7fd7a6dd052cb57f109c882275de2d860923fcb6f677742c29a07bdd5762aa1f"
+    },
+    "cu-path-long2-N256-T300-r4-simple_xy_shear-+0.005": {
+      "energies.csv.gz": "06287362e5edd4587f85a4236a606b6a268d611c0b735d59c3c1017ffd7c814d",
+      "run.json": "c4ef61b7c162213f78f8df5e2f62892b6e5341ef1102f9dc71bc8b39a4e713d0"
+    },
+    "cu-path-long2-N256-T300-r5-simple_xy_shear-+0.005": {
+      "energies.csv.gz": "311f8b633be67040ef9bc8e6fe00334dd823510b6b8803d58f4d0de7ad8d3dbc",
+      "run.json": "d5ddf411a43bb22d19823ce97c85211135f9237914af7b9b479082c80abdb36d"
+    },
+    "cu-path-long2-N256-T300-r6-simple_xy_shear-+0.005": {
+      "energies.csv.gz": "738e79c4c4f3f6290960e04b0fbcaf1b81ae3a41e200843ae02161ae81328bfb",
+      "run.json": "8fc8fe882186a0353e20825ec7e1afdd0950c480a8822936eb4b98c6e8f38158"
+    },
+    "cu-path-long2-N256-T300-r7-simple_xy_shear-+0.005": {
+      "energies.csv.gz": "0a8cd17de6db98fef11923c626bce069d39923500371141a068273acb07f7d4e",
+      "run.json": "43081fb507dd58aedd071c684d8f8fc9fffce336ce2f93f59af8470aeeab8ab7"
+    },
+    "cu-path-fine1-N256-T300-r0-simple_xy_shear-+0.005": {
+      "energies.csv.gz": "29d1bd8890c4546e4c26e6e85b5419da72c92ff01505d3bc03912548965bd5a4",
+      "run.json": "b26a9cb2aa30e750da71f8ac2a4dad3dd45e637027cbb2ca2d005659c5edc2ed"
+    },
+    "cu-path-fine1-N256-T300-r1-simple_xy_shear-+0.005": {
+      "energies.csv.gz": "4f22fce766836d2ba5d1fc9686dabcab82f6ada96fa1318bfcd64b34e4258389",
+      "run.json": "8793f2bcf99fc3126a394e31e11f71ec167d1e3f67bf9a0476daf4a5336b4f41"
+    },
+    "cu-path-fine1-N256-T300-r2-simple_xy_shear-+0.005": {
+      "energies.csv.gz": "f1c707859909d22267e7cdffc9edf0d5429cb83207979fb035dbd17eb9a06ed4",
+      "run.json": "50a1d1bcba46bd5e89a5ea9a7002fa7662bda3a0f6490d1d598667be201aee0a"
+    },
+    "cu-path-fine1-N256-T300-r3-simple_xy_shear-+0.005": {
+      "energies.csv.gz": "7a9efce7228c450354290babbe87d9aebd8408ffb099ea25d34c42291342218b",
+      "run.json": "492acbf75cee515c566e8998b3d59b6bb31d8f95f593b6eebe456cc4a578489c"
+    },
+    "cu-path-fine1-N256-T300-r4-simple_xy_shear-+0.005": {
+      "energies.csv.gz": "317372b49c8197f5316227fc8e7bb58cee44e3b5369d1273401854f039a7a57c",
+      "run.json": "7f5972a170aaa3ba022ed5d4195a7424b316f982a24c3ed58487cec23cb015d7"
+    },
+    "cu-path-fine1-N256-T300-r5-simple_xy_shear-+0.005": {
+      "energies.csv.gz": "69bef92239597d0d43900d1e5be409a20ab88a278d3620f524d7c6aa590ef0ce",
+      "run.json": "558d53dcdc4dee685ae466641913a299265cfc674261444940cbb9eac06de3a6"
+    },
+    "cu-path-fine1-N256-T300-r6-simple_xy_shear-+0.005": {
+      "energies.csv.gz": "0db9f1daa44b1ca525e06cf1949cc491021b6ed37eaefb7c822469e67fe39d7a",
+      "run.json": "3adaecc7e13674b40f5755d07f807d4fbab1a766f52795b1e37593596b85c48b"
+    },
+    "cu-path-fine1-N256-T300-r7-simple_xy_shear-+0.005": {
+      "energies.csv.gz": "2b9d6a5312efd179cda552c66adead6da000a4ea573d030640ff709203a5fcdf",
+      "run.json": "aa7305763c952233b728e8f1cd7a196cdf41c7b99b7ba3449c1edfa69816aaca"
+    }
+  },
+  "observations": {
+    "cu-path-long2-N256-T300-r0-simple_xy_shear-+0.005": {
+      "dt": 0.002,
+      "window_ps": [
+        32,
+        96
+      ],
+      "observations": 1280,
+      "mean": -0.35142961147343055
+    },
+    "cu-path-long2-N256-T300-r1-simple_xy_shear-+0.005": {
+      "dt": 0.002,
+      "window_ps": [
+        32,
+        96
+      ],
+      "observations": 1280,
+      "mean": -0.3458819004720854
+    },
+    "cu-path-long2-N256-T300-r2-simple_xy_shear-+0.005": {
+      "dt": 0.002,
+      "window_ps": [
+        32,
+        96
+      ],
+      "observations": 1280,
+      "mean": -0.3472108625687503
+    },
+    "cu-path-long2-N256-T300-r3-simple_xy_shear-+0.005": {
+      "dt": 0.002,
+      "window_ps": [
+        32,
+        96
+      ],
+      "observations": 1280,
+      "mean": -0.34374939694936435
+    },
+    "cu-path-long2-N256-T300-r4-simple_xy_shear-+0.005": {
+      "dt": 0.002,
+      "window_ps": [
+        32,
+        96
+      ],
+      "observations": 1280,
+      "mean": -0.3474036382421153
+    },
+    "cu-path-long2-N256-T300-r5-simple_xy_shear-+0.005": {
+      "dt": 0.002,
+      "window_ps": [
+        32,
+        96
+      ],
+      "observations": 1280,
+      "mean": -0.3446687360243821
+    },
+    "cu-path-long2-N256-T300-r6-simple_xy_shear-+0.005": {
+      "dt": 0.002,
+      "window_ps": [
+        32,
+        96
+      ],
+      "observations": 1280,
+      "mean": -0.3436262656122115
+    },
+    "cu-path-long2-N256-T300-r7-simple_xy_shear-+0.005": {
+      "dt": 0.002,
+      "window_ps": [
+        32,
+        96
+      ],
+      "observations": 1280,
+      "mean": -0.34325857952491434
+    },
+    "cu-path-fine1-N256-T300-r0-simple_xy_shear-+0.005": {
+      "dt": 0.001,
+      "window_ps": [
+        32,
+        96
+      ],
+      "observations": 1280,
+      "mean": -0.34414147532355815
+    },
+    "cu-path-fine1-N256-T300-r1-simple_xy_shear-+0.005": {
+      "dt": 0.001,
+      "window_ps": [
+        32,
+        96
+      ],
+      "observations": 1280,
+      "mean": -0.34342473494151704
+    },
+    "cu-path-fine1-N256-T300-r2-simple_xy_shear-+0.005": {
+      "dt": 0.001,
+      "window_ps": [
+        32,
+        96
+      ],
+      "observations": 1280,
+      "mean": -0.34809191492658764
+    },
+    "cu-path-fine1-N256-T300-r3-simple_xy_shear-+0.005": {
+      "dt": 0.001,
+      "window_ps": [
+        32,
+        96
+      ],
+      "observations": 1280,
+      "mean": -0.3473488550132001
+    },
+    "cu-path-fine1-N256-T300-r4-simple_xy_shear-+0.005": {
+      "dt": 0.001,
+      "window_ps": [
+        32,
+        96
+      ],
+      "observations": 1280,
+      "mean": -0.34370922135153775
+    },
+    "cu-path-fine1-N256-T300-r5-simple_xy_shear-+0.005": {
+      "dt": 0.001,
+      "window_ps": [
+        32,
+        96
+      ],
+      "observations": 1280,
+      "mean": -0.3410497846866408
+    },
+    "cu-path-fine1-N256-T300-r6-simple_xy_shear-+0.005": {
+      "dt": 0.001,
+      "window_ps": [
+        32,
+        96
+      ],
+      "observations": 1280,
+      "mean": -0.346725461230703
+    },
+    "cu-path-fine1-N256-T300-r7-simple_xy_shear-+0.005": {
+      "dt": 0.001,
+      "window_ps": [
+        32,
+        96
+      ],
+      "observations": 1280,
+      "mean": -0.3497959717268236
+    }
+  },
+  "method": "Actual Tk window loads all 544 published cases; displayed paired differences independently checked against all original CSV observations at two distinct timesteps.",
+  "gui_commit": "2e3ce625af1cbabfcf348643c10dae36489a7415",
+  "gui_runtime_sha256": {
+    "matterweave_gui/__init__.py": "89f019b7fa18f94fbdd9de7b03d78150826187095c8278be459e6b8f825c3235",
+    "matterweave_gui/__main__.py": "d47a62d4f4125db64faaa4ef39b64042fa9a5eae61097f37c8bb743c75483827",
+    "matterweave_gui/app.py": "7d7db76d92e52d873e739a7c1ccde399d406a9679c9ee58b0fe77f96bccc5dac",
+    "matterweave_gui/media.py": "6c6fb620280cbf117c03f1f2b6d0a2bf7cf0df67e404f74d9a1f3b595d7208b9",
+    "matterweave_gui/playback.py": "b3ce93e5fd58092020e9c17624731dd22ce12b18c0e4c3a07b497a59ee33748c",
+    "matterweave_gui/results.py": "4987e6c03603a976192ee99141c0ae7405dc7585c761d6201b9d2560a5f817ee",
+    "matterweave_gui/session.py": "d8149abeae09f3729940b97372be7fafec39a4ed83d5d2e04c53375e05710a72",
+    "matterweave_gui/trajectory.py": "81081eaf101584de8e69142a3b7a045f266d4aa1f6473df25ba0d5a4c333a884"
+  },
+  "gui_validation_sha256": "a0393e3be5745de2f53671a8ae82f75cf86608be57435145b645d976fb2bc4a2",
+  "screenshot_sha256": "0e5c9deb2acd68a6c5887deb20c3b495e6f84b058e47c451da745d3096b01da8"
+}

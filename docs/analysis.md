@@ -122,6 +122,31 @@ mixed with a declared one. Matching branches from distinct root replicas can
 be compared; stiffness uncertainty must be calculated from whole paired
 root-replica estimates in the study analysis.
 
+## Timestep comparison in a complete study
+
+The second example loads all 544 saved native results from the engine's
+`benchmarks/results/copper-path/summary.json`. In **Experiments**, open a
+256-atom, 300-K positive-shear result with **Open selected run**. In
+**Measurements**, select `pxy`. Return to **Experiments**, select the eight
+`long2` and eight `fine1` positive-shear runs at that same size and
+temperature, then choose **Compare paired conditions (4-16 runs)**.
+
+The two integration timesteps are 2 fs and 1 fs. Their physical observation
+windows agree at [32,96) ps, with one observation every 0.05 ps and 1280
+observations per run. The tool matches eight explicit parent identities;
+these sixteen branches are not sixteen independent parents.
+
+The displayed direction is `fine1` minus `long2`. The paired mean pressure-tensor difference is 0.000367696 [-0.00351384, 0.00424923] GPa. Every plotted parent difference is independently checked against all original CSV observations.
+
+![Eight paired copper parents at two integration timesteps](paired-timesteps.png)
+
+The [recorded example and hashes](paired-timesteps.json) identify the source
+observations, current desktop code and actual screenshot. This comparison
+uses positive-strain pressure means. The scientific study combines both
+strain signs to obtain C44 and its parent-level interval. Matching physical
+windows or an interval containing zero does not establish equilibration or
+a zero-timestep limit.
+
 ## Thermal sampling diagnostics
 
 The Sampling diagnostics tab uses the same discard and exclusive end steps as
