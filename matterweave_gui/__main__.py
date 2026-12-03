@@ -1,9 +1,13 @@
-"""Launch the local MatterWeave desktop workspace."""
+"""Launch the browser workbench, or the existing Tk analysis interface."""
 
 import sys
 
 
 def main():
+    if '--desktop' not in sys.argv[1:]:
+        from .webserver import main as browser_main
+        return browser_main()
+    sys.argv.remove('--desktop')
     try:
         import tkinter as tk
     except ImportError:

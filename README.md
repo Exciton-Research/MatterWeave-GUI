@@ -1,15 +1,19 @@
-# MatterWeave desktop workspace
+# MatterWeave workbench
 
-Open a JSON run file, inspect its stages, run it locally, and watch temperature,
-pressure, total energy and potential energy. Each run gets a new directory with
-CSV measurements, particle trajectories and a diagnostic log. NumPy runs also save periodic and final
-checkpoints. Open a checkpoint to continue it. Stopping waits for a completed
-step and saves the final NumPy checkpoint.
+A local simulation workspace with a large particle view, persistent navigation,
+run controls, recorded measurements, playback and a scientific run inspector.
+Run the installed MatterWeave engine, open saved evidence and keep results
+connected to their inputs.
 
-The GUI uses Python's Tk interface and canvas plots. It does not require a web
-server, an account, a plotting library, MPI, LAMMPS or a GPU. Simulations run in a
-separate process to keep the window responsive. The plot stores only the most
-recent 1,200 measurements; `energies.csv` retains every reported row.
+![Recorded model-fluid dynamics in the browser workbench](docs/workbench.png)
+
+The default interface opens in your browser and runs a loopback-only Python
+server. It needs no account, Node, external service or GPU. The existing Tk
+interface remains available with `matterweave-gui --desktop`, including its
+advanced replica, paired-strain, curvature and movie-export tools.
+
+See [the workbench guide](docs/workbench.md) for browser controls, launch/close
+instructions, scientific conventions and current coverage.
 
 ## Install from the two source checkouts
 
@@ -28,7 +32,7 @@ protocols and the faster array backend, opt in:
 python -m pip install '../matterweave[arrays]' .
 ```
 
-Tk is included in many Python distributions. On Debian/Ubuntu, install
+The optional `--desktop` interface needs Tk, which is included in many Python distributions. On Debian/Ubuntu, install
 `python3-tk` for your Python version through the system package manager. On
 other systems, use a Python distribution that includes Tk. The GUI explains
 how to proceed if Tk is missing. Users of the engine CLI do not need Tk.
@@ -51,7 +55,21 @@ python -m pip install '.[plots]'
 The local canvas plot remains available without this extra. See `docs/analysis.md`
 for estimator definitions, numerical diagnostics and uncertainty qualifications.
 
-## Use
+## Browser workbench
+
+```sh
+matterweave-gui --workspace /path/to/common/checkout/parent
+```
+
+Use **Library** to load a real 64-particle model-fluid example or choose an
+engine input. **Simulate** keeps the particle view, playback, measurements and
+inspector together. **Runs** opens saved results; **Studies** shows registered
+science and recorded interval decisions. Close the browser tab normally and
+press Ctrl+C in the launching terminal to close the server.
+
+## Tk analysis interface
+
+Launch `matterweave-gui --desktop` for these existing detailed analysis tools:
 
 1. Open a JSON file, such as the engine's `examples/liquid-protocol.json`.
 2. Validate the input. Leave steps blank to complete the configured run, or

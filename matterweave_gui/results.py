@@ -25,7 +25,7 @@ def _numeric(row):
 class Measurements:
     """Sparse CSV index: exact cursor values without retaining every row."""
 
-    def __init__(self, path):
+    def __init__(self, path, *, require_total=True):
         self.path = Path(path)
         if not self.path.exists() and self.path.with_suffix(self.path.suffix+".gz").exists():
             self.path = self.path.with_suffix(self.path.suffix+".gz")
@@ -36,7 +36,8 @@ class Measurements:
         with self.open() as stream:
             reader = csv.DictReader(iter(stream.readline, ""))
             self.fields = reader.fieldnames
-            if not self.fields or not {"step", "total"}.issubset(self.fields):
+            required={"step", "total"} if require_total else {"step"}
+            if not self.fields or not required.issubset(self.fields):
                 raise ValueError("result needs step and total energy columns")
             while True:
                 offset = stream.tell()
