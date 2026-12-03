@@ -1,0 +1,574 @@
+{
+  "passed": true,
+  "analysis_sha256": "f69fe01c2d744ad60ab5af92795c934944bab6bab3752110c3179259d8fc4023",
+  "conditions": 8,
+  "four_corner_entries": 8,
+  "curvature_views": 40,
+  "exported_csv_rows": 648,
+  "selected_figure_views": 10,
+  "selected_figure_formats": [
+    "PNG",
+    "PDF",
+    "SVG"
+  ],
+  "views": [
+    {
+      "condition": "u3-N864-T300-V300",
+      "mode": "Shear vs increment",
+      "rows": 19,
+      "csv_sha256": "9267440297266ecc1f4c457cf2265f823e1630befd51a619dd62bd9dd5a4337b"
+    },
+    {
+      "condition": "u3-N864-T300-V300",
+      "mode": "Green shear vs increment",
+      "rows": 19,
+      "csv_sha256": "d128e9062ba6be301ad914ea1faf98293a671fd364daec4c2c4f7b237dc4b550"
+    },
+    {
+      "condition": "u3-N864-T300-V300",
+      "mode": "Affine term vs increment",
+      "rows": 17,
+      "csv_sha256": "6d0c84594502dc52ba57de6ce989ef33f9245c7767df2ab9a2b6bfe056ee7571"
+    },
+    {
+      "condition": "u3-N864-T300-V300",
+      "mode": "Shear vs shell width",
+      "rows": 15,
+      "csv_sha256": "5d44f8f3d08850ffc707afc4dd52973588c8d098addd876e1f8096b9bf71c582"
+    },
+    {
+      "condition": "u3-N864-T300-V300",
+      "mode": "Cutoff boundary vs shell width",
+      "rows": 11,
+      "csv_sha256": "c9a67d4cf829077b09d15480c1a0d531490302c04002093753bfd4f353a72f6c"
+    },
+    {
+      "condition": "u3-N864-T600-V300",
+      "mode": "Shear vs increment",
+      "rows": 19,
+      "csv_sha256": "90641c02b2c567083b433b9c5a6aad6bfd428a62d06bea340beb7568ef825526"
+    },
+    {
+      "condition": "u3-N864-T600-V300",
+      "mode": "Green shear vs increment",
+      "rows": 19,
+      "csv_sha256": "c628cee04a9790f18c68b1830f92d419d7e36f801bb021356feb630a5a770ff1"
+    },
+    {
+      "condition": "u3-N864-T600-V300",
+      "mode": "Affine term vs increment",
+      "rows": 17,
+      "csv_sha256": "17c248ac1de0095bd08ab294386a3f38910203f620fbe74ca1c8436f80bdcda0"
+    },
+    {
+      "condition": "u3-N864-T600-V300",
+      "mode": "Shear vs shell width",
+      "rows": 15,
+      "csv_sha256": "a6abdf145c32b874f7ff4065cfcff2e4440ee71f49d11a8c67ed907b13679692"
+    },
+    {
+      "condition": "u3-N864-T600-V300",
+      "mode": "Cutoff boundary vs shell width",
+      "rows": 11,
+      "csv_sha256": "61841dea782551a393f68fa45b6b25f875451841fdc8f9b1849d1369a1e7e4e8"
+    },
+    {
+      "condition": "u3-N864-T600-V600",
+      "mode": "Shear vs increment",
+      "rows": 19,
+      "csv_sha256": "9339f1ce1520df0e769e49e2b74e1ae86adc1933a2d35647656a618ac77c81af"
+    },
+    {
+      "condition": "u3-N864-T600-V600",
+      "mode": "Green shear vs increment",
+      "rows": 19,
+      "csv_sha256": "83c4e94f54218313feabeaa3bdcf124199271a4f8f5a671897d970fdd4742326"
+    },
+    {
+      "condition": "u3-N864-T600-V600",
+      "mode": "Affine term vs increment",
+      "rows": 17,
+      "csv_sha256": "edcb6defe2158eb0cf8a6024186ad3c1f42e2e982353163fe2cf68589501845d"
+    },
+    {
+      "condition": "u3-N864-T600-V600",
+      "mode": "Shear vs shell width",
+      "rows": 15,
+      "csv_sha256": "85417dc09cbc1ba4fd4dd16770364409940572f396430ce65e273ba157f08725"
+    },
+    {
+      "condition": "u3-N864-T600-V600",
+      "mode": "Cutoff boundary vs shell width",
+      "rows": 11,
+      "csv_sha256": "c7edaa34f479a1e895bf8a92181160db85c6e47c9f7fdb0c4f4eb82e4b827483"
+    },
+    {
+      "condition": "u3-N864-T300-V600",
+      "mode": "Shear vs increment",
+      "rows": 19,
+      "csv_sha256": "6245bd39ab3e9805bba739d480e3e9dcd2067575c7a6f73c4c0ee148683b518c"
+    },
+    {
+      "condition": "u3-N864-T300-V600",
+      "mode": "Green shear vs increment",
+      "rows": 19,
+      "csv_sha256": "c62d24aa7451f8168f3dae478f2a0deb5116aef9547a70f1f83f878211bbf3f6"
+    },
+    {
+      "condition": "u3-N864-T300-V600",
+      "mode": "Affine term vs increment",
+      "rows": 17,
+      "csv_sha256": "703da82998942a55f7fac8b0986cb65a6b4cbf66b08724e7269ef57bd49490ca"
+    },
+    {
+      "condition": "u3-N864-T300-V600",
+      "mode": "Shear vs shell width",
+      "rows": 15,
+      "csv_sha256": "d5f5e26c97602b3556244888384f7bf0435faeb6533bddb1454116d67386a950"
+    },
+    {
+      "condition": "u3-N864-T300-V600",
+      "mode": "Cutoff boundary vs shell width",
+      "rows": 11,
+      "csv_sha256": "e01bc2fac78074dc9284a15237f8df7c0e3b8089606221ba2f58dae73daf9a4f"
+    },
+    {
+      "condition": "mishin-N864-T300-V300",
+      "mode": "Shear vs increment",
+      "rows": 19,
+      "csv_sha256": "90bbcbf3c9e0f130355c3868b29da6f25ae1f1a3bb09912871a43b3528f0fa63"
+    },
+    {
+      "condition": "mishin-N864-T300-V300",
+      "mode": "Green shear vs increment",
+      "rows": 19,
+      "csv_sha256": "1f5a09fc2a237f6e61825d711ca30963df188e16be22b21e0e6a148a3aaf0b7b"
+    },
+    {
+      "condition": "mishin-N864-T300-V300",
+      "mode": "Affine term vs increment",
+      "rows": 17,
+      "csv_sha256": "7b5f298d99450757fd1ad238061048b84f7b2ab4a4dee8e091f28aba634e5cd9"
+    },
+    {
+      "condition": "mishin-N864-T300-V300",
+      "mode": "Shear vs shell width",
+      "rows": 15,
+      "csv_sha256": "20d0b0cef5dd94b84b45e05d1c3e485390a5affe168693470d3837ce942a3162"
+    },
+    {
+      "condition": "mishin-N864-T300-V300",
+      "mode": "Cutoff boundary vs shell width",
+      "rows": 11,
+      "csv_sha256": "4f16045dba1d3a232297afd4bebea6c81dc9844e384bb3b25cc962d0048dbf3e"
+    },
+    {
+      "condition": "mishin-N864-T600-V300",
+      "mode": "Shear vs increment",
+      "rows": 19,
+      "csv_sha256": "6671e2cb87706185af0d369c58f895e2be294a9f04652f09b656ffa9baf92239"
+    },
+    {
+      "condition": "mishin-N864-T600-V300",
+      "mode": "Green shear vs increment",
+      "rows": 19,
+      "csv_sha256": "c1d852e848976cbac621aa62fed96f7afdd4a0748d48a65f39649ef0eecb4d64"
+    },
+    {
+      "condition": "mishin-N864-T600-V300",
+      "mode": "Affine term vs increment",
+      "rows": 17,
+      "csv_sha256": "f6188d2d7316ff015d67c7d9b3d9d30440ce76e01a2d51881c7cc5fefb085013"
+    },
+    {
+      "condition": "mishin-N864-T600-V300",
+      "mode": "Shear vs shell width",
+      "rows": 15,
+      "csv_sha256": "789691c46a6b36c91273ec7bfb73236ba26bed8392915cc4db091f94edbc60b2"
+    },
+    {
+      "condition": "mishin-N864-T600-V300",
+      "mode": "Cutoff boundary vs shell width",
+      "rows": 11,
+      "csv_sha256": "241993f810559890dc58925a1b97793bf7f2b0d0ba0d8e452b9cdf52d61d124d"
+    },
+    {
+      "condition": "mishin-N864-T600-V600",
+      "mode": "Shear vs increment",
+      "rows": 19,
+      "csv_sha256": "a377a76692585e2d16355dddad645439a2b275281857e59ec23cb8cd23257ab5"
+    },
+    {
+      "condition": "mishin-N864-T600-V600",
+      "mode": "Green shear vs increment",
+      "rows": 19,
+      "csv_sha256": "509ec1538671808ee44e6c809372d1c3a054a204c2f2e28de6c6a3f682bbfb12"
+    },
+    {
+      "condition": "mishin-N864-T600-V600",
+      "mode": "Affine term vs increment",
+      "rows": 17,
+      "csv_sha256": "09f7f890269f0c0ac5e7559b842b329649f70009d636aa5b8516933d43dfe27c"
+    },
+    {
+      "condition": "mishin-N864-T600-V600",
+      "mode": "Shear vs shell width",
+      "rows": 15,
+      "csv_sha256": "4710ec9eac461dd963bd24a141d8fd607b72876a6b396d246aad4fd7740ee157"
+    },
+    {
+      "condition": "mishin-N864-T600-V600",
+      "mode": "Cutoff boundary vs shell width",
+      "rows": 11,
+      "csv_sha256": "05f8abae1331e9ebfa7e4e4ed34c040e9e18dc44ca96cd89113f0c9bd248fe67"
+    },
+    {
+      "condition": "mishin-N864-T300-V600",
+      "mode": "Shear vs increment",
+      "rows": 19,
+      "csv_sha256": "763f28c3640a550bd7f6fb4fd0bee1a00e91696ddfa4cf48f868dc7a6b3fd43c"
+    },
+    {
+      "condition": "mishin-N864-T300-V600",
+      "mode": "Green shear vs increment",
+      "rows": 19,
+      "csv_sha256": "19e282097e112870c498d0ad5bea3de48280aa597965e8f9199d77dee38e1725"
+    },
+    {
+      "condition": "mishin-N864-T300-V600",
+      "mode": "Affine term vs increment",
+      "rows": 17,
+      "csv_sha256": "5aff7cb8fd02a41506547ea95d60514c69a582b23bb79e1ebd99c619591c8104"
+    },
+    {
+      "condition": "mishin-N864-T300-V600",
+      "mode": "Shear vs shell width",
+      "rows": 15,
+      "csv_sha256": "86dae10659ff2a28eaa02b22e0160e784a521c1b1c627d2e5fff21bc6f1fe426"
+    },
+    {
+      "condition": "mishin-N864-T300-V600",
+      "mode": "Cutoff boundary vs shell width",
+      "rows": 11,
+      "csv_sha256": "3c26553f468704fd26cca28dfbab84e0a35468ec24c4ec7f35514c9554f4a369"
+    }
+  ],
+  "module_sha256": {
+    "__init__.py": "89f019b7fa18f94fbdd9de7b03d78150826187095c8278be459e6b8f825c3235",
+    "__main__.py": "d47a62d4f4125db64faaa4ef39b64042fa9a5eae61097f37c8bb743c75483827",
+    "app.py": "e1131107ec696250fc3138b3d2e64f643b71c6f21bee38e6bf569976ed0ba090",
+    "curvature.py": "73d4ad5e406fcc40ccd1be2701666e6536cf4a62de65592c38ce39ccacb4abbf",
+    "curvature_view.py": "523d5b3141ad2d7868dbc2f471aa4bec65de89dbaa35980df57305ced90ad50a",
+    "media.py": "6c6fb620280cbf117c03f1f2b6d0a2bf7cf0df67e404f74d9a1f3b595d7208b9",
+    "playback.py": "b3ce93e5fd58092020e9c17624731dd22ce12b18c0e4c3a07b497a59ee33748c",
+    "results.py": "4987e6c03603a976192ee99141c0ae7405dc7585c761d6201b9d2560a5f817ee",
+    "science.py": "b0eb6b5d97868e912243254f76cd0e67afa2077d22a18ac11b165fb229ec582d",
+    "session.py": "d8149abeae09f3729940b97372be7fafec39a4ed83d5d2e04c53375e05710a72",
+    "trajectory.py": "81081eaf101584de8e69142a3b7a045f266d4aa1f6473df25ba0d5a4c333a884"
+  },
+  "environment": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "matplotlib": "3.11.2"
+  },
+  "scope": "Every fresh condition and all five native curvature modes checked directly against the verified original JSON. Both finite-strain conventions and unclipped or withheld fractions match all eight four-corner entries. CSV includes six paired numerical checks per view. Source reference bands are finite-strain estimates, not source fluctuation curves.",
+  "python310_plotting": {
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+    "matplotlib": "3.8.4"
+  },
+  "export_csv_identical_across_python_versions": true,
+  "svg_provenance_verified": 20,
+  "real_tk_views_verified": 40,
+  "desktop_proof": {
+    "passed": true,
+    "analysis_sha256": "f69fe01c2d744ad60ab5af92795c934944bab6bab3752110c3179259d8fc4023",
+    "conditions": 8,
+    "curvature_views": 40,
+    "geometry": [
+      980,
+      680
+    ],
+    "views": [
+      {
+        "condition": "u3-N864-T300-V300",
+        "mode": "Shear vs increment",
+        "table_rows": 19,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T300-V300",
+        "mode": "Green shear vs increment",
+        "table_rows": 19,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T300-V300",
+        "mode": "Affine term vs increment",
+        "table_rows": 17,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T300-V300",
+        "mode": "Shear vs shell width",
+        "table_rows": 15,
+        "curve_points": 5,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T300-V300",
+        "mode": "Cutoff boundary vs shell width",
+        "table_rows": 11,
+        "curve_points": 5,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T600-V300",
+        "mode": "Shear vs increment",
+        "table_rows": 19,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T600-V300",
+        "mode": "Green shear vs increment",
+        "table_rows": 19,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T600-V300",
+        "mode": "Affine term vs increment",
+        "table_rows": 17,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T600-V300",
+        "mode": "Shear vs shell width",
+        "table_rows": 15,
+        "curve_points": 5,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T600-V300",
+        "mode": "Cutoff boundary vs shell width",
+        "table_rows": 11,
+        "curve_points": 5,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T600-V600",
+        "mode": "Shear vs increment",
+        "table_rows": 19,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T600-V600",
+        "mode": "Green shear vs increment",
+        "table_rows": 19,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T600-V600",
+        "mode": "Affine term vs increment",
+        "table_rows": 17,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T600-V600",
+        "mode": "Shear vs shell width",
+        "table_rows": 15,
+        "curve_points": 5,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T600-V600",
+        "mode": "Cutoff boundary vs shell width",
+        "table_rows": 11,
+        "curve_points": 5,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T300-V600",
+        "mode": "Shear vs increment",
+        "table_rows": 19,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T300-V600",
+        "mode": "Green shear vs increment",
+        "table_rows": 19,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T300-V600",
+        "mode": "Affine term vs increment",
+        "table_rows": 17,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T300-V600",
+        "mode": "Shear vs shell width",
+        "table_rows": 15,
+        "curve_points": 5,
+        "footer_visible": true
+      },
+      {
+        "condition": "u3-N864-T300-V600",
+        "mode": "Cutoff boundary vs shell width",
+        "table_rows": 11,
+        "curve_points": 5,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T300-V300",
+        "mode": "Shear vs increment",
+        "table_rows": 19,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T300-V300",
+        "mode": "Green shear vs increment",
+        "table_rows": 19,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T300-V300",
+        "mode": "Affine term vs increment",
+        "table_rows": 17,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T300-V300",
+        "mode": "Shear vs shell width",
+        "table_rows": 15,
+        "curve_points": 5,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T300-V300",
+        "mode": "Cutoff boundary vs shell width",
+        "table_rows": 11,
+        "curve_points": 5,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T600-V300",
+        "mode": "Shear vs increment",
+        "table_rows": 19,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T600-V300",
+        "mode": "Green shear vs increment",
+        "table_rows": 19,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T600-V300",
+        "mode": "Affine term vs increment",
+        "table_rows": 17,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T600-V300",
+        "mode": "Shear vs shell width",
+        "table_rows": 15,
+        "curve_points": 5,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T600-V300",
+        "mode": "Cutoff boundary vs shell width",
+        "table_rows": 11,
+        "curve_points": 5,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T600-V600",
+        "mode": "Shear vs increment",
+        "table_rows": 19,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T600-V600",
+        "mode": "Green shear vs increment",
+        "table_rows": 19,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T600-V600",
+        "mode": "Affine term vs increment",
+        "table_rows": 17,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T600-V600",
+        "mode": "Shear vs shell width",
+        "table_rows": 15,
+        "curve_points": 5,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T600-V600",
+        "mode": "Cutoff boundary vs shell width",
+        "table_rows": 11,
+        "curve_points": 5,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T300-V600",
+        "mode": "Shear vs increment",
+        "table_rows": 19,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T300-V600",
+        "mode": "Green shear vs increment",
+        "table_rows": 19,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T300-V600",
+        "mode": "Affine term vs increment",
+        "table_rows": 17,
+        "curve_points": 10,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T300-V600",
+        "mode": "Shear vs shell width",
+        "table_rows": 15,
+        "curve_points": 5,
+        "footer_visible": true
+      },
+      {
+        "condition": "mishin-N864-T300-V600",
+        "mode": "Cutoff boundary vs shell width",
+        "table_rows": 11,
+        "curve_points": 5,
+        "footer_visible": true
+      }
+    ],
+    "scope": "Actual fresh saved data rendered in Tk at the minimum window size. Every displayed table value matches the parser interval, every curve and reference is present, and the uncertainty footer remains visible."
+  }
+}

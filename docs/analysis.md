@@ -39,6 +39,19 @@ shear reference comes from an earlier, explicitly labeled [32,96) ps window;
 the later uniaxial C11/C12 results are not relabeled as C44. No Green-shear strain
 reference is invented for that cold case.
 
+![Actual fresh Mishin curvature increments at the minimum window size](curvature.png)
+
+This fresh-cohort example selects Mishin EAM1 at 600 K in cells prepared
+at 300 K (corner B). The two curves retain all five recorded increments.
+The finite-strain bands and all six numerical decision rows come from the
+complete verified analysis. 6 of the six checks meet the declared margin
+for this state; 8 of eight states meet the full six-check diagnostic.
+Every outcome remains visible. All 40 fresh-data views have been rendered
+at 980 by 680 pixels and compared with the saved intervals. Forty CSV
+exports agree across Python 3.10 and 3.14; optional PNG/PDF/SVG exports
+execute on both versions. `curvature.json` retains source, definition,
+module and artifact hashes. These checks verify display and export behavior.
+
 ![Actual archived Mishin one-increment response at the minimum window size](curvature-earlier.png)
 
 This example reads the three earlier-study conditions and selects the
