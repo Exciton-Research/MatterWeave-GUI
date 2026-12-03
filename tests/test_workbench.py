@@ -57,6 +57,18 @@ class Workbench(TestCase):
         outside=self.root.parent/'outside-workbench-test.json'
         (self.root/'escaped.json').symlink_to(outside)
         with self.assertRaises(ValueError): self.server.workspace.path('escaped.json',must_exist=False)
+        with TemporaryDirectory() as external:
+            external=Path(external); (external/'data.csv').write_text('step,total\n0,1\n')
+            folder=self.root/'linked-result'; folder.mkdir()
+            (folder/'energies.csv').symlink_to(external/'data.csv')
+            with self.assertRaises(HTTPError) as error:
+                self.request('/api/open',dict(path='linked-result'))
+            self.assertEqual(error.exception.code,400); error.exception.close()
+            (folder/'energies.csv').unlink(); (folder/'energies.csv').write_text('step,total\n0,1\n')
+            (external/'run.json').write_text('{}'); (folder/'run.json').symlink_to(external/'run.json')
+            with self.assertRaises(HTTPError) as error:
+                self.request('/api/open',dict(path='linked-result'))
+            self.assertEqual(error.exception.code,400); error.exception.close()
 
     @skipUnless(has_arrays(),'checkpoint integration requires the arrays extra')
     def test_real_run_saved_playback_statistics_and_resume(self):

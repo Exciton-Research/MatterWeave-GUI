@@ -101,9 +101,12 @@ def scalar_rows(path,limit=1200):
     return rows,count
 
 
-def recorded_copper_metadata(folder,metadata):
+def recorded_copper_metadata(folder,metadata,workspace_root=None):
     """Use the recorded copper producer's unit convention after a CSV hash check."""
     env=folder.parent.parent/'environment.json'; receipt=folder/'complete.json'
+    if workspace_root is not None and any(not p.resolve().is_relative_to(workspace_root)
+            for p in (env,receipt)):
+        return metadata
     if metadata.get('units') or not env.exists() or not receipt.exists(): return metadata
     environment=json.loads(env.read_text()); record=json.loads(receipt.read_text())
     protocol=environment.get('protocol',{}); case=record.get('case',{})
@@ -163,7 +166,7 @@ class Workspace:
     def example(self):
         source=Path(__file__).with_name('web')/'fluid.json'
         folder=self.path('inputs',must_exist=False); folder.mkdir(exist_ok=True)
-        target=folder/'model-fluid.json'
+        target=self.path(self.relative(folder/'model-fluid.json'),must_exist=False)
         if target.exists() and target.read_bytes()!=source.read_bytes():
             raise ValueError('inputs/model-fluid.json already exists with different contents')
         if not target.exists():
@@ -217,7 +220,8 @@ class Workspace:
             if not folder.is_dir(): raise ValueError('Choose a result directory')
             candidates=[folder/n for n in ('energies.csv','energies.csv.gz') if (folder/n).is_file()]
             if not candidates: raise ValueError('This directory has no recorded energies.csv')
-            metadata=json.loads((folder/'run.json').read_text()) if (folder/'run.json').is_file() else {}
+            candidates=[self.path(self.relative(p)) for p in candidates]
+            metadata=json.loads(self.path(self.relative(folder/'run.json')).read_text()) if (folder/'run.json').is_file() else {}
             self.generation+=1; generation=self.generation; self.current=folder; self.metadata=metadata
             self.samples.clear(); self.logs.clear(); self.error=None; self.trajectory=None
             self.observations=0
@@ -226,12 +230,14 @@ class Workspace:
 
         def load():
             try:
-                recorded=recorded_copper_metadata(folder,metadata)
+                recorded=recorded_copper_metadata(folder,metadata,self.root)
                 rows,count=scalar_rows(candidates[0])
                 name=metadata.get('trajectory')
                 paths=[self.path(self.relative(folder/name))] if isinstance(name,str) else [folder/n for n in
                     ('trajectory.dump','trajectory.dump.gz','trajectory.xyz','trajectory.xyz.gz') if (folder/n).exists()]
-                trajectory=Trajectory(paths[0]) if paths else SavedConfigurations(folder/'configurations.npz') if (folder/'configurations.npz').exists() else None
+                paths=[self.path(self.relative(p)) for p in paths]
+                trajectory=Trajectory(paths[0]) if paths else SavedConfigurations(self.path(
+                    self.relative(folder/'configurations.npz'))) if (folder/'configurations.npz').exists() else None
                 with self.lock:
                     if generation!=self.generation: return
                     self.metadata=recorded
@@ -272,7 +278,9 @@ class Workspace:
         from .results import Measurements
         with self.lock:
             if self.current is None or self.session.active: raise ValueError('Choose a completed result first')
-            path=self.current/'energies.csv'
+            path=next((self.current/n for n in ('energies.csv','energies.csv.gz') if (self.current/n).exists()),None)
+            if path is None: raise ValueError('Recorded measurements are no longer available')
+            path=self.path(self.relative(path))
         return Measurements(path,require_total=False).statistics(key,discard_step=start,end_step=end,block_steps=block)
 
     def studies(self):

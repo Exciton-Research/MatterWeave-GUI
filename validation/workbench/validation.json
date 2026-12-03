@@ -14,7 +14,7 @@
     "matterweave_gui/session.py": "d8149abeae09f3729940b97372be7fafec39a4ed83d5d2e04c53375e05710a72",
     "matterweave_gui/trajectory.py": "81081eaf101584de8e69142a3b7a045f266d4aa1f6473df25ba0d5a4c333a884",
     "matterweave_gui/webserver.py": "f07e087770cf93cc931718a9eba6e749ae7e9859e59c62a048714cc82e32dd71",
-    "matterweave_gui/workspace.py": "bfd99ccd5ad5bc3d35f8c4654ef7e2f04de85153b20dd828d205f452f3444910",
+    "matterweave_gui/workspace.py": "c139a1b05b9836654f86960d7abf67663dbce291f8f713c027644dc2b74b0dff",
     "matterweave_gui/web/app.js": "070acf63e99475b28f5345bf2df653d1bce17a85d1d9943fdc341ce1f4e99a0e",
     "matterweave_gui/web/fluid.json": "4174ed51c0663552b143c51e78ee6e04d2b3604c797193721f6e54087e7add4c",
     "matterweave_gui/web/index.html": "4f71bb9e0b1c48bb0aaf91330b635d79875d59db89a4219fc133a86a6fffaa21",
@@ -39,7 +39,7 @@
     "driver_sha256": "aa984223259347df4bacc3cb514cda078628828069a62a7424eafeb307ad1d3f",
     "checks": {
       "passed": true,
-      "result": "matterweave-gui/build/browser-proof-1796324033891",
+      "result": "matterweave-gui/build/browser-proof-1796324415027",
       "steps": 1500,
       "particles": 64,
       "record_every": 10,
@@ -72,9 +72,9 @@
     }
   },
   "evidence_sha256": {
-    "python314.log": "1cb42881544a431802ce7cca7cb64936d5fc81edd17c984982b2d83a04955003",
-    "python310-display.log": "be17c7bad7055aa82fc8ef254a462d2119e2151ba8092d39470a58a0a48708ed",
-    "browser.json": "c6db35d3caa11082374d4de7ced911ce1ef15cc88d0d72b8921cf7ef7c2e9c63"
+    "python314.log": "3d5cd0a37d9907e2a39fe1ab27c10d4629d8a4cbd7fa72c086162fc7ab4b03ac",
+    "python310-display.log": "d40cbd177df79ff86ffcac281cec50295420ce51dc05276cd9f0d6bb7ed8ffc1",
+    "browser.json": "7a033de1532299865ffa32cdc1c11f7a7cee37c459b6f9f030e03a279a573960"
   },
   "historic_renderers": {
     "byte_exact_against_gui_commit": "602bd3feaea3d01f46397e4e451ec7fb6bd0b97d",

@@ -45,6 +45,6 @@ test_real_run_saved_playback_statistics_and_resume (test_workbench.Workbench.tes
 test_recorded_intervals_do_not_turn_zero_containment_into_agreement (test_workbench.Workbench.test_recorded_intervals_do_not_turn_zero_containment_into_agreement) ... ok
 
 ----------------------------------------------------------------------
-Ran 45 tests in 9.589s
+Ran 45 tests in 15.960s
 
 OK (skipped=7)
