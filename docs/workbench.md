@@ -127,3 +127,21 @@ boundaries. A real Chromium flow additionally checks recorded WebGL playback,
 seeking, analysis, navigation, dialogs and desktop/narrow layouts. Tk tests
 require a desktop display or Xvfb. The historical trajectory and media
 renderers remain byte-for-byte unchanged.
+
+With Playwright installed in a separate development environment, the optional
+browser driver operates a real, idle workbench in a test workspace:
+
+```sh
+PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs \
+  node tests/browser_workbench.mjs http://127.0.0.1:PORT
+```
+
+It creates an example input and a new `runs/browser-check-*` result directory,
+then checks actual dynamics, seeking, analysis, navigation, dialogs and narrow
+layout. It deliberately delays a previous status response across a new run to
+verify that old results cannot replace the current selection. Screenshots and
+a receipt are saved under `build/browser-check`. An optional second argument
+selects the retained 2048-atom copper result path inside the workspace for
+recorded-coordinate, time, source-unit and published-comparison checks.
+Browser testing is optional development tooling; the installed workbench does
+not depend on Node or Playwright.

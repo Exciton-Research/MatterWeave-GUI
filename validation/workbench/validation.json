@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "feature_commit": "e71a964",
+  "module_sha256": {
+    "matterweave_gui/__init__.py": "89f019b7fa18f94fbdd9de7b03d78150826187095c8278be459e6b8f825c3235",
+    "matterweave_gui/__main__.py": "cbef3be389c37d877dcf47f4c8afe29bed07ff32a9eed00fd9061c4334ff13c5",
+    "matterweave_gui/app.py": "e1131107ec696250fc3138b3d2e64f643b71c6f21bee38e6bf569976ed0ba090",
+    "matterweave_gui/curvature.py": "73d4ad5e406fcc40ccd1be2701666e6536cf4a62de65592c38ce39ccacb4abbf",
+    "matterweave_gui/curvature_view.py": "523d5b3141ad2d7868dbc2f471aa4bec65de89dbaa35980df57305ced90ad50a",
+    "matterweave_gui/media.py": "6c6fb620280cbf117c03f1f2b6d0a2bf7cf0df67e404f74d9a1f3b595d7208b9",
+    "matterweave_gui/playback.py": "b3ce93e5fd58092020e9c17624731dd22ce12b18c0e4c3a07b497a59ee33748c",
+    "matterweave_gui/results.py": "ce94cb426c9c34f25a6dd8699dbc5acd8dc925aa2d8b87067f0fa243b463cc02",
+    "matterweave_gui/science.py": "b0eb6b5d97868e912243254f76cd0e67afa2077d22a18ac11b165fb229ec582d",
+    "matterweave_gui/session.py": "d8149abeae09f3729940b97372be7fafec39a4ed83d5d2e04c53375e05710a72",
+    "matterweave_gui/trajectory.py": "81081eaf101584de8e69142a3b7a045f266d4aa1f6473df25ba0d5a4c333a884",
+    "matterweave_gui/webserver.py": "f07e087770cf93cc931718a9eba6e749ae7e9859e59c62a048714cc82e32dd71",
+    "matterweave_gui/workspace.py": "bfd99ccd5ad5bc3d35f8c4654ef7e2f04de85153b20dd828d205f452f3444910",
+    "matterweave_gui/web/app.js": "070acf63e99475b28f5345bf2df653d1bce17a85d1d9943fdc341ce1f4e99a0e",
+    "matterweave_gui/web/fluid.json": "4174ed51c0663552b143c51e78ee6e04d2b3604c797193721f6e54087e7add4c",
+    "matterweave_gui/web/index.html": "4f71bb9e0b1c48bb0aaf91330b635d79875d59db89a4219fc133a86a6fffaa21",
+    "matterweave_gui/web/scene.js": "024da6a5d45a10c767105aa55ac2c74c1107399f64d3f23a6d97890fa2510bb0",
+    "matterweave_gui/web/styles.css": "44d66298c160e94046d538a9fa8294d08b15e742341035c572e19da92cb9523d"
+  },
+  "tests": {
+    "distinct": 45,
+    "python314": {
+      "passed": 38,
+      "skipped": 7,
+      "scope": "Tk display unavailable"
+    },
+    "python310": {
+      "passed": 45,
+      "skipped": 0,
+      "real_tk_cases": 7
+    }
+  },
+  "browser": {
+    "passed": true,
+    "driver_sha256": "aa984223259347df4bacc3cb514cda078628828069a62a7424eafeb307ad1d3f",
+    "checks": {
+      "passed": true,
+      "result": "matterweave-gui/build/browser-proof-1796324033891",
+      "steps": 1500,
+      "particles": 64,
+      "record_every": 10,
+      "desktop": [
+        1600,
+        1000
+      ],
+      "narrow": [
+        390,
+        844
+      ],
+      "checks": [
+        "real_run",
+        "delayed_previous_result_response",
+        "recorded_playback",
+        "seek",
+        "analysis",
+        "navigation",
+        "dialogs",
+        "responsive_layout"
+      ],
+      "copper_archive": "matterweave/build/copper-sampling/lammps/C-N2048-nose_hoover-dt0.002-g+0-r1",
+      "published_comparisons": {
+        "rows": 222,
+        "inconclusive": 108,
+        "within_margin": 114
+      },
+      "page_errors": [],
+      "scope": "Real local browser and engine checks. UI rendering and statistical reporting checks, not an equilibration or material-accuracy certificate."
+    }
+  },
+  "evidence_sha256": {
+    "python314.log": "1cb42881544a431802ce7cca7cb64936d5fc81edd17c984982b2d83a04955003",
+    "python310-display.log": "be17c7bad7055aa82fc8ef254a462d2119e2151ba8092d39470a58a0a48708ed",
+    "browser.json": "c6db35d3caa11082374d4de7ced911ce1ef15cc88d0d72b8921cf7ef7c2e9c63"
+  },
+  "historic_renderers": {
+    "byte_exact_against_gui_commit": "602bd3feaea3d01f46397e4e451ec7fb6bd0b97d",
+    "files": [
+      "matterweave_gui/media.py",
+      "matterweave_gui/trajectory.py"
+    ]
+  },
+  "scope": "Local GUI/process/reporting validation. Browser flow includes an actual 1500-step model-fluid run, deliberate delayed-response regression, 2048-atom retained copper arrays and all 222 published comparison bounds. It does not establish new copper convergence or material accuracy. The separately registered long precision campaign remains in progress."
+}

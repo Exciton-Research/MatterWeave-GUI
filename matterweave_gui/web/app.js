@@ -10,6 +10,7 @@ let current = null,
   playing = false,
   lastPlay = 0,
   polling = false,
+  starting = false,
   browseMode = "input",
   browseFolder = ".",
   recent = [];
@@ -129,19 +130,27 @@ function integer(id, optional = false) {
 }
 $("run").onclick = action(async () => {
   playing = false;
-  const d = await api("start", {
+  const options = {
     path: $("input").value,
     output: $("output").value,
     resume: $("resume").checked,
     steps: integer("steps", true),
     workers: integer("workers"),
     record_every: integer("record"),
-  });
-  $("follow").checked = true;
-  frameIndex = -1;
-  frame = null;
-  update(d);
-  remember(d.output);
+  };
+  starting = true;
+  $("run").disabled = true;
+  try {
+    const d = await api("start", options);
+    $("follow").checked = true;
+    frameIndex = -1;
+    frame = null;
+    update(d);
+    remember(d.output);
+  } finally {
+    starting = false;
+    $("run").disabled = !!current?.active;
+  }
 });
 $("stop").onclick = action(async () => update(await api("stop", {})));
 function remember(path) {
@@ -265,6 +274,14 @@ function timeFor(step) {
   return current?.metadata?.dt != null ? step * current.metadata.dt : null;
 }
 function update(data) {
+  // A poll begun before a run/result change may arrive after its response.
+  if (current && data.generation < current.generation) return;
+  if (
+    current &&
+    data.generation === current.generation &&
+    data.recorded_observations < current.recorded_observations
+  )
+    return;
   const changed = !current || current.generation !== data.generation;
   current = data;
   if (changed) {
@@ -277,7 +294,7 @@ function update(data) {
   }
   $("status").textContent = data.status;
   $("status").className = "badge " + data.status;
-  $("run").disabled = data.active;
+  $("run").disabled = data.active || starting;
   $("stop").disabled = !data.active || data.status === "stopping";
   $("run-title").textContent = data.output
     ? data.output.split("/").at(-1)
@@ -412,6 +429,12 @@ async function showFrame(index) {
     drawPlot();
     return true;
   } catch (e) {
+    if (
+      generation !== current?.generation ||
+      sequence !== requested ||
+      e.message.startsWith("Result changed")
+    )
+      return false;
     error(e.message);
     return false;
   } finally {

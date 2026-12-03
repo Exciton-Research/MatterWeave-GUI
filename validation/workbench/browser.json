@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "result": "matterweave-gui/build/browser-proof-1796324033891",
+  "steps": 1500,
+  "particles": 64,
+  "record_every": 10,
+  "desktop": [
+    1600,
+    1000
+  ],
+  "narrow": [
+    390,
+    844
+  ],
+  "checks": [
+    "real_run",
+    "delayed_previous_result_response",
+    "recorded_playback",
+    "seek",
+    "analysis",
+    "navigation",
+    "dialogs",
+    "responsive_layout"
+  ],
+  "copper_archive": "matterweave/build/copper-sampling/lammps/C-N2048-nose_hoover-dt0.002-g+0-r1",
+  "published_comparisons": {
+    "rows": 222,
+    "inconclusive": 108,
+    "within_margin": 114
+  },
+  "page_errors": [],
+  "scope": "Real local browser and engine checks. UI rendering and statistical reporting checks, not an equilibration or material-accuracy certificate."
+}
