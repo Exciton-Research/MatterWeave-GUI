@@ -21,6 +21,21 @@ the real simulation, rendering, comparison and installed-package checks.
 
 ## Install from the two source checkouts
 
+For one-command installation and launch from this GUI checkout:
+
+```sh
+make launch
+```
+
+This uses the bundled React interface, installs the engine with its arrays
+extra and the GUI into `.venv`, and opens the workbench. It uses the sibling
+`../matterweave` checkout or clones the official engine repository there when
+missing. Python 3.10+ with venv/pip and Git for cloning are required; Node is
+only needed when developing or rebuilding the frontend. Existing checkouts
+are used as-is. Use `make up` for later launches without installation.
+Choose a different location with `ENGINE=/path/to/matterweave`, or start on a
+remote server with `make launch BROWSER=0`.
+
 With Python 3.10+, Node 22.6+ and Make available, the source workflow is:
 
 ```sh

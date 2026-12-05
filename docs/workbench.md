@@ -14,6 +14,12 @@ an installed Python runtime nor a browser client needs it.
 
 ## Launch and close
 
+Run `make launch` from the GUI checkout to install both Python packages and
+open the prebuilt interface. A missing sibling engine checkout is fetched
+from the official repository. Later, `make up` opens the installed application.
+This launch path needs Python with venv/pip and Git for a missing checkout;
+the bundled frontend runs without Node.
+
 From the GUI checkout, `make install`, `make build`, then `make up` provide
 the complete source setup and startup flow. `make up` uses the bundled assets
 without installing dependencies. See the README for overrides, the two-terminal
