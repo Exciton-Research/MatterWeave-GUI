@@ -3,3 +3,11 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+.venv/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/tsconfig.tsbuildinfo
+frontend/next-env.d.ts
+matterweave_gui/web.next-build/
+matterweave_gui/web.previous/
