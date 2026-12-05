@@ -1,8 +1,16 @@
-include README.md pyproject.toml
+include README.md pyproject.toml Makefile
 recursive-include docs *.md *.png *.json
 include experiments/*.py experiments/protocol.json
 recursive-include tests *.py *.mjs
 recursive-include validation/workbench *.md *.json *.log
-recursive-include matterweave_gui/web *.html *.css *.js *.json
+recursive-include validation/react-workbench *.md *.log
+include validation/react-workbench/validation.json validation/react-workbench/browser.json validation/react-workbench/development-browser.json
+recursive-include matterweave_gui/web *
+include frontend/package.json frontend/package-lock.json frontend/next.config.ts frontend/tsconfig.json
+include frontend/THIRD_PARTY_NOTICES.md
+recursive-include frontend/app *.tsx *.css
+recursive-include frontend/src *.ts *.tsx
+recursive-include frontend/scripts *.mjs
+recursive-include frontend/tests *.mjs
 global-exclude *.py[cod]
 global-exclude __pycache__

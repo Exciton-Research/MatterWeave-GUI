@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "matterweave-gui"
 version = "0.2.0"
-description = "A local desktop workspace for MatterWeave simulations"
+description = "A React browser workbench and desktop tools for MatterWeave simulations"
 requires-python = ">=3.10"
 dependencies = ["matterweave>=0.2.0"]
 readme = "README.md"
@@ -20,6 +20,7 @@ matterweave-gui = "matterweave_gui.__main__:main"
 
 [tool.setuptools]
 packages = ["matterweave_gui"]
+include-package-data = true
 
 [tool.setuptools.package-data]
-matterweave_gui = ["web/*.html", "web/*.css", "web/*.js", "web/*.json"]
+matterweave_gui = ["web/*", "web/**/*"]

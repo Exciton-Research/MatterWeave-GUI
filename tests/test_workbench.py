@@ -2,6 +2,7 @@
 
 import json
 import hashlib
+import gzip
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -10,7 +11,7 @@ from unittest import TestCase, skipUnless
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from matterweave_gui.webserver import WorkbenchServer
+from matterweave_gui.webserver import InlineScripts, WorkbenchServer
 from matterweave_gui.workspace import LiveTrajectory, Workspace, recorded_copper_metadata
 from matterweave_gui.session import has_arrays
 
@@ -51,6 +52,11 @@ class Workbench(TestCase):
             with self.assertRaises(HTTPError) as error: self.request(path,body,token,headers)
             self.assertEqual(error.exception.code,403)
             error.exception.close()
+        session=self.request('/api/session',token=False)
+        self.assertEqual(session['token'],self.server.token)
+        with self.assertRaises(HTTPError) as error:
+            self.request('/api/session',token=False,headers={'Origin':'https://outside.example'})
+        self.assertEqual(error.exception.code,403); error.exception.close()
         with self.assertRaises(HTTPError) as error: self.request('/api/browse?path=..')
         self.assertEqual(error.exception.code,400)
         error.exception.close()
@@ -137,6 +143,39 @@ class Workbench(TestCase):
         report=self.request('/api/study-result?name=copper-precision')
         self.assertEqual(report['interactions'][0]['result'],total)
         self.assertEqual(report['interactions'][0]['components']['nonlinear_density'],component)
+        original=(precision/'analysis.json').read_bytes()
+        (precision/'analysis.json.gz').write_bytes(gzip.compress(original,mtime=0))
+        (precision/'analysis.json').unlink()
+        compressed=self.request('/api/study-result?name=copper-precision')
+        self.assertEqual(compressed['interactions'],report['interactions'])
+        self.assertTrue(compressed['source'].endswith('analysis.json.gz'))
+
+    def test_next_static_assets_and_exact_bootstrap_script_policy(self):
+        import re
+        with urlopen(self.server.origin+'/') as response:
+            page=response.read().decode('utf-8'); policy=response.headers['Content-Security-Policy']
+        scripts=InlineScripts(page).hashes
+        self.assertTrue(scripts)
+        self.assertTrue(all(digest in policy for digest in scripts))
+        self.assertNotIn("'unsafe-inline'",policy)
+        assets=re.findall(r'(?:src|href)="(/_next/static/[^\"]+)"',page)
+        self.assertTrue(assets)
+        for path in assets:
+            with urlopen(self.server.origin+path) as response:
+                self.assertEqual(response.status,200)
+                if path.endswith('.js'): self.assertIn('javascript',response.headers['Content-Type'])
+        for path in ('/_next/static/missing.js','/%2e%2e/pyproject.toml'):
+            with self.assertRaises(HTTPError) as error: self.request(path,token=False)
+            self.assertEqual(error.exception.code,404); error.exception.close()
+
+    def test_development_origin_is_explicit_and_loopback_only(self):
+        with self.assertRaises(ValueError): WorkbenchServer(self.root,frontend_origin='https://outside.example')
+        with WorkbenchServer(self.root,frontend_origin='http://127.0.0.1:3000') as server:
+            thread=Thread(target=server.serve_forever,daemon=True); thread.start()
+            try:
+                request=Request(server.origin+'/api/session',headers={'Origin':'http://127.0.0.1:3000'})
+                with urlopen(request) as response: self.assertEqual(json.load(response)['token'],server.token)
+            finally: server.shutdown(); thread.join(timeout=5)
 
 
 class LiveFrames(TestCase):
