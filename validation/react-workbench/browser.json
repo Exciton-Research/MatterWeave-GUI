@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "result": "matterweave-gui/build/react-migration/runs/validated-1796471140497",
+  "steps": 1500,
+  "particles": 64,
+  "record_every": 10,
+  "desktop": [
+    1600,
+    1000
+  ],
+  "narrow": [
+    390,
+    844
+  ],
+  "checks": [
+    "real_run",
+    "delayed_previous_result_response",
+    "recorded_playback",
+    "seek",
+    "analysis",
+    "navigation",
+    "dialogs",
+    "responsive_layout"
+  ],
+  "copper_archive": "matterweave/build/copper-sampling/lammps/C-N2048-nose_hoover-dt0.002-g+0-r6",
+  "published_comparisons": {
+    "rows": 222,
+    "inconclusive": 108,
+    "within_margin": 114
+  },
+  "precision_archive": "matterweave/benchmarks/results/copper-precision/selected-raw/mishin-C-N864-langevin-g+0-r0",
+  "precision_comparisons": {
+    "rows": 132,
+    "interactions": 5,
+    "source": "matterweave/benchmarks/results/copper-precision/analysis.json.gz",
+    "recorded_frame": 240,
+    "elapsed_ps": 1200
+  },
+  "page_errors": [],
+  "particle_pixels_checked": true,
+  "renderer": "Canvas particle centers",
+  "automatic_context_loss_fallback_checked": true,
+  "scope": "Real local browser and engine checks. UI rendering and statistical reporting checks, not an equilibration or material-accuracy certificate."
+}

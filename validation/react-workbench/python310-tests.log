@@ -1,0 +1,58 @@
+test_export_retains_reference_bands_without_fictitious_parameters (test_curvature.Curvature) ... ok
+test_inconclusive_difference_is_displayable_but_false_pass_is_rejected (test_curvature.Curvature) ... ok
+test_missing_parents_nonfinite_bounds_and_incomplete_corners_are_rejected (test_curvature.Curvature) ... ok
+test_old_single_increment_does_not_invent_a_source_fluctuation_curve (test_curvature.Curvature) ... ok
+test_comparison_distinguishes_replicas_from_mixed_conditions (test_desktop.Desktop) ... ok
+test_curvature_plot_and_uncertainty_remain_usable_at_minimum_size (test_desktop.Desktop) ... can't invoke "event" command: application has been destroyed
+    while executing
+"event generate $w <<ThemeChanged>>"
+    (procedure "ttk::ThemeChanged" line 6)
+    invoked from within
+"ttk::ThemeChanged"
+ok
+test_load_run_plot_and_close (test_desktop.Desktop) ... ok
+test_material_observables_keep_physical_axes_and_step_selection (test_desktop.Desktop) ... ok
+test_paired_conditions_use_shared_parents_and_equal_physical_windows (test_desktop.Desktop) ... ok
+test_scientific_states_and_filters_survive_reloading (test_desktop.Desktop) ... ok
+test_thermal_sampling_tab_uses_physical_time_and_selected_window (test_desktop.Desktop) ... ok
+test_analysis_excludes_burn_and_uses_block_variation (test_results.Results) ... ok
+test_bad_order_nonfinite_values_and_replica_interval (test_results.Results) ... ok
+test_gzip_measurements_keep_exact_selection_and_statistics (test_results.Results) ... ok
+test_incomplete_blocks_and_irregular_cadence_have_no_spurious_precision (test_results.Results) ... ok
+test_missing_internal_temperature_is_not_invented (test_results.Results) ... ok
+test_parent_pairing_retains_covariance_and_rejects_reused_or_missing_parents (test_results.Results) ... ok
+test_sampling_diagnostics_use_selected_observations_and_declared_degrees (test_results.Results) ... ok
+test_sparse_index_exact_seek_quotes_newlines_and_ties (test_results.Results) ... ok
+test_thermal_diagnostics_reject_numeric_overflow (test_results.Results) ... ok
+test_conventions_and_unclipped_or_withheld_fractions (test_science.Science) ... ok
+test_filters_keep_missing_fields_distinct_and_do_not_mutate (test_science.Science) ... ok
+test_invalid_and_ambiguous_analyses_fail_before_display (test_science.Science) ... ok
+test_parent_counts_must_be_declared (test_science.Science) ... ok
+test_bounded_samples (test_session.Sessions) ... ok
+test_failure_is_reported_without_overwriting_source (test_session.Sessions) ... ok
+test_protocol_run_and_resume (test_session.Sessions) ... ok
+test_reference_run_without_array_requirement (test_session.Sessions) ... ok
+test_stop_saves_a_completed_frame (test_session.Sessions) ... ok
+test_actual_movie_frame_count_and_provenance (test_trajectory.Trajectories) ... ok
+test_full_run_plot_sampling_includes_both_endpoints (test_trajectory.Trajectories) ... ok
+test_incomplete_duplicate_nonfinite_and_size_bounds (test_trajectory.Trajectories) ... ok
+test_open_xyz_retains_positions_and_source_steps (test_trajectory.Trajectories) ... ok
+test_selected_gzip_frames_stream_in_recorded_order (test_trajectory.Trajectories) ... ok
+test_sorted_ids_periodic_wrapping_and_seeking (test_trajectory.Trajectories) ... ok
+test_tilted_origin_and_nonperiodic_axis (test_trajectory.Trajectories) ... ok
+test_copper_arrays_retain_recorded_elapsed_time_and_generic_measurements (test_workbench.LiveFrames) ... ok
+test_copper_units_require_matching_recorded_measurements (test_workbench.LiveFrames) ... ok
+test_malformed_saved_arrays_end_indexing_with_an_error (test_workbench.LiveFrames) ... ok
+test_partial_frame_is_retained_and_retried_without_dropping_previous (test_workbench.LiveFrames) ... ok
+test_saved_indexing_does_not_block_health_or_create_replica_precision (test_workbench.LiveFrames) ... ok
+test_cooperative_stop_records_real_endpoint (test_workbench.Workbench) ... ok
+test_development_origin_is_explicit_and_loopback_only (test_workbench.Workbench) ... ok
+test_loopback_origin_token_and_workspace_guards (test_workbench.Workbench) ... ok
+test_next_static_assets_and_exact_bootstrap_script_policy (test_workbench.Workbench) ... ok
+test_real_run_saved_playback_statistics_and_resume (test_workbench.Workbench) ... ok
+test_recorded_intervals_do_not_turn_zero_containment_into_agreement (test_workbench.Workbench) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 10.949s
+
+OK

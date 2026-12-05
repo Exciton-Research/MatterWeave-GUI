@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "source_baseline": "fe133f5",
+  "stack": {
+    "next": "16.4.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "chart.js": "4.6.2",
+    "lucide-react": "0.468.0"
+  },
+  "module_assets_sha256": {
+    "matterweave_gui/__init__.py": "89f019b7fa18f94fbdd9de7b03d78150826187095c8278be459e6b8f825c3235",
+    "matterweave_gui/__main__.py": "cbef3be389c37d877dcf47f4c8afe29bed07ff32a9eed00fd9061c4334ff13c5",
+    "matterweave_gui/app.py": "e1131107ec696250fc3138b3d2e64f643b71c6f21bee38e6bf569976ed0ba090",
+    "matterweave_gui/curvature.py": "73d4ad5e406fcc40ccd1be2701666e6536cf4a62de65592c38ce39ccacb4abbf",
+    "matterweave_gui/curvature_view.py": "523d5b3141ad2d7868dbc2f471aa4bec65de89dbaa35980df57305ced90ad50a",
+    "matterweave_gui/media.py": "6c6fb620280cbf117c03f1f2b6d0a2bf7cf0df67e404f74d9a1f3b595d7208b9",
+    "matterweave_gui/playback.py": "b3ce93e5fd58092020e9c17624731dd22ce12b18c0e4c3a07b497a59ee33748c",
+    "matterweave_gui/results.py": "ce94cb426c9c34f25a6dd8699dbc5acd8dc925aa2d8b87067f0fa243b463cc02",
+    "matterweave_gui/science.py": "b0eb6b5d97868e912243254f76cd0e67afa2077d22a18ac11b165fb229ec582d",
+    "matterweave_gui/session.py": "d8149abeae09f3729940b97372be7fafec39a4ed83d5d2e04c53375e05710a72",
+    "matterweave_gui/studies.py": "7de3d5091f4acbd9f6c6783f80a192e8346db75308e29477f8abaae878c5131c",
+    "matterweave_gui/trajectory.py": "81081eaf101584de8e69142a3b7a045f266d4aa1f6473df25ba0d5a4c333a884",
+    "matterweave_gui/webserver.py": "4aaccd6a1d404da56367047073305f21e823c4429d770f171564d063d8695578",
+    "matterweave_gui/workspace.py": "c139a1b05b9836654f86960d7abf67663dbce291f8f713c027644dc2b74b0dff",
+    "matterweave_gui/web/404.html": "117bddadfd94969baaa63e743c1b14dfc1041981c222f7fcf863e59e4732fc6f",
+    "matterweave_gui/web/THIRD_PARTY_NOTICES.md": "0ee321718d346cde142716da3777bb2c9495e8a2d519b0058da5747b334c6b11",
+    "matterweave_gui/web/_next/static/PpFdMcB3vfE0g4ZA0AKbi/_buildManifest.js": "735100de5b4d0775a309ea72b2859f679aa4da5efee09ef54bddcf7e928aaa1c",
+    "matterweave_gui/web/_next/static/PpFdMcB3vfE0g4ZA0AKbi/_ssgManifest.js": "678f6ce2cb80b1fe72fc67e7412be6e2ab6ada083111b64f7c40d35e3cba5e00",
+    "matterweave_gui/web/_next/static/chunks/199-9b7056a6f34e6739.js": "c9158329df704b238c1e51c1dff620292115aca0746ab7430afd26ccc41f44ec",
+    "matterweave_gui/web/_next/static/chunks/4bd1b696-c7408084347438ae.js": "7d5ccf185a6f85ab38ce400a7f10aa0a3496eb4e9aee1e500a85e01c4222fcec",
+    "matterweave_gui/web/_next/static/chunks/794-8d371aeb1948ae36.js": "ae0780e04bddf5f3f9111ee7ed693ea14b83f8279ec74272752ca70be7cf19e9",
+    "matterweave_gui/web/_next/static/chunks/app/_global-error/page-aba28f88d5781771.js": "6b4abe1e19f23770e1f23db931aa4456b149b505e1e8c9c8dfe647b2de4fdd4d",
+    "matterweave_gui/web/_next/static/chunks/app/_not-found/page-7fccfa14145b0193.js": "dedde55f25b44d774231ad773ba0ace7e62c351d09179b578f74ad6061d0c73d",
+    "matterweave_gui/web/_next/static/chunks/app/layout-58f8d702a24233c1.js": "237a85885919f2e5100e9e39fcb26d555602bb79cd104f8164eea7394af015ca",
+    "matterweave_gui/web/_next/static/chunks/app/page-2d6ce2fa0ec98f32.js": "d8ec606e33ef93b50655e40d2e166459e073e3004246e627aa14a6d19c2d5db8",
+    "matterweave_gui/web/_next/static/chunks/ca377847-23ecf3c45c61739c.js": "9690e3613e7de48a6ecb420d411aa0b5f501debcd06637cf7ebeadce2dfce0e5",
+    "matterweave_gui/web/_next/static/chunks/framework-ea4f97ca039bd777.js": "61b92d4a1510be156591a4f12a6b5bcf70f338cf5f8db1d50e2be1305b6b761d",
+    "matterweave_gui/web/_next/static/chunks/main-app-6b1e5e3ce044ed0c.js": "7ff4aaadf121dbeb0282d7b0246a23dce669cc0563abe62b18500d86322a37ca",
+    "matterweave_gui/web/_next/static/chunks/main-baef2298dce5258c.js": "da16c0d51f6971a0665474c755a8d62a56bbb9b89858da121b721e3890639b3a",
+    "matterweave_gui/web/_next/static/chunks/next/dist/client/components/builtin/app-error-aba28f88d5781771.js": "6b4abe1e19f23770e1f23db931aa4456b149b505e1e8c9c8dfe647b2de4fdd4d",
+    "matterweave_gui/web/_next/static/chunks/next/dist/client/components/builtin/forbidden-aba28f88d5781771.js": "6b4abe1e19f23770e1f23db931aa4456b149b505e1e8c9c8dfe647b2de4fdd4d",
+    "matterweave_gui/web/_next/static/chunks/next/dist/client/components/builtin/global-error-a082b8c787bfc5b2.js": "a873975677ffdd84f1710538f829310e1bd922f3651050a53f843224f29f1e53",
+    "matterweave_gui/web/_next/static/chunks/next/dist/client/components/builtin/not-found-aba28f88d5781771.js": "6b4abe1e19f23770e1f23db931aa4456b149b505e1e8c9c8dfe647b2de4fdd4d",
+    "matterweave_gui/web/_next/static/chunks/next/dist/client/components/builtin/unauthorized-aba28f88d5781771.js": "6b4abe1e19f23770e1f23db931aa4456b149b505e1e8c9c8dfe647b2de4fdd4d",
+    "matterweave_gui/web/_next/static/chunks/polyfills-42372ed130431b0a.js": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+    "matterweave_gui/web/_next/static/chunks/webpack-44d8aec3c26a0cdc.js": "d0a82fed8b37553509fe37aa7c8dfa791ba125f47b8a45899e0fd6a03936a339",
+    "matterweave_gui/web/_next/static/css/f848c3946d567425.css": "4f31a43bcf196f4061a40684c8ee6c286189f480a0a70d751b4c3bfc1e7decf8",
+    "matterweave_gui/web/fluid.json": "4174ed51c0663552b143c51e78ee6e04d2b3604c797193721f6e54087e7add4c",
+    "matterweave_gui/web/frontend-manifest.json": "68a88a2cb9d3c4e29902e7209c0c14d97ca52a0de83f72c88326a062df739951",
+    "matterweave_gui/web/index.html": "ff3c270880365ecf12b82b8c2ed86967f1f3697556f11256133712736f5c71ee"
+  },
+  "frontend_source_manifest_sha256": "68a88a2cb9d3c4e29902e7209c0c14d97ca52a0de83f72c88326a062df739951",
+  "tests": {
+    "python310": {
+      "tests": 47,
+      "skipped": 0,
+      "passed": true
+    },
+    "python314": {
+      "tests": 47,
+      "skipped": 7,
+      "passed": true
+    },
+    "frontend": {
+      "tests": 2,
+      "passed": true
+    }
+  },
+  "browser": {
+    "passed": true,
+    "receipt_sha256": "518db5b5b9453d01d7a5ce4b10ad2752bf483b7efea0bdb50d64cbb8bdd695a9",
+    "webgl_pixels_and_context_loss_recovery": true,
+    "real_steps": 1500,
+    "old_diagnostic_rows": 222,
+    "new_diagnostic_rows": 132,
+    "new_full_interactions": 5
+  },
+  "historical_helpers_sha256": {
+    "media.py": "6c6fb620280cbf117c03f1f2b6d0a2bf7cf0df67e404f74d9a1f3b595d7208b9",
+    "trajectory.py": "81081eaf101584de8e69142a3b7a045f266d4aa1f6473df25ba0d5a4c333a884",
+    "workspace.py": "c139a1b05b9836654f86960d7abf67663dbce291f8f713c027644dc2b74b0dff"
+  },
+  "logs_sha256": {
+    "python310-tests.log": "4987bfa52a3efcd53b23c4d84d1f469db2a37989f478950bbbf286d170f5fa86",
+    "make-check.log": "833451cc10d3f35c1ba3e9e6174b7798f20b124db2fb06094d2af35abfbb97dc",
+    "default-make-check.log": "dbcb9ca63a206444fe27b460610ef1b88a8803f87e70a55caca900398a5e82c2"
+  },
+  "scope": "Real GUI, engine lifecycle, graphics pixels, physical-time playback, preserved recorded intervals and distribution checks. No additional scientific parents or equilibrium claims. Browser scratch uses workspace storage after temporary-filesystem quota failures; earlier failed attempts retained locally.",
+  "development_browser": {
+    "passed": true,
+    "receipt_sha256": "eb22c62155174e36fb989254bf635941c1eea4a21f688a11466ddd06da7bd10c",
+    "particle_pixels_checked": true,
+    "automatic_context_loss_fallback_checked": true
+  },
+  "screenshots_sha256": {
+    "docs/workbench.png": "c0787dc587d58427758cfadc690f5d68b00a9ee15e6ea05273020a11897692a8",
+    "docs/workbench-copper.png": "d3e98f0d8dcfb91aec199c339f7713703cc69bc304a6a476a48456e311cdcb0a"
+  }
+}

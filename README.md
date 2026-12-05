@@ -7,15 +7,41 @@ connected to their inputs.
 
 ![Recorded model-fluid dynamics in the browser workbench](docs/workbench.png)
 
-The default interface opens in your browser and runs a loopback-only Python
-server. It needs no account, Node, external service or GPU. The existing Tk
+The default interface uses React, Next.js, TypeScript, Chart.js and Lucide,
+the same frontend foundation as RoboGoGoGo Studio. Its prebuilt interface
+opens in your browser and is served by Python. Running an installed package
+needs no Node, account, external service or GPU. The existing Tk
 interface remains available with `matterweave-gui --desktop`, including its
 advanced replica, paired-strain, curvature and movie-export tools.
 
 See [the workbench guide](docs/workbench.md) for browser controls, launch/close
 instructions, scientific conventions and current coverage.
+The [React migration validation](validation/react-workbench/README.md) records
+the real simulation, rendering, comparison and installed-package checks.
 
 ## Install from the two source checkouts
+
+With Python 3.10+, Node 22.6+ and Make available, the source workflow is:
+
+```sh
+make install
+make build
+make up
+```
+
+`make install` creates `.venv`, installs both Python checkouts with the arrays
+extra, and installs the pinned frontend build dependencies. `make build`
+exports Next.js and bundles its assets with Python. `make up` starts the
+workbench at `http://127.0.0.1:8765`; Ctrl+C stops it. No dependency is fetched
+by `make up`. Override settings with, for example,
+`make up PORT=8766 WORKSPACE=/path/to/workspace BROWSER=0`.
+Temporary files use `build/tmp` unless `TMPDIR` is explicitly set.
+On Debian/Ubuntu, creating an environment requires the matching `python3-venv`
+system package. Node is needed to develop or rebuild the frontend, not to use
+the prebuilt GUI or connect to a running server.
+
+To install only the prebuilt Python application without Node, use the commands
+below. They also work when preparing an existing Python environment.
 
 Use Python 3.10 or newer and MatterWeave 0.2.0 or newer in a virtual environment. With `matterweave` and
 `matterweave-gui` checked out beside each other:
@@ -66,6 +92,35 @@ engine input. **Simulate** keeps the particle view, playback, measurements and
 inspector together. **Runs** opens saved results; **Studies** shows registered
 science and recorded interval decisions. Close the browser tab normally and
 press Ctrl+C in the launching terminal to close the server.
+
+For a server on another machine, start `make up BROWSER=0` there and forward
+its port from your own computer:
+
+```sh
+ssh -N -L 8765:127.0.0.1:8765 user@server
+```
+
+Open `http://127.0.0.1:8765` in your browser. Keep the same local and remote
+port; files and simulation processes live on the server. The SSH connection
+provides remote access to this single-workspace application. A shared public
+service with user accounts and isolated workspaces is a separate deployment.
+
+## Frontend development
+
+After `make install`, use two terminals:
+
+```sh
+make api-dev
+make dev
+```
+
+Open `http://127.0.0.1:3000` for Next.js hot reload. The development server
+proxies the existing Python API. The extra development origin is enabled
+explicitly by `make api-dev`; normal startup accepts its own origin only.
+Run `make check` for TypeScript, frontend regressions and Python tests.
+After editing frontend sources, use `make build` before distributing the
+Python package. The wheel and source archive include the built assets;
+the source archive also includes the TypeScript sources and npm lockfile.
 
 ## Tk analysis interface
 

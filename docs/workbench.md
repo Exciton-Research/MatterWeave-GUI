@@ -4,12 +4,20 @@
 The layout follows a persistent workbench: navigation across the top, run
 settings on the left, an orbitable particle view in the center, measurements
 below, and a run inspector on the right. RoboGoGoGo provided the layout
-reference; the implementation uses the existing MatterWeave runner and data
-readers. It adds no Node, React, account, remote service or runtime download.
+reference. The frontend now uses its React/Next.js/TypeScript foundation,
+with Chart.js plots and Lucide icons, while retaining the existing MatterWeave
+runner and recorded-coordinate readers. Next.js exports static assets that
+ship with the Python package. Node is a build/development dependency; neither
+an installed Python runtime nor a browser client needs it.
 
 ![A real local model-fluid run in the browser workbench](workbench.png)
 
 ## Launch and close
+
+From the GUI checkout, `make install`, `make build`, then `make up` provide
+the complete source setup and startup flow. `make up` uses the bundled assets
+without installing dependencies. See the README for overrides, the two-terminal
+hot-reload workflow and access to a remote server through SSH port forwarding.
 
 Use the common parent of the engine and GUI checkouts to browse both their
 inputs and recorded scientific results:
@@ -57,7 +65,9 @@ step labels. Previous checkpoints are not modified.
 The viewport displays actual recorded particle centers, colored by type or
 label, with arbitrary display radii. It infers no bonds. Drag to orbit,
 scroll to zoom, and use Reset view to restore the camera. WebGL renders the
-particle centers; Canvas provides a fallback when WebGL is unavailable.
+particle centers when available. An unavailable or lost graphics context
+falls back to Canvas while keeping the selected recorded frame. Add
+`?renderer=canvas` to the browser address to choose compatibility rendering.
 Periodic positions wrap into the recorded orthogonal or restricted triclinic
 cell. The interface does not interpolate missing simulation frames.
 
@@ -92,7 +102,11 @@ available block standard error. Independence between complete blocks remains
 an untested assumption. Individual observations are not independent replicas.
 Use the Tk tools for the additional parent-level analyses and exports.
 
-![Recorded 2048-atom warm copper state at 640 ps elapsed](workbench-copper.png)
+![React workbench showing recorded precision-study copper at 1200 ps elapsed](workbench-copper.png)
+
+This screenshot uses the completed 864-atom, 600-K source precision branch,
+at recorded frame 240 and 1200 ps elapsed. The interface does not infer
+sampling convergence from the animation.
 
 ## Studies
 
@@ -114,11 +128,26 @@ a per-server token; mutations require a JSON POST. No external page can submit
 an unauthenticated run request. This is a local user interface, not a shared
 network service or an isolated execution environment for untrusted run files.
 
+The packaged frontend uses a same-origin Python API. For Next.js development,
+`make api-dev` explicitly accepts the chosen loopback frontend origin, and
+`make dev` proxies API requests to it. Other origins remain rejected. Inline
+Next.js bootstrap scripts are authorized by their exact SHA-256 content;
+the production policy does not permit arbitrary inline JavaScript.
+
+The Studies page accepts both original JSON and byte-preserving gzip report
+bundles, including the complete precision outcomes. It retains the original
+intervals and classifications rather than deriving success from case counts.
+
 Run the Python suite locally with the arrays extra installed:
 
 ```sh
 python -m unittest discover -s tests -v
 ```
+
+`make check` also runs the strict TypeScript check and frontend regressions.
+`make build` verifies the pinned dependency notices and writes an asset/source
+hash manifest with the bundled frontend. The source archive retains the
+original third-party notices; these components keep their upstream licenses.
 
 The new tests exercise an actual loopback server, real engine runs, cooperative
 stop, checkpoint continuation with input preservation, saved indexing,
@@ -143,5 +172,9 @@ verify that old results cannot replace the current selection. Screenshots and
 a receipt are saved under `build/browser-check`. An optional second argument
 selects the retained 2048-atom copper result path inside the workspace for
 recorded-coordinate, time, source-unit and published-comparison checks.
+An optional third archive argument opens the new precision raw example and
+checks its 481 recorded frames, 1200-ps middle frame, all 132 diagnostics and
+five full interactions from the compressed published report. Screenshots use
+the actual browser viewport.
 Browser testing is optional development tooling; the installed workbench does
 not depend on Node or Playwright.
