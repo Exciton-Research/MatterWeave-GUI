@@ -1,0 +1,4 @@
+# Preserve intentional whitespace inside upstream compiled template strings.
+matterweave_gui/web/_next/** linguist-generated whitespace=-blank-at-eol
+matterweave_gui/web/index.html linguist-generated
+matterweave_gui/web/404.html linguist-generated
