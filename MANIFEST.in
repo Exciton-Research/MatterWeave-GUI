@@ -2,7 +2,7 @@ include README.md pyproject.toml Makefile
 recursive-include docs *.md *.png *.json
 recursive-include docs/builder-examples *.gif *.mp4
 recursive-include docs/browser-workbench *.gif *.mp4
-include experiments/*.py experiments/*.mjs experiments/protocol.json
+include experiments/*.py experiments/*.mjs experiments/*.html experiments/protocol.json
 include experiments/requirements.txt
 recursive-include tests *.py *.mjs
 recursive-include validation/workbench *.md *.json *.log

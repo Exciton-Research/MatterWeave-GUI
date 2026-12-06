@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>MatterWeave recorded dynamics</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0d1119;
+        color: #e6edf7;
+        font-family: Arial, sans-serif;
+      }
+      body {
+        background: radial-gradient(
+          ellipse at 58% 46%,
+          #1b2b42 0%,
+          #101721 52%,
+          #0b1018 100%
+        );
+      }
+      header {
+        position: absolute;
+        left: 56px;
+        top: 39px;
+        z-index: 2;
+      }
+      .brand {
+        font-size: 15px;
+        letter-spacing: 3px;
+        color: #8fb7ff;
+        font-weight: 700;
+      }
+      .eyebrow {
+        color: #96a9c2;
+        font-size: 12px;
+        letter-spacing: 2px;
+        margin-top: 28px;
+      }
+      h1 {
+        font-size: 38px;
+        letter-spacing: -1px;
+        font-weight: 500;
+        margin: 12px 0;
+      }
+      .details {
+        font-size: 14px;
+        color: #a7b7ce;
+        line-height: 1.9;
+      }
+      #scene {
+        position: absolute;
+        left: 280px;
+        top: 108px;
+        width: 940px;
+        height: 620px;
+      }
+      aside {
+        position: absolute;
+        left: 56px;
+        top: 285px;
+        width: 235px;
+        border-top: 1px solid #344258;
+        padding-top: 22px;
+      }
+      .label {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        color: #90a3bf;
+      }
+      .value {
+        font-size: 23px;
+        color: #dce8ff;
+        margin: 9px 0 23px;
+        font-variant-numeric: tabular-nums;
+      }
+      .unit {
+        font-size: 13px;
+        color: #97acca;
+      }
+      footer {
+        position: absolute;
+        left: 56px;
+        right: 56px;
+        bottom: 33px;
+        border-top: 1px solid #344258;
+        padding-top: 17px;
+        color: #91a3bd;
+        font-size: 11px;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .chip {
+        position: absolute;
+        right: 55px;
+        top: 43px;
+        border: 1px solid #35506b;
+        border-radius: 20px;
+        padding: 8px 14px;
+        color: #8ad8bc;
+        font-size: 11px;
+        letter-spacing: 1px;
+      }
+      #progress {
+        position: absolute;
+        left: 56px;
+        right: 56px;
+        bottom: 77px;
+        height: 3px;
+        background: #253348;
+      }
+      #progress-fill {
+        height: 100%;
+        width: 0;
+        background: #7ca9ff;
+      }
+      .note {
+        font-size: 11px;
+        color: #91a3bd;
+        line-height: 1.8;
+        margin-top: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">MATTERWEAVE</div>
+      <div class="eyebrow">RECORDED ATOMIC DYNAMICS</div>
+      <h1 id="title"></h1>
+      <div id="details" class="details"></div>
+    </header>
+    <div class="chip">WEBGL / RECORDED FRAMES</div>
+    <canvas id="scene"></canvas>
+    <aside>
+      <div class="label">PHYSICAL TIME</div>
+      <div class="value">
+        <span id="time"></span> <span class="unit">ps</span>
+      </div>
+      <div class="label">SOURCE INTEGRATION STEP</div>
+      <div id="step" class="value"></div>
+      <div class="label">RECORDED FRAME</div>
+      <div id="index" class="value"></div>
+      <div class="note">
+        Particle centers, wrapped in the<br />recorded periodic cell.<br />Display
+        radii are arbitrary.
+      </div>
+    </aside>
+    <div id="progress"><div id="progress-fill"></div></div>
+    <footer>
+      <span id="cohort"></span
+      ><span
+        >Original coordinates &middot; No interpolation &middot; Fixed
+        camera</span
+      >
+    </footer>
+    <script type="module">
+      import { ParticleScene } from "./scene.mjs";
+      const scene = new ParticleScene(document.querySelector("#scene"));
+      if (!scene.gl)
+        throw new Error("WebGL is required for scientific movie rendering");
+      window.renderRecorded = async function (meta, record) {
+        document.querySelector("#title").textContent = meta.title;
+        document.querySelector("#details").textContent = meta.details;
+        document.querySelector("#cohort").textContent = meta.cohort;
+        document.querySelector("#time").textContent = Number(
+          record.elapsed_ps,
+        ).toLocaleString("en-US", { maximumFractionDigits: 3 });
+        document.querySelector("#step").textContent =
+          record.step.toLocaleString("en-US");
+        document.querySelector("#index").textContent =
+          `${record.index + 1} / ${meta.steps.length}`;
+        document.querySelector("#progress-fill").style.width =
+          `${(100 * (record.index + 1)) / meta.steps.length}%`;
+        scene.setFrame(record.frame);
+        scene.gl.finish();
+        await new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        );
+        return {
+          renderer: scene.mode,
+          step: record.frame.step,
+          particles: record.frame.positions.length,
+          index: record.index,
+          time: record.elapsed_ps,
+        };
+      };
+      window.movieReady = true;
+    </script>
+  </body>
+</html>
