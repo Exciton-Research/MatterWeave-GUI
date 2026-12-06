@@ -53,6 +53,13 @@ preview, save a new input, then choose **Use in simulation**. The
 editing, units and limits. The browser provides no automatic force-field
 assignment or interactive bond drawing.
 
+Guided panels now provide atom selection and property assignment, common
+pair/bonded models, minimization and staged dynamics. Structure tools delete
+atoms, replicate cells/topology and add orthogonal surface vacuum. Scientific
+preflight reports geometry, coefficient, unit and numerical-control concerns.
+The [three worked examples](builder-examples.md) have recorded videos and
+matched source comparisons.
+
 Choose a JSON input inside the workspace, then validate it to inspect particle
 count, run length and stages. Alternatively, load the included 64-particle
 Lennard-Jones fluid. The example is written to `inputs/model-fluid.json`; an
@@ -72,6 +79,15 @@ checkpoint. To continue, enable checkpoint mode, select `checkpoint.npz`,
 enter the additional step count and choose a different output directory.
 Checkpoint progress counts advanced steps while retaining absolute source
 step labels. Previous checkpoints are not modified.
+
+Staged runs retain the CLI's complete `trajectory-stages.dump`, including
+both records at a stage boundary. The playback `trajectory.dump` keeps the
+last recorded state at each step, so a boundary after minimization shows the
+new state. Measurements retain all original rows. Live staged playback can
+lag by one recording interval while a boundary record is pending. Saved
+playback and checkpoint continuation use the same policy; no coordinates
+are interpolated or simulated by the adapter. Protocols with changing
+timesteps keep step labels instead of inventing a constant physical time.
 
 ## Inspect recorded dynamics
 

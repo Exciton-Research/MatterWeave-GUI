@@ -19,8 +19,22 @@ instructions, scientific conventions and current coverage.
 Use [the system builder](docs/system-builder.md) to generate a lattice, import
 your structure, or edit a complete JSON input, then validate, preview and save
 it before running. New inputs and uploaded structures preserve existing files.
+Guided panels cover atom properties, common pair/bonded models, minimization
+and stages. Select/delete atoms, create vacancies, replicate a cell or add
+surface vacuum. Preflight flags overlaps, missing coefficients and selected
+numerical concerns; explicit unit annotations never convert values.
 
 ![Custom-system builder with initial coordinates and run-file editor](docs/system-builder.png)
+
+The [worked examples](docs/builder-examples.md) include real trajectories,
+half-timestep controls and matched LAMMPS results:
+
+| Model fluid | Copper crystal | Bonded dimer |
+| --- | --- | --- |
+| [![Recorded fluid](docs/builder-examples/fluid.gif)](docs/builder-examples/fluid.mp4) | [![Recorded copper](docs/builder-examples/copper.gif)](docs/builder-examples/copper.mp4) | [![Recorded dimer](docs/builder-examples/bonded.gif)](docs/builder-examples/bonded.mp4) |
+
+Click a preview for the recorded MP4. These short demonstrations do not imply
+equilibrium sampling or real-material validation.
 
 The [React migration validation](validation/react-workbench/README.md) records
 the real simulation, rendering, comparison and installed-package checks.
