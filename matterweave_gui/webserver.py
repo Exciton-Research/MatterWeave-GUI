@@ -2,6 +2,7 @@
 
 import argparse
 import base64
+import csv
 import hashlib
 from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -18,6 +19,7 @@ from .studies import study_catalog, study_result
 from . import builder
 from . import editor
 from . import examples
+from . import analysis_service
 
 STATIC=Path(__file__).with_name('web')
 
@@ -50,7 +52,7 @@ class WorkbenchServer(ThreadingHTTPServer):
             if (value.scheme!='http' or value.hostname!='127.0.0.1' or not value.port
                     or value.path or value.query or value.fragment or value.username):
                 raise ValueError('Development frontend origin must be http://127.0.0.1:PORT')
-        self.workspace=Workspace(root); self.token=secrets.token_urlsafe(32)
+        self.workspace=Workspace(root); self.exports=analysis_service.Exports(self.workspace); self.token=secrets.token_urlsafe(32)
         super().__init__(('127.0.0.1',port),Handler)
         self.origin=f'http://127.0.0.1:{self.server_port}'
         self.frontend_origin=frontend_origin
@@ -107,9 +109,11 @@ class Handler(BaseHTTPRequestHandler):
             if url.path=='/api/frame': return self.send(200,ws.frame(int(q['index'][0]),int(q['generation'][0])))
             if url.path=='/api/studies': return self.send(200,study_catalog(ws))
             if url.path=='/api/study-result': return self.send(200,study_result(ws,q['name'][0]))
+            if url.path=='/api/analysis/browse': return self.send(200,analysis_service.browse(ws,q.get('path',['.'])[0]))
+            if url.path=='/api/export-status': return self.send(200,self.server.exports.status(q['id'][0]))
             if url.path=='/api/download':
                 path=ws.path(q['path'][0])
-                if not path.is_file() or path.suffix not in ('.csv','.gz','.json','.log','.npz'):
+                if not path.is_file() or path.suffix not in ('.csv','.gz','.json','.log','.npz','.mp4','.png','.pdf','.svg'):
                     raise ValueError('Choose a recorded data file')
                 if path.stat().st_size>64*1024*1024: raise ValueError('Open this large file directly in the workspace')
                 return self.send(200,path.read_bytes(),'application/octet-stream')
@@ -158,11 +162,17 @@ class Handler(BaseHTTPRequestHandler):
                     unit_convention=convention,units_source=units_source)
             elif self.path=='/api/stop': ws.stop(); result=ws.snapshot()
             elif self.path=='/api/open': result=ws.open(data['path'])
-            elif self.path=='/api/analysis': result=ws.analysis(data['key'],data.get('start',0),data.get('end'),data.get('block'))
+            elif self.path=='/api/analysis/study': result=analysis_service.study(ws,data['path'],data.get('filters'))
+            elif self.path=='/api/analysis/compare': result=analysis_service.comparison(ws,data['path'],data['selected'],data['key'],data.get('window',{}),data.get('paired',False))
+            elif self.path=='/api/analysis/observation': result=analysis_service.observation(ws,data['path'],data['step'])
+            elif self.path=='/api/analysis/sampling': result=analysis_service.sampling(ws,data['path'],data.get('window',{}))
+            elif self.path=='/api/analysis/report': result=analysis_service.report(ws,data['path'],data['kind'])
+            elif self.path=='/api/analysis/export': result=self.server.exports.start(data)
+            elif self.path=='/api/analysis': result=analysis_service.statistics(ws,data['key'],data.get('start',0),data.get('end'),data.get('block'))
             else: return self.send(404,dict(error='Unknown workbench route'))
             self.send(200,result)
         except PermissionError as error: self.send(403,dict(error=str(error)))
-        except (OSError,ValueError,KeyError,TypeError,OverflowError,RecursionError) as error: self.send(400,dict(error=str(error)))
+        except (OSError,ValueError,KeyError,TypeError,OverflowError,RecursionError,csv.Error) as error: self.send(400,dict(error=str(error)))
 
 
 def main(argv=None):

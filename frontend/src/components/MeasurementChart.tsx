@@ -12,15 +12,25 @@ export function MeasurementChart({
   frame,
   observable,
   visible,
+  onStep,
+  windowStart = 0,
+  windowEnd,
 }: {
   current: RunState | null;
   frame: RecordedFrame | null;
   observable: string;
   visible: boolean;
+  onStep?: (step: number) => void;
+  windowStart?: number;
+  windowEnd?: number;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const instance = useRef<Chart<"line"> | null>(null);
   const cursor = useRef<number | null>(null);
+  const pick = useRef<(x: number) => void>(() => {});
+  const scaleX = useRef<(step: number) => number>((step) => step);
+  const bounds = useRef<[number, number | undefined]>([0, undefined]);
+  bounds.current = [windowStart, windowEnd];
   const rows = (current?.samples ?? []).filter((row) =>
     Number.isFinite(row[observable]),
   );
@@ -28,6 +38,23 @@ export function MeasurementChart({
   const elapsed = rows[0]?.elapsed_ps != null;
   const x = (step: number, time?: number) =>
     time ?? (physical ? step * current!.metadata.dt! : step);
+  scaleX.current = (step) => x(step);
+  pick.current = (value) => {
+    if (!rows.length || !onStep) return;
+    const nearest = rows.reduce((a, b) =>
+      Math.abs(x(b.step, b.elapsed_ps) - value) <
+      Math.abs(x(a.step, a.elapsed_ps) - value)
+        ? b
+        : a,
+    );
+    onStep(
+      physical && !elapsed
+        ? value / current!.metadata.dt!
+        : !elapsed
+          ? value
+          : nearest.step,
+    );
+  };
   cursor.current = frame
     ? x(frame.step, elapsed ? frame.elapsed_ps : undefined)
     : null;
@@ -36,14 +63,39 @@ export function MeasurementChart({
     if (!canvas.current) return;
     // Avoid Chart.js briefly allocating its default 2:1 surface before
     // resizing to this workbench's fixed-height measurement panel.
-    const bounds = canvas.current.parentElement!.getBoundingClientRect();
+    const surface = canvas.current.parentElement!.getBoundingClientRect();
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.current.style.width = `${bounds.width}px`;
-    canvas.current.style.height = `${bounds.height}px`;
-    canvas.current.width = Math.max(1, Math.round(bounds.width * ratio));
-    canvas.current.height = Math.max(1, Math.round(bounds.height * ratio));
+    canvas.current.style.width = `${surface.width}px`;
+    canvas.current.style.height = `${surface.height}px`;
+    canvas.current.width = Math.max(1, Math.round(surface.width * ratio));
+    canvas.current.height = Math.max(1, Math.round(surface.height * ratio));
     const marker: Plugin<"line"> = {
       id: "recordedFrame",
+      beforeDatasetsDraw(chart) {
+        const ctx = chart.ctx,
+          axis = chart.scales.x,
+          area = chart.chartArea;
+        const start = axis.getPixelForValue(scaleX.current(bounds.current[0]));
+        const end =
+          bounds.current[1] == null
+            ? area.right
+            : axis.getPixelForValue(scaleX.current(bounds.current[1]));
+        ctx.save();
+        ctx.fillStyle = "rgba(8, 12, 20, .45)";
+        ctx.fillRect(
+          area.left,
+          area.top,
+          Math.max(0, Math.min(area.right, start) - area.left),
+          area.height,
+        );
+        ctx.fillRect(
+          Math.max(area.left, end),
+          area.top,
+          Math.max(0, area.right - Math.max(area.left, end)),
+          area.height,
+        );
+        ctx.restore();
+      },
       afterDraw(chart) {
         if (cursor.current === null) return;
         const axis = chart.scales.x,
@@ -120,6 +172,17 @@ export function MeasurementChart({
         <canvas
           id="plot"
           ref={canvas}
+          onClick={(event) => {
+            const chart = instance.current;
+            if (!chart) return;
+            const pixel =
+              ((event.clientX -
+                event.currentTarget.getBoundingClientRect().left) *
+                chart.width) /
+              event.currentTarget.getBoundingClientRect().width;
+            const value = chart.scales.x.getValueForPixel(pixel);
+            if (value != null) pick.current(value);
+          }}
           aria-label="Recorded measurements over integration steps"
         />
       </div>

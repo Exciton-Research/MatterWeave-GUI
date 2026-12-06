@@ -28,9 +28,11 @@ export function FileBrowser({
       setLoading(true);
       try {
         const result = await api<WorkspaceDirectory>(
-          (models || mode === "structure"
-            ? "builder/browse?path="
-            : "browse?path=") + encodeURIComponent(value),
+          (mode === "analysis"
+            ? "analysis/browse?path="
+            : models || mode === "structure"
+              ? "builder/browse?path="
+              : "browse?path=") + encodeURIComponent(value),
         );
         if (request === sequence.current) {
           setDirectory(result);
@@ -70,6 +72,8 @@ export function FileBrowser({
       (item) =>
         item.directory ||
         (mode === "structure" && !item.name.endsWith(".json")) ||
+        (mode === "analysis" &&
+          (item.name.endsWith(".json") || item.name.endsWith(".json.gz"))) ||
         (mode === "checkpoint" && item.name.endsWith(".npz")) ||
         (mode === "input" &&
           item.name.endsWith(".json") &&
@@ -90,9 +94,11 @@ export function FileBrowser({
             ? "Open a saved result"
             : mode === "checkpoint"
               ? "Choose a checkpoint"
-              : mode === "structure"
-                ? "Choose a structure file"
-                : "Choose a run file"}
+              : mode === "analysis"
+                ? "Choose an analysis report"
+                : mode === "structure"
+                  ? "Choose a structure file"
+                  : "Choose a run file"}
         </h2>
         <button
           id="browser-close"

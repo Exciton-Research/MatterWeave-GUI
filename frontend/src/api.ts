@@ -52,3 +52,19 @@ export async function downloadMeasurements(path: string) {
     return;
   }
 }
+
+export async function downloadFile(path: string) {
+  const response = await fetch(
+    "/api/download?path=" + encodeURIComponent(path),
+    {
+      headers: { "X-Workbench-Token": token },
+    },
+  );
+  if (!response.ok) throw new Error((await response.json()).error);
+  const url = URL.createObjectURL(await response.blob());
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = path.split("/").pop() || "export";
+  link.click();
+  URL.revokeObjectURL(url);
+}

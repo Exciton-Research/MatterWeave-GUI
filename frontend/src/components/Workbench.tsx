@@ -9,6 +9,7 @@ import { useWorkbench } from "../useWorkbench";
 import { FileBrowser } from "./FileBrowser";
 import { MeasurementChart } from "./MeasurementChart";
 import { ParticleView } from "./ParticleView";
+import { Analysis } from "./Analysis";
 import { Studies } from "./Studies";
 import { SystemBuilder } from "./SystemBuilder";
 
@@ -48,6 +49,9 @@ export function Workbench() {
   const [analysisStart, setAnalysisStart] = useState("0");
   const [analysisEnd, setAnalysisEnd] = useState("");
   const [block, setBlock] = useState("");
+  const [observation, setObservation] = useState<Record<string, number> | null>(
+    null,
+  );
   const [statistics, setStatistics] = useState<Statistics | null>(null);
   const [recent, setRecent] = useState<string[]>([]);
   const [hideInspector, setHideInspector] = useState(false);
@@ -179,6 +183,40 @@ export function Workbench() {
       }),
     );
   }
+  useEffect(() => {
+    let cancelled = false;
+    setObservation(null);
+    if (frame && current?.output && !current.active) {
+      void api<{ row: Record<string, number> }>("analysis/observation", {
+        path: current.output,
+        step: frame.step,
+      })
+        .then((value) => {
+          if (!cancelled) setObservation(value.row);
+        })
+        .catch((e) => {
+          if (!cancelled) setError(e.message);
+        });
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    frame?.step,
+    current?.generation,
+    current?.active,
+    current?.output,
+    setError,
+  ]);
+  function selectStep(step: number) {
+    if (!current?.frame_steps.length) return;
+    const index = current.frame_steps.reduce(
+      (best, value, i, values) =>
+        Math.abs(value - step) < Math.abs(values[best] - step) ? i : best,
+      0,
+    );
+    seek(index);
+  }
   const title = current?.output?.split("/").at(-1) || "Simulation workspace";
   const done = last?.step ?? 0,
     advanced = done - (current?.first_step ?? 0);
@@ -226,6 +264,7 @@ export function Workbench() {
               "simulate",
               "runs",
               "studies",
+              "analysis",
               "library",
             ] as PageName[]
           ).map((name) => (
@@ -499,7 +538,17 @@ export function Workbench() {
                 frame={frame}
                 observable={observable}
                 visible={page === "simulate"}
+                onStep={selectStep}
+                windowStart={Number(analysisStart) || 0}
+                windowEnd={analysisEnd ? Number(analysisEnd) : undefined}
               />
+              {observation && (
+                <p id="observed-scalar" className="small muted">
+                  Selected scalar: observed step {observation.step},{" "}
+                  {observable} = {fmt(observation[observable])}{" "}
+                  {current?.metadata.units?.[observable] || "input units"}
+                </p>
+              )}
             </section>
           </div>
           <aside className="inspector panel">
@@ -805,6 +854,12 @@ export function Workbench() {
             }}
           />
         </div>
+        <Analysis
+          active={page === "analysis"}
+          currentOutput={current?.output}
+          onOpen={openResult}
+          onError={setError}
+        />
         <Studies active={page === "studies"} ready={ready} onError={setError} />
         <section
           id="page-library"
@@ -910,8 +965,8 @@ export function Workbench() {
             blocks. They do not replace uncertainty across independent parents.
           </p>
           <p>
-            Use <code>matterweave-gui --desktop</code> for the Tk interface and
-            its detailed replica, curvature, scientific export and movie tools.
+            Use Analysis for replica and paired comparisons, thermal sampling,
+            four-state results, curvature plots, scientific exports and movies.
             Close this tab normally; press Ctrl+C in the server terminal to
             close the server and request a cooperative simulation stop.
           </p>

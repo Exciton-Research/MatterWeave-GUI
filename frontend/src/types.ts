@@ -72,13 +72,19 @@ export interface StudyResult {
     components: Record<string, Decision>;
   }[];
 }
-export type BrowseMode = "input" | "checkpoint" | "result" | "structure";
+export type BrowseMode =
+  | "input"
+  | "checkpoint"
+  | "result"
+  | "structure"
+  | "analysis";
 export type PageName =
   | "start"
   | "builder"
   | "simulate"
   | "runs"
   | "studies"
+  | "analysis"
   | "library";
 export interface ModelPreview {
   particles: number;

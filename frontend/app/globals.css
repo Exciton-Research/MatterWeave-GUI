@@ -1194,3 +1194,58 @@ td {
     height: 280px;
   }
 }
+
+.analysis-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin: 18px 0;
+}
+.analysis-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 145px;
+  min-width: 0;
+}
+.analysis-controls .analysis-path {
+  flex: 3 1 280px;
+}
+.analysis-chart {
+  position: relative;
+  height: 380px;
+  width: 100%;
+  margin: 18px 0;
+}
+.analysis-caption {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+.analysis-hash {
+  overflow-wrap: anywhere;
+}
+#page-analysis > label {
+  display: block;
+  margin: 15px 0;
+}
+#page-analysis input[type="checkbox"] {
+  width: auto;
+}
+#page-analysis table {
+  width: 100%;
+}
+@media (max-width: 600px) {
+  .analysis-chart {
+    height: 300px;
+  }
+  .analysis-controls label {
+    flex-basis: 100%;
+  }
+}
+
+.analysis-chart canvas {
+  max-width: 100%;
+  max-height: 100%;
+}
