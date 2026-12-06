@@ -16,6 +16,8 @@ import webbrowser
 from .workspace import Workspace
 from .studies import study_catalog, study_result
 from . import builder
+from . import editor
+from . import examples
 
 STATIC=Path(__file__).with_name('web')
 
@@ -101,6 +103,7 @@ class Handler(BaseHTTPRequestHandler):
             if url.path=='/api/status': return self.send(200,ws.snapshot())
             if url.path=='/api/browse': return self.send(200,ws.browse(q.get('path',['.'])[0]))
             if url.path=='/api/builder/browse': return self.send(200,builder.browse(ws,q.get('path',['.'])[0]))
+            if url.path=='/api/builder/examples': return self.send(200,examples.catalog())
             if url.path=='/api/frame': return self.send(200,ws.frame(int(q['index'][0]),int(q['generation'][0])))
             if url.path=='/api/studies': return self.send(200,study_catalog(ws))
             if url.path=='/api/study-result': return self.send(200,study_result(ws,q['name'][0]))
@@ -130,14 +133,29 @@ class Handler(BaseHTTPRequestHandler):
             elif self.path=='/api/builder/format':
                 result=dict(document=json.dumps(builder.document(data['document']),indent=2,allow_nan=False))
             elif self.path=='/api/builder/load': result=builder.load(ws,data['path'])
-            elif self.path=='/api/builder/preview': result=builder.inspect(ws,data['path'],data['document'])
-            elif self.path=='/api/builder/save': result=builder.save(ws,data['path'],data['document'])
+            elif self.path=='/api/builder/preview': result=builder.inspect(ws,data['path'],data['document'],data.get('convention'))
+            elif self.path=='/api/builder/save': result=builder.save(ws,data['path'],data['document'],data.get('convention'))
+            elif self.path=='/api/builder/edit': result=editor.edit(ws,data['path'],data['document'],data['operation'],data.get('options',{}),data.get('convention'))
+            elif self.path=='/api/builder/example': result=examples.draft(ws,data['path'],data['name'])
             elif self.path=='/api/builder/import': result=builder.import_structure(ws,data['path'],data['source'],data['format'],data.get('options',{}))
             elif self.path=='/api/builder/upload': result=builder.upload(ws,data['path'],data['content'])
             elif self.path=='/api/example': result=ws.example()
             elif self.path=='/api/start':
+                source=ws.path(data['path'])
+                units_path=source.parent/'run.json' if data.get('resume') else source.with_suffix('.json.units.json')
+                convention=None; units_source=None
+                if units_path.exists():
+                    units_path=ws.path(str(units_path))
+                    if units_path.stat().st_size>(2*1024*1024 if data.get('resume') else 4096): raise ValueError('Unit metadata is too large')
+                    note=json.loads(units_path.read_text())
+                    if not isinstance(note,dict): raise ValueError('Unit metadata must be an object')
+                    convention=note.get('unit_convention') if data.get('resume') else note.get('convention')
+                    from .units import annotation
+                    annotation(convention)
+                    if convention: units_source=units_path
                 result=ws.start(data['path'],data['output'],resume=bool(data.get('resume',False)),
-                    steps=data.get('steps'),workers=data.get('workers',1),record_every=data.get('record_every',20))
+                    steps=data.get('steps'),workers=data.get('workers',1),record_every=data.get('record_every',20),
+                    unit_convention=convention,units_source=units_source)
             elif self.path=='/api/stop': ws.stop(); result=ws.snapshot()
             elif self.path=='/api/open': result=ws.open(data['path'])
             elif self.path=='/api/analysis': result=ws.analysis(data['key'],data.get('start',0),data.get('end'),data.get('block'))

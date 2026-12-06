@@ -2,3 +2,7 @@
 matterweave_gui/web/_next/** linguist-generated whitespace=-blank-at-eol
 matterweave_gui/web/index.html linguist-generated
 matterweave_gui/web/404.html linguist-generated
+# Retain the exact upstream parameter checksum and distribution license bytes.
+matterweave_gui/example_data/Cu_u3.eam -whitespace
+matterweave_gui/example_data/LICENSE.LAMMPS -whitespace
+validation/advanced-builder/inputs/parameters/Cu_u3.eam -whitespace

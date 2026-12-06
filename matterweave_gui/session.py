@@ -13,6 +13,7 @@ import sys
 from time import monotonic
 from tempfile import TemporaryDirectory, TemporaryFile
 from threading import Thread
+from zipfile import BadZipFile
 
 
 @dataclass(frozen=True)
@@ -67,7 +68,8 @@ class Session:
     def active(self):
         return self.thread is not None and self.thread.is_alive()
 
-    def start(self, source, output, *, resume=False, steps=None, workers=1, record_every=20):
+    def start(self, source, output, *, resume=False, steps=None, workers=1, record_every=20,
+              unit_convention=None, units_source=None):
         if self.active:
             raise ValueError("a simulation is already running")
         source, output = Path(source).resolve(), Path(output).resolve()
@@ -75,6 +77,17 @@ class Session:
             raise ValueError("select an existing run file or checkpoint")
         info = None if resume else inspect_input(source)
         arrays = has_arrays()
+        staged = bool(info and info.stages)
+        if resume and arrays:
+            import numpy as np
+            try:
+                with np.load(source, allow_pickle=False) as archive:
+                    metadata = json.loads(archive['metadata'].item())
+                    if not isinstance(metadata, dict):
+                        raise ValueError('Checkpoint metadata must be an object')
+                    staged = bool(metadata.get('protocol'))
+            except (OSError, ValueError, KeyError, BadZipFile) as error:
+                raise ValueError('Could not read the checkpoint metadata: '+str(error)) from error
         if (resume or info.needs_arrays or workers != 1) and not arrays:
             raise ValueError("this run needs NumPy; install matterweave[arrays] in this Python environment")
         if workers < 1 or type(workers) is not int:
@@ -102,6 +115,8 @@ class Session:
             dependencies = list(run.source_paths)
             dt = run.dt if not run.protocol else None
         sources = {}
+        if units_source is not None:
+            dependencies.append(Path(units_source))
         # Keep hashing compatible with Python 3.10 and close every source handle.
         for path in dict.fromkeys([source]+dependencies):
             digest = hashlib.sha256()
@@ -113,6 +128,15 @@ class Session:
         self.manifest = dict(version=1, source=str(source), source_sha256=sources,
                              python=sys.version, dt=dt, trajectory=trajectory,
                              record_every=record_every, status="running", resumed=resume)
+        if staged:
+            self.manifest.update(trajectory_source='trajectory-stages.dump',
+                                 stage_boundary_frames='Playback keeps the last recorded state at each step; the source retains every boundary frame.')
+        if unit_convention:
+            from .units import annotation
+            note = annotation(unit_convention)
+            if note:
+                self.manifest.update(units=note['units'], time_unit=note['time_unit'],
+                                     unit_convention=note['convention'], unit_conversion=False)
         (output/"run.json").write_text(json.dumps(self.manifest, indent=2)+"\n", encoding="ascii")
         self._scratch = TemporaryDirectory(prefix="matterweave-gui-")
         self.stop_path = Path(self._scratch.name)/"stop"
@@ -120,7 +144,7 @@ class Session:
                    "--resume" if resume else "--input", str(source),
                    "--backend", "numpy" if arrays else "python", "--temperature",
                    "--workers", str(workers), "--stop-file", str(self.stop_path)]
-        command += ["--dump", str(output/trajectory), "--dump-every", str(record_every),
+        command += ["--dump", str(output/self.manifest.get('trajectory_source', trajectory)), "--dump-every", str(record_every),
                     "--dump-format", "lammps" if trajectory.endswith(".dump") else "xyz"]
         if resume or info.periodic:
             command += ["--pressure"]
@@ -135,7 +159,11 @@ class Session:
         started = monotonic()
         code = None
         event = ("error", "Simulation did not finish")
+        boundaries = None
         try:
+            if self.manifest.get('trajectory_source'):
+                from .stage_frames import BoundaryFrames
+                boundaries = BoundaryFrames(output/self.manifest['trajectory_source'], output/self.manifest['trajectory'])
             with TemporaryFile(mode="w+t") as errors, (output/"energies.csv").open("w", newline="") as log:
                 self.process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=errors,
                                                 text=True, bufsize=1)
@@ -144,11 +172,15 @@ class Session:
                     writer = csv.DictWriter(log, fieldnames=reader.fieldnames, lineterminator="\n")
                     writer.writeheader()
                     for row in reader:
+                        if boundaries:
+                            boundaries.poll()
                         writer.writerow(row)
                         log.flush()
                         self.events.put(("frame", row))
                 self.process.stdout.close()
                 code = self.process.wait()
+                if boundaries:
+                    boundaries.poll(final=True, strict=code == 0)
                 errors.seek(0)
                 message = errors.read()
                 (output/"run.log").write_text(message, encoding="utf-8")
@@ -157,6 +189,8 @@ class Session:
         except (OSError, ValueError, csv.Error) as exc:
             event = ("error", str(exc))
         finally:
+            if boundaries:
+                boundaries.close()
             if self.process is not None and self.process.poll() is None:
                 self.process.terminate()
                 self.process.wait()

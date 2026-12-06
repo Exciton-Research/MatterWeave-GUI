@@ -165,6 +165,82 @@ class Builder(TestCase):
         self.assertEqual(self.rejected('builder/preview', dict(path='many.json', document=json.dumps(before)))[0], 400)
 
     @skipUnless(has_arrays(), 'NVT and NPT need NumPy')
+    def test_staged_playback_and_resume_retain_all_source_boundary_frames(self):
+        draft = json.loads(self.request('builder/lattice', dict(model='free'))['document'])
+        draft.pop('steps')
+        draft['stages'] = [dict(name='warm', steps=5, nvt=dict(temperature=.8, tdamp=.2)),
+                           dict(name='sample', steps=10)]
+        self.request('builder/save', dict(path='staged.json', document=json.dumps(draft), convention='reduced'))
+        self.request('start', dict(path='staged.json', output='runs/staged-short', steps=3, record_every=1))
+        deadline = monotonic()+60
+        while monotonic() < deadline:
+            state = self.request('status')
+            if not state['active'] and state['status'] in ('completed', 'failed'):
+                break
+            sleep(.05)
+        self.assertEqual(state['status'], 'completed', state['error'])
+        checkpoint = self.root/'runs/staged-short/checkpoint.npz'
+        original = checkpoint.read_bytes()
+        self.request('start', dict(path='runs/staged-short/checkpoint.npz', output='runs/staged-resume', resume=True, steps=8, record_every=1))
+        deadline = monotonic()+60
+        while monotonic() < deadline:
+            state = self.request('status')
+            if not state['active'] and state['status'] in ('completed', 'failed'):
+                break
+            sleep(.05)
+        self.assertEqual(state['status'], 'completed', state['error'])
+        self.assertIsNone(state['error'])
+        self.assertEqual(state['frame_steps'], list(range(3, 12)))
+        lines = (self.root/'runs/staged-resume/trajectory-stages.dump').read_text().splitlines()
+        raw_steps = [int(lines[i+1]) for i, line in enumerate(lines) if line == 'ITEM: TIMESTEP']
+        self.assertEqual(raw_steps.count(5), 2)
+        self.assertEqual(checkpoint.read_bytes(), original)
+        self.request('open', dict(path='runs/staged-resume'))
+        deadline = monotonic()+30
+        while monotonic() < deadline:
+            state = self.request('status')
+            if not state['indexing']:
+                break
+            sleep(.05)
+        self.assertEqual(state['frame_steps'], list(range(3, 12)))
+        self.assertIsNone(state['error'])
+
+    @skipUnless(has_arrays(), 'NVT and NPT need NumPy')
+    def test_worked_examples_units_and_checkpoint_labels(self):
+        catalog = self.request('builder/examples')
+        self.assertEqual([row['id'] for row in catalog['examples']], ['fluid', 'copper', 'bonded'])
+        for name in ('fluid', 'copper', 'bonded'):
+            with self.subTest(name=name):
+                path = 'inputs/' + name + '.json'
+                draft = self.request('builder/example', dict(path=path, name=name))
+                self.assertFalse(draft['preview']['preflight']['blocking'])
+                self.request('builder/save', dict(path=path, document=draft['document'], convention=draft['convention']))
+                self.request('start', dict(path=path, output='runs/' + name, steps=4, record_every=2))
+                deadline = monotonic() + 60
+                while monotonic() < deadline:
+                    status = self.request('status')
+                    if not status['active'] and status['status'] in ('completed', 'failed'):
+                        break
+                    sleep(.05)
+                self.assertEqual(status['status'], 'completed', status['error'])
+                self.assertEqual(status['metadata']['unit_convention'], draft['convention'])
+                self.assertFalse(status['metadata']['unit_conversion'])
+                self.assertEqual(status['frame_steps'], [0, 2, 4])
+                if name == 'copper':
+                    self.assertEqual(status['metadata']['units']['temperature'], 'k_B*T (eV)')
+                    self.assertAlmostEqual(status['samples'][0]['temperature']/8.617343e-5, 300, places=7)
+        self.request('start', dict(path='runs/copper/checkpoint.npz', output='runs/copper-resumed', resume=True, steps=2, record_every=1))
+        deadline = monotonic() + 60
+        while monotonic() < deadline:
+            status = self.request('status')
+            if not status['active'] and status['status'] in ('completed', 'failed'):
+                break
+            sleep(.05)
+        self.assertEqual(status['status'], 'completed', status['error'])
+        self.assertEqual(status['metadata']['unit_convention'], 'ev_angstrom_ps')
+        self.assertEqual(status['samples'][-1]['step'], 6)
+
+    @skipUnless(has_arrays(), 'NVT and NPT need NumPy')
     def test_generated_nve_nvt_npt_and_imported_systems_run_in_public_engine(self):
         for ensemble in ['nve', 'nvt', 'npt', 'import']:
             with self.subTest(ensemble=ensemble):

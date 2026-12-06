@@ -1,0 +1,22 @@
+{
+  "examples": [
+    {
+      "id": "fluid",
+      "name": "Model Lennard-Jones fluid",
+      "convention": "reduced",
+      "description": "64 particles, reduced units, 1000 NVE steps. A model-system example, not a calibrated material."
+    },
+    {
+      "id": "copper",
+      "name": "Copper FCC crystal",
+      "convention": "ev_angstrom_ps",
+      "description": "108 FCC copper atoms, Cu_u3.eam, 1000 NVE steps at 1 fs. Initial k_B*T corresponds to 300 K; no equilibration claim."
+    },
+    {
+      "id": "bonded",
+      "name": "Harmonic bonded molecule",
+      "convention": "reduced",
+      "description": "Two unit masses with a harmonic bond: r(t) = 1 + 0.2 cos(2t). A fixed periodic cell keeps the visualization scale constant."
+    }
+  ]
+}

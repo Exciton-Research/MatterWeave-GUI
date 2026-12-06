@@ -148,9 +148,8 @@ def _target(ws, value):
     return path
 
 
-def inspect(ws, value, text):
+def read_draft(ws, value, text):
     from matterweave.runfile import read_run
-    from matterweave.protocol import parse_stages
     path = _target(ws, value)
     data = document(text)
     if isinstance(data.get('positions'), list) and len(data['positions']) > MAX_PARTICLES:
@@ -177,6 +176,14 @@ def inspect(ws, value, text):
     state = run.state
     if len(state.positions) > MAX_PARTICLES:
         raise ValueError('Builder previews support at most 10000 particles')
+    return data, run
+
+
+def inspect(ws, value, text, convention=None):
+    from matterweave.protocol import parse_stages
+    from .preflight import inspect_run
+    data, run = read_draft(ws, value, text)
+    state = run.state
     stages = tuple((name, stage.steps) for name, stage in parse_stages(run.protocol)) if run.protocol else ()
     labels = tuple(str(t) for t in state.types) if state.types else ('1',) * len(state.positions)
     snapshot = Snapshot(0, state.positions, labels, state.cell)
@@ -189,18 +196,31 @@ def inspect(ws, value, text):
         warnings.append('This run requires NumPy. Install matterweave[arrays] before running.')
     return dict(particles=len(state.positions), steps=sum(s for _, s in stages) if stages else run.steps,
                 periodic=state.cell is not None, needs_arrays=needs_arrays, stages=stages,
-                warnings=warnings, frame=dict(generation=0, index=0, step=0,
+                warnings=warnings, preflight=inspect_run(run, convention),
+                atoms=[dict(row=i, position=p, type=state.types[i], mass=state.masses[i], charge=state.charges[i])
+                       for i, p in enumerate(state.positions)],
+                frame=dict(generation=0, index=0, step=0,
                     positions=snapshot.visible_positions(), labels=labels, corners=snapshot.corners(),
                     periodic=state.cell.periodic if state.cell else None))
 
 
 def load(ws, value):
+    from .units import annotation
     path = ws.path(value)
     if path.suffix.lower() != '.json' or path.stat().st_size > MAX_DOCUMENT:
         raise ValueError('Choose a JSON run file no larger than 2 MiB')
     text = path.read_text(encoding='utf-8')
     document(text)
-    return dict(path=ws.relative(path), document=text)
+    meta = path.with_suffix('.json.units.json')
+    convention = 'unspecified'
+    if meta.exists():
+        meta = ws.path(str(meta))
+        if meta.stat().st_size > 4096:
+            raise ValueError('Input unit annotation is too large')
+        note = json.loads(meta.read_text(encoding='ascii'))
+        convention = note['convention']
+        annotation(convention)
+    return dict(path=ws.relative(path), document=text, convention=convention)
 
 
 def import_structure(ws, value, source, kind, options):
@@ -229,18 +249,40 @@ def upload(ws, value, content):
     return dict(path=ws.relative(path))
 
 
-def save(ws, value, text):
+def save(ws, value, text, convention=None):
+    from .units import annotation
     path = _target(ws, value)
     if path.exists():
         raise ValueError('This file already exists. Choose a new name to keep the original input.')
-    result = inspect(ws, value, text)
+    result = inspect(ws, value, text, convention)
+    if result['preflight']['blocking']:
+        problems = [row['message'] for row in result['preflight']['issues'] if row['level'] == 'error']
+        raise ValueError('Preflight: ' + ' '.join(problems))
     formatted = json.dumps(document(text), indent=2, allow_nan=False) + '\n'
     if len(formatted.encode('ascii')) > MAX_DOCUMENT:
         # Keep dense, valid documents within the same load/edit size limit.
         formatted = json.dumps(document(text), separators=(',', ':'), allow_nan=False) + '\n'
     if len(formatted.encode('ascii')) > MAX_DOCUMENT:
         raise ValueError('The saved JSON would exceed 2 MiB; reduce the input size')
-    # Exclusive creation also refuses a file created after validation.
-    with path.open('x', encoding='ascii') as stream:
-        stream.write(formatted)
+    note = annotation(convention)
+    metadata = path.with_suffix('.json.units.json')
+    if note and metadata.exists():
+        raise ValueError('Unit metadata already exists for this filename. Choose a new input name.')
+    own_input, own_metadata = False, False
+    try:
+        # Exclusive creation also refuses a file created after validation.
+        with path.open('x', encoding='ascii') as stream:
+            own_input = True
+            stream.write(formatted)
+        if note:
+            with metadata.open('x', encoding='ascii') as stream:
+                own_metadata = True
+                json.dump(note, stream, indent=2)
+                stream.write('\n')
+    except BaseException:
+        if own_input:
+            path.unlink(missing_ok=True)
+        if own_metadata:
+            metadata.unlink(missing_ok=True)
+        raise
     return dict(path=ws.relative(path), **result)

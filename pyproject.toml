@@ -23,4 +23,4 @@ packages = ["matterweave_gui"]
 include-package-data = true
 
 [tool.setuptools.package-data]
-matterweave_gui = ["web/*", "web/**/*"]
+matterweave_gui = ["web/*", "web/**/*", "example_data/*"]
