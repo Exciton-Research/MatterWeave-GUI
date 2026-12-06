@@ -15,6 +15,7 @@ import webbrowser
 
 from .workspace import Workspace
 from .studies import study_catalog, study_result
+from . import builder
 
 STATIC=Path(__file__).with_name('web')
 
@@ -99,6 +100,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200,dict(workspace=str(ws.root),arrays=has_arrays()))
             if url.path=='/api/status': return self.send(200,ws.snapshot())
             if url.path=='/api/browse': return self.send(200,ws.browse(q.get('path',['.'])[0]))
+            if url.path=='/api/builder/browse': return self.send(200,builder.browse(ws,q.get('path',['.'])[0]))
             if url.path=='/api/frame': return self.send(200,ws.frame(int(q['index'][0]),int(q['generation'][0])))
             if url.path=='/api/studies': return self.send(200,study_catalog(ws))
             if url.path=='/api/study-result': return self.send(200,study_result(ws,q['name'][0]))
@@ -118,10 +120,20 @@ class Handler(BaseHTTPRequestHandler):
             if not secrets.compare_digest(self.headers.get('X-Workbench-Token',''),self.server.token):
                 raise PermissionError('Workbench token required')
             length=int(self.headers.get('Content-Length','0'))
-            if not 0<length<=65536: raise ValueError('Invalid request length')
+            limit=3*1024*1024 if self.path.startswith('/api/builder/') else 65536
+            if not 0<length<=limit: raise ValueError('Invalid request length')
             data=json.loads(self.rfile.read(length)); ws=self.server.workspace
             if not isinstance(data,dict): raise ValueError('Request must be an object')
             if self.path=='/api/validate': result=ws.validate(data['path'])
+            elif self.path=='/api/builder/lattice':
+                result=dict(document=json.dumps(builder.lattice(data),indent=2,allow_nan=False))
+            elif self.path=='/api/builder/format':
+                result=dict(document=json.dumps(builder.document(data['document']),indent=2,allow_nan=False))
+            elif self.path=='/api/builder/load': result=builder.load(ws,data['path'])
+            elif self.path=='/api/builder/preview': result=builder.inspect(ws,data['path'],data['document'])
+            elif self.path=='/api/builder/save': result=builder.save(ws,data['path'],data['document'])
+            elif self.path=='/api/builder/import': result=builder.import_structure(ws,data['path'],data['source'],data['format'],data.get('options',{}))
+            elif self.path=='/api/builder/upload': result=builder.upload(ws,data['path'],data['content'])
             elif self.path=='/api/example': result=ws.example()
             elif self.path=='/api/start':
                 result=ws.start(data['path'],data['output'],resume=bool(data.get('resume',False)),
@@ -132,7 +144,7 @@ class Handler(BaseHTTPRequestHandler):
             else: return self.send(404,dict(error='Unknown workbench route'))
             self.send(200,result)
         except PermissionError as error: self.send(403,dict(error=str(error)))
-        except (OSError,ValueError,KeyError,TypeError) as error: self.send(400,dict(error=str(error)))
+        except (OSError,ValueError,KeyError,TypeError,OverflowError,RecursionError) as error: self.send(400,dict(error=str(error)))
 
 
 def main(argv=None):
