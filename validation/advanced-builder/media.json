@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "movies": {
+    "fluid": {
+      "encoded_mp4_frames": 201,
+      "display_seconds": 8.37,
+      "encoded_gif_frames": 60,
+      "source_frames_selected_for_gif": 60,
+      "video_sha256": "da461ed3d4d875aa7ee73f4725cc8c03d843107c374daf5f0007520ed0567a0a"
+    },
+    "copper": {
+      "encoded_mp4_frames": 201,
+      "display_seconds": 8.37,
+      "encoded_gif_frames": 60,
+      "source_frames_selected_for_gif": 60,
+      "video_sha256": "da43176c8d23badb4a9bc3423ce2ec9ec762991c6fa119affa0c4f3cd60834c6"
+    },
+    "bonded": {
+      "encoded_mp4_frames": 201,
+      "display_seconds": 8.37,
+      "encoded_gif_frames": 60,
+      "source_frames_selected_for_gif": 60,
+      "video_sha256": "1f4cc89c650b3a39a619e9f932d3ece246227c9a6aad303ececc8537d7cfae60"
+    }
+  }
+}

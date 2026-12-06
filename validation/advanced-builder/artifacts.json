@@ -1,0 +1,260 @@
+{
+  "files": {
+    "docs/builder-examples/bonded.gif": {
+      "sha256": "57e5a88491086f6c84720a8a90887eb91a3b4da961f5d5325ecb5ab600cb10ab",
+      "bytes": 191191
+    },
+    "docs/builder-examples/bonded.mp4": {
+      "sha256": "1f4cc89c650b3a39a619e9f932d3ece246227c9a6aad303ececc8537d7cfae60",
+      "bytes": 35632
+    },
+    "docs/builder-examples/bonded.mp4.json": {
+      "sha256": "61bd77d1f6769700de08c2fdfbacd07fe2b7dbd388f3d87c5e115bb070773c4e",
+      "bytes": 3886
+    },
+    "docs/builder-examples/bonded.png": {
+      "sha256": "b43da3e383c0198e11b886e85b446411985a0b48555309c4e36ca4414ff7cc6b",
+      "bytes": 10905
+    },
+    "docs/builder-examples/copper.gif": {
+      "sha256": "a47dbcbe99c98898bbe357e3cfa29120b17e274fcf2c9c2e3cc82a31d464015c",
+      "bytes": 440209
+    },
+    "docs/builder-examples/copper.mp4": {
+      "sha256": "da43176c8d23badb4a9bc3423ce2ec9ec762991c6fa119affa0c4f3cd60834c6",
+      "bytes": 215626
+    },
+    "docs/builder-examples/copper.mp4.json": {
+      "sha256": "a066b37c7024429c10af5e25c8a6746f255b1df88799cd4a404ae3de458fa666",
+      "bytes": 3870
+    },
+    "docs/builder-examples/copper.png": {
+      "sha256": "79fea5cfcb0dbd694e6b463951cd999f806ce8d3a50902ee9bcff91d97b6455b",
+      "bytes": 19468
+    },
+    "docs/builder-examples/fluid.gif": {
+      "sha256": "8814413360d49e7eae5f74c5ef6d937b1567d260cb462365080e9c73d8dfbe25",
+      "bytes": 532521
+    },
+    "docs/builder-examples/fluid.mp4": {
+      "sha256": "da461ed3d4d875aa7ee73f4725cc8c03d843107c374daf5f0007520ed0567a0a",
+      "bytes": 222686
+    },
+    "docs/builder-examples/fluid.mp4.json": {
+      "sha256": "3ccdec586693d8545de00b959650546cb80205dcb8660c666226a849e10688e7",
+      "bytes": 3887
+    },
+    "docs/builder-examples/fluid.png": {
+      "sha256": "ae6c0b72f4785e74d12ff30dca584197b9c2d71dda286fffc9603ccb7fb5fab2",
+      "bytes": 22254
+    },
+    "docs/builder-examples/summary.png": {
+      "sha256": "a18dc6844a08c3505fd8c31a01361ec4d6bef4490be51fbc02cae720a735e4e7",
+      "bytes": 411903
+    },
+    "validation/advanced-builder/README.md": {
+      "sha256": "ea89a7fc9e5ab41828936383ec6ab0716d572538e35322a89421b120ef5f916e",
+      "bytes": 4305
+    },
+    "validation/advanced-builder/bonded/half-timestep/energies.csv.gz": {
+      "sha256": "3f942dc21a93d03d86a5b8cad411ca294f8e6395bee59206edc171c536b877ab",
+      "bytes": 87252
+    },
+    "validation/advanced-builder/bonded/half-timestep/trajectory.dump.gz": {
+      "sha256": "f47063b001d4ea586b58430b546f8accd3bef251adaabf8dd41fdb7e505c79c1",
+      "bytes": 10708
+    },
+    "validation/advanced-builder/bonded/lammps/energies.csv.gz": {
+      "sha256": "9e71957d221125c566d3dc259ea7649cee519760addb34f344cd905070600ddb",
+      "bytes": 10128
+    },
+    "validation/advanced-builder/bonded/lammps/in.example": {
+      "sha256": "e50c920b7b3f434e0116cb3d1b5effdc302535a13c84a47943f153905f94db3e",
+      "bytes": 504
+    },
+    "validation/advanced-builder/bonded/lammps/system.data": {
+      "sha256": "b7b6c1dbe40551dc9f8d47399cf6b2bf26e244acaa9fdf2619f4d7f300ba14a4",
+      "bytes": 238
+    },
+    "validation/advanced-builder/bonded/lammps/trajectory.dump.gz": {
+      "sha256": "eaf93cfb00c8220c37d84f3502bce831c7c3fa72bb67b3c194d2ae276a15d769",
+      "bytes": 4976
+    },
+    "validation/advanced-builder/bonded/primary/energies.csv.gz": {
+      "sha256": "2dc31a39389878f924bf2233beea2a6a85300a30ad2ddc1ff7490df1f9cc7c66",
+      "bytes": 44620
+    },
+    "validation/advanced-builder/bonded/primary/trajectory.dump.gz": {
+      "sha256": "e1952c23c9938d04236c0dd94f7e367389dc808428e086b5e05ba53a53646ecb",
+      "bytes": 10721
+    },
+    "validation/advanced-builder/browser.json": {
+      "sha256": "3f2d617e5f8acce58b497c466e2deac94eef944e53d8c102455ae39f39944602",
+      "bytes": 436
+    },
+    "validation/advanced-builder/builder-regression.json": {
+      "sha256": "ef5eea2b9b5eddf5c402d4cc77697075115a990469857db8211653b73625996c",
+      "bytes": 412
+    },
+    "validation/advanced-builder/copper/half-timestep/energies.csv.gz": {
+      "sha256": "f4679fd546fa58377f16a9d5c4be7c70dd54c93eea24886fe93fc15c5c75b1b5",
+      "bytes": 151287
+    },
+    "validation/advanced-builder/copper/half-timestep/trajectory.dump.gz": {
+      "sha256": "f00b2fb5be200e95799ecce1b705fc6a52ef72eafc9b87a93522471d9315d171",
+      "bytes": 1858293
+    },
+    "validation/advanced-builder/copper/lammps/energies.csv.gz": {
+      "sha256": "ced8c87dc815e7a541a5933f95315a4dccc8658a48aba9e5a21277260cc61de3",
+      "bytes": 9500
+    },
+    "validation/advanced-builder/copper/lammps/in.example": {
+      "sha256": "d92d4bb533ed236a30d04eb445ed762da28b1e450521725246fb7a2ee14b4127",
+      "bytes": 487
+    },
+    "validation/advanced-builder/copper/lammps/system.data": {
+      "sha256": "cc2b95c1990c8e92b7337ddb9cec14000741375927b712d7cf5f301e13157c0d",
+      "bytes": 13824
+    },
+    "validation/advanced-builder/copper/lammps/trajectory.dump.gz": {
+      "sha256": "89604a89dc508ddc335801119c5e904e33975b016bcbfc8865d164df01926cf7",
+      "bytes": 616015
+    },
+    "validation/advanced-builder/copper/primary/energies.csv.gz": {
+      "sha256": "6d4218c91aaa8f4c2ae2719e468ba89b5affe56fbef31d32fc180c010b031759",
+      "bytes": 76942
+    },
+    "validation/advanced-builder/copper/primary/trajectory.dump.gz": {
+      "sha256": "99cb6067ce5a9e39b6cf2ac2ba5a623ffdbdd21e421a168f9c74e933688319fa",
+      "bytes": 1858139
+    },
+    "validation/advanced-builder/fluid/half-timestep/energies.csv.gz": {
+      "sha256": "4a5f1cb4e5bd58f4d685a93117ca8ca6a413eb9936882eab28ca4cb8dbffe844",
+      "bytes": 153537
+    },
+    "validation/advanced-builder/fluid/half-timestep/trajectory.dump.gz": {
+      "sha256": "0ae9639026998a198fd87570a7e2a8fdb20b5aca3d72b1050309ec7e743d93b1",
+      "bytes": 1100644
+    },
+    "validation/advanced-builder/fluid/lammps/energies.csv.gz": {
+      "sha256": "8887356fca2b625da319de96f385f218ce7c9d9c3a51fb9efaee452556d659c0",
+      "bytes": 9867
+    },
+    "validation/advanced-builder/fluid/lammps/in.example": {
+      "sha256": "6443d5ca878c4f2860b3d34f1cf1648c12f1d572ec406fa19999fae5b0fd9a22",
+      "bytes": 481
+    },
+    "validation/advanced-builder/fluid/lammps/system.data": {
+      "sha256": "0ce6e70006d15c91d6bae7d54aaf6114f3141ab70856599cceb8b8dd98014856",
+      "bytes": 8263
+    },
+    "validation/advanced-builder/fluid/lammps/trajectory.dump.gz": {
+      "sha256": "802c0ce6ca0f479ee3804404059fc96aa8de59523f479eb07b23a6b5447682e7",
+      "bytes": 369587
+    },
+    "validation/advanced-builder/fluid/primary/energies.csv.gz": {
+      "sha256": "7ede0398c5eafa7537ba3f964f202cc74f69f1a3fa68074a3f54c1c85b64e630",
+      "bytes": 78400
+    },
+    "validation/advanced-builder/fluid/primary/trajectory.dump.gz": {
+      "sha256": "9946b79798b1a0ce5f55f847882ffd3165a4d220561613decf3a1bfe53431bb8",
+      "bytes": 1100532
+    },
+    "validation/advanced-builder/inputs/bonded-half-timestep.json": {
+      "sha256": "2fbf9fe165fead70392daededdf63a112d63ec16a5d5b5029330ec5e5e3dbc72",
+      "bytes": 359
+    },
+    "validation/advanced-builder/inputs/bonded-half-timestep.json.units.json": {
+      "sha256": "51301754988c4135318abcbccc35b1a39934c5e70b54cc202a31f06c68a4b3d3",
+      "bytes": 517
+    },
+    "validation/advanced-builder/inputs/bonded-primary.json": {
+      "sha256": "386299ca4f7861d59e643e7a97b15c2807efe76e1e96e16e70ce59d35b8489e7",
+      "bytes": 358
+    },
+    "validation/advanced-builder/inputs/bonded-primary.json.units.json": {
+      "sha256": "51301754988c4135318abcbccc35b1a39934c5e70b54cc202a31f06c68a4b3d3",
+      "bytes": 517
+    },
+    "validation/advanced-builder/inputs/bonded.json": {
+      "sha256": "386299ca4f7861d59e643e7a97b15c2807efe76e1e96e16e70ce59d35b8489e7",
+      "bytes": 358
+    },
+    "validation/advanced-builder/inputs/bonded.json.units.json": {
+      "sha256": "51301754988c4135318abcbccc35b1a39934c5e70b54cc202a31f06c68a4b3d3",
+      "bytes": 517
+    },
+    "validation/advanced-builder/inputs/copper-half-timestep.json": {
+      "sha256": "b910f620fee9c732bd09d92b30ae52971b1b4f895048b38da4d16f272d5b4d56",
+      "bytes": 19883
+    },
+    "validation/advanced-builder/inputs/copper-half-timestep.json.units.json": {
+      "sha256": "146a524bcfb8b3341fee971941b360badb03562bd9ca356bb2dc9a9034f51c0d",
+      "bytes": 455
+    },
+    "validation/advanced-builder/inputs/copper-primary.json": {
+      "sha256": "c22724c7c3b3848e09ad970acb722a9802f9c5e695a68daaceca61e0ad1a920d",
+      "bytes": 19882
+    },
+    "validation/advanced-builder/inputs/copper-primary.json.units.json": {
+      "sha256": "146a524bcfb8b3341fee971941b360badb03562bd9ca356bb2dc9a9034f51c0d",
+      "bytes": 455
+    },
+    "validation/advanced-builder/inputs/copper.json": {
+      "sha256": "c22724c7c3b3848e09ad970acb722a9802f9c5e695a68daaceca61e0ad1a920d",
+      "bytes": 19882
+    },
+    "validation/advanced-builder/inputs/copper.json.units.json": {
+      "sha256": "146a524bcfb8b3341fee971941b360badb03562bd9ca356bb2dc9a9034f51c0d",
+      "bytes": 455
+    },
+    "validation/advanced-builder/inputs/fluid-half-timestep.json": {
+      "sha256": "f0811575a8df6c728b43a32fd0d32ddc2e7b23863ce380390e1411f970689ce9",
+      "bytes": 11900
+    },
+    "validation/advanced-builder/inputs/fluid-half-timestep.json.units.json": {
+      "sha256": "51301754988c4135318abcbccc35b1a39934c5e70b54cc202a31f06c68a4b3d3",
+      "bytes": 517
+    },
+    "validation/advanced-builder/inputs/fluid-primary.json": {
+      "sha256": "26530f4b3562ac55d1d0ae42bc431d9b1d0ba3d642d4f04184d1bfa02ef6e0fd",
+      "bytes": 11900
+    },
+    "validation/advanced-builder/inputs/fluid-primary.json.units.json": {
+      "sha256": "51301754988c4135318abcbccc35b1a39934c5e70b54cc202a31f06c68a4b3d3",
+      "bytes": 517
+    },
+    "validation/advanced-builder/inputs/fluid.json": {
+      "sha256": "26530f4b3562ac55d1d0ae42bc431d9b1d0ba3d642d4f04184d1bfa02ef6e0fd",
+      "bytes": 11900
+    },
+    "validation/advanced-builder/inputs/fluid.json.units.json": {
+      "sha256": "51301754988c4135318abcbccc35b1a39934c5e70b54cc202a31f06c68a4b3d3",
+      "bytes": 517
+    },
+    "validation/advanced-builder/inputs/parameters/Cu_u3.eam": {
+      "sha256": "3436c491a4c75ea8b7141adbc6ee382a118f5fdb47f609c2a660fc1eb772599f",
+      "bytes": 36588
+    },
+    "validation/advanced-builder/media.json": {
+      "sha256": "800dce2289f44dd2cc5442a8ade1f2854aab4e5be61aa60eb580171563c4cd55",
+      "bytes": 794
+    },
+    "validation/advanced-builder/package.json": {
+      "sha256": "bd92f88294c602a01f1b34ac3afbf3ac0a38271959f5e6f6896ac960c076f1c8",
+      "bytes": 1171
+    },
+    "validation/advanced-builder/results.json": {
+      "sha256": "dfa5b321b7b01f8fad9550ae584f597c42baff1cf7506a272c0ea344147bdcf3",
+      "bytes": 6040
+    },
+    "validation/advanced-builder/verification.json": {
+      "sha256": "c779d7f5b907c9ea4dae678377a7ebd0c97475d9e67948839bddd08433fd3682",
+      "bytes": 3155
+    },
+    "validation/advanced-builder/workbench-regression.json": {
+      "sha256": "d3d6ce9c8680539cbafacf1a16a18c546ba9700dcb6ad134e2baed225a6e08b6",
+      "bytes": 810
+    }
+  }
+}

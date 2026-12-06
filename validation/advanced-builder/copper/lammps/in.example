@@ -1,0 +1,17 @@
+units metal
+atom_style atomic
+boundary p p p
+read_data system.data
+pair_style eam
+pair_coeff * * "../../inputs/parameters/Cu_u3.eam"
+neighbor 0.3 bin
+neigh_modify every 1 delay 0 check yes
+fix integrate all nve
+timestep 0.001
+thermo 5
+thermo_style custom step pe ke etotal temp press
+compute_modify thermo_temp extra/dof 0
+thermo_modify norm no format float %.17g
+dump coordinates all custom 5 trajectory.dump id type xu yu zu
+dump_modify coordinates sort id format float %.17g
+run 1000

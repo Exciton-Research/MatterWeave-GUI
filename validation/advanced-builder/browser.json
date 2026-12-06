@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "viewport_picking": true,
+  "assigned_atom_properties": true,
+  "missing_coefficients_blocked": true,
+  "overlaps_blocked": true,
+  "deleted_particles": 1,
+  "replicated_particles": 126,
+  "surface_and_undo": true,
+  "actual_staged_steps": 15,
+  "units_preserved": true,
+  "examples_loaded": [
+    "fluid",
+    "copper",
+    "bonded"
+  ],
+  "bonded_form_edited": true,
+  "narrow_width": 390,
+  "page_errors": []
+}

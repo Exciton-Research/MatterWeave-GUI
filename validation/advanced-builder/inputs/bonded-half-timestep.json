@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "box": [
+    8,
+    8,
+    8
+  ],
+  "positions": [
+    [
+      3,
+      4,
+      4
+    ],
+    [
+      4.2,
+      4,
+      4
+    ]
+  ],
+  "masses": 1,
+  "potentials": {
+    "bonds": {
+      "bonds": [
+        [
+          0,
+          1
+        ]
+      ],
+      "stiffness": 2,
+      "length": 1
+    }
+  },
+  "dt": 0.0025,
+  "steps": 2000
+}

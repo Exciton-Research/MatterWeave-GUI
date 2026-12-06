@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "convention": "reduced",
+  "name": "Reduced units (k_B = 1)",
+  "time_unit": "reduced time",
+  "units": {
+    "potential": "reduced energy",
+    "kinetic": "reduced energy",
+    "total": "reduced energy",
+    "temperature": "reduced temperature",
+    "pressure": "reduced pressure",
+    "pxx": "reduced pressure",
+    "pyy": "reduced pressure",
+    "pzz": "reduced pressure",
+    "pxy": "reduced pressure",
+    "pxz": "reduced pressure",
+    "pyz": "reduced pressure"
+  },
+  "conversion": false
+}

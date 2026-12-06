@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "convention": "ev_angstrom_ps",
+  "name": "eV, angstrom, ps (k_B*T in eV)",
+  "time_unit": "ps",
+  "units": {
+    "potential": "eV",
+    "kinetic": "eV",
+    "total": "eV",
+    "temperature": "k_B*T (eV)",
+    "pressure": "eV/angstrom^3",
+    "pxx": "eV/angstrom^3",
+    "pyy": "eV/angstrom^3",
+    "pzz": "eV/angstrom^3",
+    "pxy": "eV/angstrom^3",
+    "pxz": "eV/angstrom^3",
+    "pyz": "eV/angstrom^3"
+  },
+  "conversion": false
+}

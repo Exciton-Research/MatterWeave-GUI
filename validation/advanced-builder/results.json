@@ -1,0 +1,145 @@
+{
+  "passed": true,
+  "examples": {
+    "fluid": {
+      "name": "Model Lennard-Jones fluid",
+      "particles": 64,
+      "convention": "reduced",
+      "runs": [
+        {
+          "steps": 1000,
+          "dt": 0.002,
+          "physical_duration": 2.0,
+          "recorded_frames": 201,
+          "observations": 1001,
+          "max_relative_total_energy_change": 0.0022424495808365057,
+          "input_sha256": "26530f4b3562ac55d1d0ae42bc431d9b1d0ba3d642d4f04184d1bfa02ef6e0fd",
+          "trajectory_sha256": "4b5189ce2fe678e7951cddb1392ab85ad5681871506e36ebbbbe84baf2a5c219",
+          "measurements_sha256": "1110707acbc587874326b26071b9088d96b833ec16a1dd8e5ce0ccc854bdfb27"
+        },
+        {
+          "steps": 2000,
+          "dt": 0.001,
+          "physical_duration": 2.0,
+          "recorded_frames": 201,
+          "observations": 2001,
+          "max_relative_total_energy_change": 0.0006612346047314493,
+          "input_sha256": "f0811575a8df6c728b43a32fd0d32ddc2e7b23863ce380390e1411f970689ce9",
+          "trajectory_sha256": "122594e27200147a3f51b9db15fe067c0ae02910b687788ed7cc137c87920b2d",
+          "measurements_sha256": "25bda3b473ff3fe82989ac1aee4e5ded10461593d327023d858c800acb5de40e"
+        }
+      ],
+      "lammps": {
+        "completed_steps": 1000,
+        "max_energy_difference_per_atom": 7.953360192658465e-14,
+        "endpoint_coordinate_rms": 9.103972542558127e-14,
+        "matched": true,
+        "temperature_convention": "3N degrees of freedom; source extra/dof 0",
+        "source_input_sha256": "6443d5ca878c4f2860b3d34f1cf1648c12f1d572ec406fa19999fae5b0fd9a22"
+      },
+      "media": {
+        "frames": 201,
+        "gif_frames": 60,
+        "trajectory_sha256": "4b5189ce2fe678e7951cddb1392ab85ad5681871506e36ebbbbe84baf2a5c219",
+        "interpolation": false
+      }
+    },
+    "copper": {
+      "name": "Copper FCC crystal",
+      "particles": 108,
+      "convention": "ev_angstrom_ps",
+      "runs": [
+        {
+          "steps": 1000,
+          "dt": 0.001,
+          "physical_duration": 1.0,
+          "recorded_frames": 201,
+          "observations": 1001,
+          "max_relative_total_energy_change": 2.8339980250636586e-06,
+          "input_sha256": "c22724c7c3b3848e09ad970acb722a9802f9c5e695a68daaceca61e0ad1a920d",
+          "trajectory_sha256": "572cab41c76c100770568eb8d10842196001693d6df136c39cbdb9bc4f8d520e",
+          "measurements_sha256": "2737a1fc584b2b8c4442e90b41f17d3fa55e3df9e7bd19876c7f3e325b449f02"
+        },
+        {
+          "steps": 2000,
+          "dt": 0.0005,
+          "physical_duration": 1.0,
+          "recorded_frames": 201,
+          "observations": 2001,
+          "max_relative_total_energy_change": 7.281124206816389e-07,
+          "input_sha256": "b910f620fee9c732bd09d92b30ae52971b1b4f895048b38da4d16f272d5b4d56",
+          "trajectory_sha256": "29d3f6c2aaf32c6f80e2102459d83f1a58e4e367b19919d5ae158d8c9b08031f",
+          "measurements_sha256": "11349589e4d0fc75276e3c54b0a7b917d0a4ca133a05d1f5c23f85f14106f9e7"
+        }
+      ],
+      "lammps": {
+        "completed_steps": 1000,
+        "max_energy_difference_per_atom": 4.632212309203439e-12,
+        "endpoint_coordinate_rms": 1.0807295318641453e-14,
+        "matched": true,
+        "temperature_convention": "3N degrees of freedom; source extra/dof 0",
+        "source_input_sha256": "d92d4bb533ed236a30d04eb445ed762da28b1e450521725246fb7a2ee14b4127"
+      },
+      "media": {
+        "frames": 201,
+        "gif_frames": 60,
+        "trajectory_sha256": "572cab41c76c100770568eb8d10842196001693d6df136c39cbdb9bc4f8d520e",
+        "interpolation": false
+      }
+    },
+    "bonded": {
+      "name": "Harmonic bonded molecule",
+      "particles": 2,
+      "convention": "reduced",
+      "runs": [
+        {
+          "steps": 1000,
+          "dt": 0.005,
+          "physical_duration": 5.0,
+          "recorded_frames": 201,
+          "observations": 1001,
+          "max_relative_total_energy_change": 2.4999985000044578e-05,
+          "input_sha256": "386299ca4f7861d59e643e7a97b15c2807efe76e1e96e16e70ce59d35b8489e7",
+          "trajectory_sha256": "556eb3645402b003476cf8575178783e97e57171d6056144a2fd770d454b384f",
+          "measurements_sha256": "a2bab240f24a87324b84047b813c378bc6334d44f5240434e7dc74f380036b35",
+          "max_analytic_separation_error": 6.595779677209812e-06
+        },
+        {
+          "steps": 2000,
+          "dt": 0.0025,
+          "physical_duration": 5.0,
+          "recorded_frames": 201,
+          "observations": 2001,
+          "max_relative_total_energy_change": 6.249995000012776e-06,
+          "input_sha256": "2fbf9fe165fead70392daededdf63a112d63ec16a5d5b5029330ec5e5e3dbc72",
+          "trajectory_sha256": "9cf7d32ff92b70de8036a7fd706529f26f8cfc1d1898a175393d305006f96c53",
+          "measurements_sha256": "3c0a6bc1c56b3c1da672e785df1bc812b4e1b8825eaac1a34c5740cbdea7d497",
+          "max_analytic_separation_error": 1.6489340347591863e-06
+        }
+      ],
+      "analytic_error_ratio_primary_over_half": 4.000026403829473,
+      "lammps": {
+        "completed_steps": 1000,
+        "max_energy_difference_per_atom": 2.4868995751603507e-14,
+        "endpoint_coordinate_rms": 0.0,
+        "matched": true,
+        "temperature_convention": "3N degrees of freedom; source extra/dof 0",
+        "source_input_sha256": "e50c920b7b3f434e0116cb3d1b5effdc302535a13c84a47943f153905f94db3e"
+      },
+      "media": {
+        "frames": 201,
+        "gif_frames": 60,
+        "trajectory_sha256": "556eb3645402b003476cf8575178783e97e57171d6056144a2fd770d454b384f",
+        "interpolation": false
+      }
+    }
+  },
+  "software_scope": "Short reproducible demonstrations, not equilibrium or real-material validation.",
+  "program_sha256": "f2c5d6673adcf2c77412fd7242d10cba934d59c93b538c41e937e0671da295fc",
+  "criteria": {
+    "energy_difference_per_atom": 1e-05,
+    "endpoint_position_rms": 0.0005,
+    "analytic_bond_error": 0.0001
+  },
+  "lammps_executable_sha256": "ced9101056e5df4f4a9c7d975c523c4379d2440ad30b5770686ebbc6f1e86b88"
+}

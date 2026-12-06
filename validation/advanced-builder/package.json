@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "distributions": {
+    "matterweave_gui-0.2.0-py3-none-any.whl": {
+      "sha256": "a093c3e9cbb05dd51314ef814506c88356fce8891e154f7d37093417836b0ebf",
+      "bytes": 550902
+    },
+    "matterweave_gui-0.2.0.tar.gz": {
+      "sha256": "c15e2810ba214fca3dcc0ef70b978a7e6bed6bd457bb66aeef2138cef47debb0",
+      "bytes": 12419374
+    }
+  },
+  "module_assets_checked": 53,
+  "source_files_checked": 142,
+  "node_runtime_absent": true,
+  "installed": {
+    "without_tk_import": true,
+    "bundled_copper_ran": true,
+    "explicit_units_preserved": true,
+    "stage_source_frames_retained": true,
+    "stage_playback_steps": 6,
+    "builder_particles": 108,
+    "builder_steps": 12,
+    "builder_frames": 4,
+    "completed_step": 40,
+    "coordinate_frames": 5,
+    "scalar_rows": 41,
+    "resumed_step": 42,
+    "checkpoint_input_unchanged": true,
+    "analysis_observations": 30
+  },
+  "scope": "Exact runtime, bundled examples and recursive frontend assets in fresh wheel/source archives. Isolated installed copper, explicit units, staged playback, model-fluid simulation and unchanged-input checkpoint continuation; no external release publication."
+}

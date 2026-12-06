@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "python_tests": {
+    "total": 69,
+    "passed": 61,
+    "skipped": 8
+  },
+  "frontend_tests": 5,
+  "typecheck": true,
+  "bundled_frontend_sources": 23,
+  "static_assets": 25,
+  "sha256": {
+    "matterweave_gui/__init__.py": "89f019b7fa18f94fbdd9de7b03d78150826187095c8278be459e6b8f825c3235",
+    "matterweave_gui/__main__.py": "cbef3be389c37d877dcf47f4c8afe29bed07ff32a9eed00fd9061c4334ff13c5",
+    "matterweave_gui/app.py": "e1131107ec696250fc3138b3d2e64f643b71c6f21bee38e6bf569976ed0ba090",
+    "matterweave_gui/builder.py": "aa965eb12d14779a8e83c985a3079c60259827666694f7c4354dac2b3074ea3c",
+    "matterweave_gui/curvature.py": "73d4ad5e406fcc40ccd1be2701666e6536cf4a62de65592c38ce39ccacb4abbf",
+    "matterweave_gui/curvature_view.py": "523d5b3141ad2d7868dbc2f471aa4bec65de89dbaa35980df57305ced90ad50a",
+    "matterweave_gui/editor.py": "76c03b0e9903b3468f82a0d2ef3c7bc7e9b9971e812fd6b39aab7bac3dee1c46",
+    "matterweave_gui/examples.py": "3ba2701b38bcc7c0cc837be66b341a67f94a3a90b7f713a6f65714ff3ab9cc1c",
+    "matterweave_gui/media.py": "6c6fb620280cbf117c03f1f2b6d0a2bf7cf0df67e404f74d9a1f3b595d7208b9",
+    "matterweave_gui/playback.py": "b3ce93e5fd58092020e9c17624731dd22ce12b18c0e4c3a07b497a59ee33748c",
+    "matterweave_gui/preflight.py": "312d0ba69bf00e5f8dd54f83b91cbead20791fad0acdd7459c999c12e1e8a24f",
+    "matterweave_gui/results.py": "ce94cb426c9c34f25a6dd8699dbc5acd8dc925aa2d8b87067f0fa243b463cc02",
+    "matterweave_gui/science.py": "b0eb6b5d97868e912243254f76cd0e67afa2077d22a18ac11b165fb229ec582d",
+    "matterweave_gui/session.py": "832e78b9826cba8bdaf779ab1cba332800e03a39412d11f6c575d2d76c85bd47",
+    "matterweave_gui/stage_frames.py": "9688f85fde46a99438e7a6ad47a8d3675b4961f0bc0336940573ad2677944fd3",
+    "matterweave_gui/studies.py": "7de3d5091f4acbd9f6c6783f80a192e8346db75308e29477f8abaae878c5131c",
+    "matterweave_gui/trajectory.py": "81081eaf101584de8e69142a3b7a045f266d4aa1f6473df25ba0d5a4c333a884",
+    "matterweave_gui/units.py": "661f139d6d974b483bc5e3cea566905e511087188d61ebd50fb8cf3d44aa3aae",
+    "matterweave_gui/webserver.py": "ff28b9ae68722a5210a75d367cdb3e20ed37ff3955a5981ca861c776020d849b",
+    "matterweave_gui/workspace.py": "c139a1b05b9836654f86960d7abf67663dbce291f8f713c027644dc2b74b0dff",
+    "frontend/src/components/GuidedEditor.tsx": "794d9142a35d460da84363569fdd83f2e87a628493582507f0c24e71c9c5bf83",
+    "frontend/src/components/SystemBuilder.tsx": "1bdc5a86a24fe64b80d305734dc1cdd9aaf5defdeaad2db5f60ffc780641c961",
+    "tests/test_editor.py": "0d4de46b3a605230bdc15e64f3787911c7bc045fb8ef57d8f2110dafd4724dee",
+    "tests/test_stage_frames.py": "7e55e4421e7a79ef4f4a4e659656303469e2b9ceba69ba77bb2894d79ee0505e",
+    "tests/browser_advanced_builder.mjs": "163ffb992b7fea099208852c83d9aa42c0c5e3c7b512b3bc16d5ecd7eb4d2bcb",
+    "experiments/builder_examples.py": "f2c5d6673adcf2c77412fd7242d10cba934d59c93b538c41e937e0671da295fc",
+    "experiments/verify_builder_examples.py": "49e1583828877eb2034021254226f30711cae92fcba179646a62fae041b70a8e",
+    "matterweave_gui/web/frontend-manifest.json": "2fa91d3cb158ef3a29f4f32c67c337e729b42650863893c15518feb852460696"
+  }
+}
