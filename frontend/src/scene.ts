@@ -10,6 +10,7 @@ export class ParticleScene {
   gl: WebGLRenderingContext | null;
   mode: string;
   ctx: CanvasRenderingContext2D | null = null;
+  selected = new Set<number>();
   program: WebGLProgram | null = null;
   position: WebGLBuffer | null = null;
   color: WebGLBuffer | null = null;
@@ -20,6 +21,7 @@ export class ParticleScene {
     options: {
       compatibility?: boolean;
       onContextLost?: () => void;
+      onPick?: (row: number) => void;
     } = {},
   ) {
     this.canvas = canvas;
@@ -52,17 +54,28 @@ export class ParticleScene {
     if (this.gl) this.setupGL();
     else this.ctx = canvas.getContext("2d");
     let drag: [number, number] | null = null;
+    let down: [number, number] | null = null;
     canvas.addEventListener(
       "pointerdown",
       (e) => {
         drag = [e.clientX, e.clientY];
+        down = drag;
         canvas.setPointerCapture(e.pointerId);
       },
       { signal: this.controller.signal },
     );
     canvas.addEventListener(
       "pointerup",
-      () => {
+      (event) => {
+        if (
+          down &&
+          Math.hypot(event.clientX - down[0], event.clientY - down[1]) < 4 &&
+          options.onPick
+        ) {
+          const row = this.pick(event.clientX, event.clientY);
+          if (row != null) options.onPick(row);
+        }
+        down = null;
         drag = null;
       },
       { signal: this.controller.signal },
@@ -142,6 +155,36 @@ export class ParticleScene {
     this.frame = frame;
     this.draw();
   }
+  setSelection(rows: number[]) {
+    this.selected = new Set(rows);
+    this.draw();
+  }
+  pick(clientX: number, clientY: number): number | null {
+    if (!this.frame) return null;
+    const rect = this.canvas.getBoundingClientRect();
+    const { positions, extent } = this.geometry();
+    const radius =
+      Math.max(3, Math.min(17, 140 / Math.cbrt(positions.length))) * this.zoom +
+      3;
+    const hits = positions
+      .map((p, i) => ({
+        row: i,
+        z: p[2],
+        distance: Math.hypot(
+          rect.left +
+            rect.width / 2 +
+            (p[0] * rect.height) / (extent * 2) -
+            clientX,
+          rect.top +
+            rect.height / 2 -
+            (p[1] * rect.height) / (extent * 2) -
+            clientY,
+        ),
+      }))
+      .filter((p) => p.distance <= radius)
+      .sort((a, b) => a.z - b.z || a.distance - b.distance);
+    return hits[0]?.row ?? null;
+  }
   geometry() {
     const f = this.frame!,
       bounds = f.corners?.length ? f.corners : f.positions;
@@ -168,8 +211,10 @@ export class ParticleScene {
       [0.95, 0.53, 0.6],
     ];
     const types = [...new Set(f.labels)],
-      colors = f.labels.map(
-        (label) => palette[types.indexOf(label) % palette.length],
+      colors = f.labels.map((label, index) =>
+        this.selected.has(index)
+          ? [1, 1, 0.5]
+          : palette[types.indexOf(label) % palette.length],
       );
     const positions = f.positions.map(rotate),
       edges: Vector[] = [];

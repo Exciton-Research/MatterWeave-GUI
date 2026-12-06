@@ -1128,6 +1128,64 @@ td {
   color: var(--red);
   overflow-wrap: anywhere;
 }
+.guided-editor {
+  margin-top: 18px;
+}
+.guided-editor details {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.guided-editor summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.guided-table {
+  max-height: 330px;
+  overflow: auto;
+  margin: 14px 0;
+}
+.guided-table table {
+  width: 100%;
+  min-width: 540px;
+}
+.guided-table input {
+  min-width: 65px;
+  padding: 7px;
+}
+.guided-table input[type="checkbox"] {
+  min-width: auto;
+  width: auto;
+}
+.guided-table th {
+  position: sticky;
+  top: 0;
+  background: var(--raised);
+}
+.atom-selected td {
+  background: #3a3824;
+  color: #fff3aa;
+}
+.guided-stage {
+  padding: 14px;
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.preflight {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.preflight-error {
+  color: var(--red);
+}
+.preflight-warning {
+  color: var(--amber);
+}
+.preflight-info {
+  color: var(--muted);
+}
 @media (max-width: 1000px) {
   .builder-layout {
     grid-template-columns: minmax(0, 1fr);

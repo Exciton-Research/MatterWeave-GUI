@@ -88,6 +88,26 @@ export interface ModelPreview {
   stages: [string, number][];
   warnings: string[];
   frame: RecordedFrame;
+  atoms: {
+    row: number;
+    position: Vector;
+    type: number;
+    mass: number;
+    charge: number;
+  }[];
+  preflight: {
+    blocking: boolean;
+    tested_pairs: number;
+    pair_check_complete: boolean;
+    scope: string;
+    issues: {
+      code: string;
+      level: "info" | "warning" | "error";
+      message: string;
+      stage?: string;
+      pairs?: { rows: number[]; distance: number }[];
+    }[];
+  };
 }
 export interface Statistics {
   mean: number;

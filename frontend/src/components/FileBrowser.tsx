@@ -71,7 +71,9 @@ export function FileBrowser({
         item.directory ||
         (mode === "structure" && !item.name.endsWith(".json")) ||
         (mode === "checkpoint" && item.name.endsWith(".npz")) ||
-        (mode === "input" && item.name.endsWith(".json")),
+        (mode === "input" &&
+          item.name.endsWith(".json") &&
+          !item.name.endsWith(".json.units.json")),
     ) ?? [];
   return (
     <dialog

@@ -5,14 +5,26 @@ import { api } from "../api";
 import { ParticleScene } from "../scene";
 import type { BrowseMode, ModelPreview } from "../types";
 import { FileBrowser } from "./FileBrowser";
+import { GuidedEditor } from "./GuidedEditor";
+import type { EditedDraft } from "./GuidedEditor";
 
 type Draft = { document: string };
 
-function InitialStructure({ preview }: { preview: ModelPreview | null }) {
+function InitialStructure({
+  preview,
+  selected,
+  onPick,
+}: {
+  preview: ModelPreview | null;
+  selected: number[];
+  onPick: (row: number) => void;
+}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<ParticleScene | null>(null);
   const [compatibility, setCompatibility] = useState(false);
   const [renderer, setRenderer] = useState("pending");
+  const pick = useRef(onPick);
+  pick.current = onPick;
   useEffect(() => {
     if (!canvas.current) return;
     let view: ParticleScene;
@@ -22,6 +34,7 @@ function InitialStructure({ preview }: { preview: ModelPreview | null }) {
           compatibility ||
           new URLSearchParams(location.search).get("renderer") === "canvas",
         onContextLost: () => setCompatibility(true),
+        onPick: (row) => pick.current(row),
       });
     } catch (error) {
       if (compatibility) throw error;
@@ -38,6 +51,9 @@ function InitialStructure({ preview }: { preview: ModelPreview | null }) {
   useEffect(() => {
     scene.current?.setFrame(preview?.frame ?? null);
   }, [preview, compatibility]);
+  useEffect(() => {
+    scene.current?.setSelection(selected);
+  }, [selected, compatibility]);
   return (
     <div className="builder-preview">
       <div className="dialog-head">
@@ -87,6 +103,30 @@ export function SystemBuilder({
   const [browse, setBrowse] = useState<BrowseMode | null>(null);
   const [preview, setPreview] = useState<ModelPreview | null>(null);
   const [saved, setSaved] = useState("");
+  const [convention, setConvention] = useState("reduced");
+  const [selected, setSelected] = useState<number[]>([]);
+  const [history, setHistory] = useState<
+    { document: string; convention: string }[]
+  >([]);
+  const [examples, setExamples] = useState<
+    { id: string; name: string; description: string }[]
+  >([]);
+  useEffect(() => {
+    if (!ready) return;
+    let live = true;
+    void api<{ examples: { id: string; name: string; description: string }[] }>(
+      "builder/examples",
+    )
+      .then((value) => {
+        if (live) setExamples(value.examples);
+      })
+      .catch((error) => {
+        if (live) setError(String(error));
+      });
+    return () => {
+      live = false;
+    };
+  }, [ready]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -115,6 +155,7 @@ export function SystemBuilder({
     setSaved("");
     setMessage("");
     setError("");
+    setSelected([]);
   }
   function destination(value: string) {
     setPath(value);
@@ -122,6 +163,13 @@ export function SystemBuilder({
     setSaved("");
     setMessage("");
     setError("");
+  }
+  function applyDraft(result: EditedDraft) {
+    if (text)
+      setHistory((old) => [...old.slice(-11), { document: text, convention }]);
+    edit(result.document);
+    setPreview(result.preview);
+    setMessage(result.report);
   }
   async function act(task: () => Promise<void>) {
     setBusy(true);
@@ -144,6 +192,7 @@ export function SystemBuilder({
     const result = await api<ModelPreview>("builder/preview", {
       path,
       document: draft,
+      convention,
     });
     setPreview(result);
     setMessage(
@@ -174,10 +223,15 @@ export function SystemBuilder({
     await validate(result.document);
   }
   async function load(value: string) {
-    const result = await api<Draft & { path: string }>("builder/load", {
-      path: value,
-    });
+    const result = await api<Draft & { path: string; convention: string }>(
+      "builder/load",
+      {
+        path: value,
+      },
+    );
     edit(result.document);
+    setConvention(result.convention || "unspecified");
+    setHistory([]);
     setPath(result.path.replace(/\.json$/i, "-copy.json"));
     setMessage(
       "Loaded into the editor. Save under a new name to keep the original input.",
@@ -197,8 +251,10 @@ export function SystemBuilder({
       options: JSON.parse(options),
     });
     edit(result.document);
+    setConvention("unspecified");
+    setHistory([]);
     setMessage(
-      "Structure import drafted with no interactions. Configure potentials and units in JSON, then validate.",
+      "Structure import drafted with no interactions. Choose its unit convention, configure potentials, then validate.",
     );
   }
   function download() {
@@ -259,11 +315,41 @@ export function SystemBuilder({
                   preview.stages.map(([name]) => name).join(" > ")
                 : ""}
             </p>
-            {preview.warnings.map((warning) => (
-              <p className="muted small" key={warning}>
-                {warning}
-              </p>
-            ))}
+            {preview.warnings
+              .filter((warning) => !warning.startsWith("No interactions"))
+              .map((warning) => (
+                <p className="muted small" key={warning}>
+                  {warning}
+                </p>
+              ))}
+            <div id="builder-preflight" className="preflight">
+              <strong>
+                Scientific preflight{" "}
+                {preview.preflight.blocking
+                  ? ": fix errors before saving"
+                  : ": no blocking issue found"}
+              </strong>
+              {preview.preflight.issues.map((issue, i) => (
+                <div className={`preflight-${issue.level}`} key={i}>
+                  <p>
+                    <strong>{issue.level.toUpperCase()}</strong>
+                    {issue.stage ? ` [${issue.stage}]` : ""}: {issue.message}
+                  </p>
+                  {issue.pairs?.length ? (
+                    <button
+                      onClick={() =>
+                        setSelected([
+                          ...new Set(issue.pairs!.flatMap((p) => p.rows)),
+                        ])
+                      }
+                    >
+                      Select affected atoms
+                    </button>
+                  ) : null}
+                </div>
+              ))}
+              <p className="muted small">{preview.preflight.scope}</p>
+            </div>
           </>
         )}
       </div>
@@ -272,12 +358,69 @@ export function SystemBuilder({
           <aside className="panel builder-controls">
             <div className="panel-heading">Create a draft</div>
             <div className="panel-body">
+              <label htmlFor="builder-units">Numerical unit convention</label>
+              <select
+                id="builder-units"
+                value={convention}
+                onChange={(e) => {
+                  setConvention(e.target.value);
+                  setPreview(null);
+                  setSaved("");
+                  setSelected([]);
+                }}
+              >
+                <option value="unspecified">
+                  Unspecified: review units before running
+                </option>
+                <option value="reduced">Reduced units (k_B = 1)</option>
+                <option value="ev_angstrom_ps">
+                  eV, angstrom, ps (temperature = k_B*T in eV)
+                </option>
+              </select>
+              <p className="muted small">
+                Labels never convert values. For eV/angstrom/ps, mass is
+                eV*ps^2/angstrom^2 and pressure is eV/angstrom^3.
+              </p>
+              <details>
+                <summary>Worked examples</summary>
+                {examples.map((example) => (
+                  <article className="builder-example" key={example.id}>
+                    <h3>{example.name}</h3>
+                    <p className="muted small">{example.description}</p>
+                    <button
+                      id={`builder-example-${example.id}`}
+                      onClick={() =>
+                        void act(async () => {
+                          const result = await api<
+                            Draft & {
+                              convention: string;
+                              preview: ModelPreview;
+                              description: string;
+                            }
+                          >("builder/example", { path, name: example.id });
+                          if (text)
+                            setHistory((old) => [
+                              ...old.slice(-11),
+                              { document: text, convention },
+                            ]);
+                          edit(result.document);
+                          setConvention(result.convention);
+                          setPreview(result.preview);
+                          setMessage(result.description);
+                        })
+                      }
+                    >
+                      Load {example.name}
+                    </button>
+                  </article>
+                ))}
+              </details>
               <p className="muted small">
                 Generation and import replace the editor draft. Files are kept
                 until you save under a new name.
               </p>
               <details open>
-                <summary>Model lattice (reduced units)</summary>
+                <summary>Model lattice (input units)</summary>
                 <label htmlFor="build-lattice">Lattice</label>
                 <select
                   id="build-lattice"
@@ -318,7 +461,10 @@ export function SystemBuilder({
                 )}
                 <div className="two-fields">
                   {parameter("mass", "Particle mass")}
-                  {parameter("temperature", "Initial temperature (k_B = 1)")}
+                  {parameter(
+                    "temperature",
+                    "Initial temperature (k_B*T in input energy units)",
+                  )}
                 </div>
                 {parameter(
                   "seed",
@@ -375,7 +521,7 @@ export function SystemBuilder({
                   Generate lattice draft
                 </button>
                 <p className="muted small">
-                  Model coordinates and thermal energy use reduced units. This
+                  Default coordinates and thermal energy use reduced units. This
                   does not assign a real material or force field. Up to 10,000
                   particles.
                 </p>
@@ -466,6 +612,8 @@ export function SystemBuilder({
                             "Choose a JSON file no larger than 2 MiB",
                           );
                         edit(await file.text());
+                        setConvention("unspecified");
+                        setHistory([]);
                         setMessage(
                           "Local draft loaded. Relative dependency paths refer to the save directory on the server.",
                         );
@@ -515,7 +663,45 @@ export function SystemBuilder({
             </div>
           </aside>
           <div className="builder-main">
-            <InitialStructure preview={preview} />
+            <InitialStructure
+              preview={preview}
+              selected={selected}
+              onPick={(row) =>
+                setSelected((old) =>
+                  old.includes(row)
+                    ? old.filter((i) => i !== row)
+                    : [...old, row],
+                )
+              }
+            />
+            <div className="builder-actions">
+              <button
+                id="builder-undo"
+                disabled={!history.length}
+                onClick={() => {
+                  const previous = history.at(-1)!;
+                  setHistory(history.slice(0, -1));
+                  edit(previous.document);
+                  setConvention(previous.convention);
+                  setMessage(
+                    "Restored the previous draft. Validate to refresh the preview.",
+                  );
+                }}
+              >
+                Undo last guided edit
+              </button>
+            </div>
+            <GuidedEditor
+              text={text}
+              path={path}
+              convention={convention}
+              preview={preview}
+              selected={selected}
+              onSelection={setSelected}
+              onDraft={applyDraft}
+              run={act}
+              arrays={arrays}
+            />
             <div className="panel builder-editor">
               <div className="panel-heading">Full run-file editor</div>
               <div className="panel-body">
@@ -580,12 +766,12 @@ export function SystemBuilder({
                   <button
                     id="builder-save"
                     className="primary"
-                    disabled={!text || !!saved}
+                    disabled={!text || !!saved || !!preview?.preflight.blocking}
                     onClick={() =>
                       void act(async () => {
                         const result = await api<
                           ModelPreview & { path: string }
-                        >("builder/save", { path, document: text });
+                        >("builder/save", { path, document: text, convention });
                         setPreview(result);
                         setSaved(result.path);
                         setMessage(
@@ -599,7 +785,7 @@ export function SystemBuilder({
                   <button
                     id="builder-use"
                     className="primary"
-                    disabled={!saved}
+                    disabled={!saved || !!preview?.preflight.blocking}
                     onClick={() => void act(() => onUse(saved))}
                   >
                     Use in simulation
