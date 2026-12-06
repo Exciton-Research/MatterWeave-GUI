@@ -1,13 +1,15 @@
 include README.md pyproject.toml Makefile
 recursive-include docs *.md *.png *.json
 recursive-include docs/builder-examples *.gif *.mp4
-include experiments/*.py experiments/protocol.json
+recursive-include docs/browser-workbench *.gif *.mp4
+include experiments/*.py experiments/*.mjs experiments/protocol.json
 include experiments/requirements.txt
 recursive-include tests *.py *.mjs
 recursive-include validation/workbench *.md *.json *.log
 recursive-include validation/react-workbench *.md *.log
 include validation/react-workbench/validation.json validation/react-workbench/browser.json validation/react-workbench/development-browser.json
 recursive-include validation/system-builder *.md *.json
+recursive-include validation/browser-documentation *.md *.json
 recursive-include validation/browser-analysis *.md *.json *.log
 recursive-include validation/advanced-builder *.md *.json *.gz *.eam *.data *.example
 recursive-include matterweave_gui/web *

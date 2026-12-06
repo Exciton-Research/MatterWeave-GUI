@@ -1,0 +1,403 @@
+{
+  "browser_video": {
+    "played": true,
+    "width": 1280,
+    "height": 800,
+    "duration": 22.64,
+    "seek_seconds": 20.017012,
+    "decoded_frames": 535,
+    "error": null
+  },
+  "source_archive": {
+    "passed": true,
+    "source_archive": "matterweave_gui-0.2.0.tar.gz",
+    "sha256": "dfdcd65443f79a2d02c8c52533bc753b1a4c1c39967f16dee4fb14bfc434675d",
+    "bytes": 16699432,
+    "exact_files_checked": 17,
+    "legacy_runtime_modules_absent": true
+  },
+  "schema": "matterweave-browser-documentation-verification-v1",
+  "passed": true,
+  "gui_commit": "f6555217c640dfb913c4e08bc40fa375fcc4b1cc",
+  "screenshots": 11,
+  "artifacts": {
+    "builder.png": {
+      "sha256": "20381d71f65c730df76b116be4dd7d21083d89547f5370f3a6b58bc8eee667a6",
+      "bytes": 257040
+    },
+    "copper.png": {
+      "sha256": "119d2e166e51572343330d21ee78372e77f15098896a58889f34e6c712d6824d",
+      "bytes": 643112
+    },
+    "curvature.png": {
+      "sha256": "d55dc7f5a980efdbe9268ccc2b580b531f25a03971cb8c318c8505f5d3af0a0b",
+      "bytes": 68199
+    },
+    "earlier-curvature.png": {
+      "sha256": "9dd46815d743b8dd355f614d231f9641e5bfccbb41c1889fa2e315d3505c049d",
+      "bytes": 77672
+    },
+    "filters.png": {
+      "sha256": "e66f5f8183c1cf4a90854ca3b887a627cb60340a319b2c94c75d6f9373eabe23",
+      "bytes": 88177
+    },
+    "fluid.png": {
+      "sha256": "bbaa644e51a3548059c053dde5da083fe98b9adbe30d636040d9d6808806df0f",
+      "bytes": 396960
+    },
+    "guided-stages.png": {
+      "sha256": "90d52f12e677cd40aaf98c6da50e838aeafdee4b9282b8e19c273680ec05ef86",
+      "bytes": 44768
+    },
+    "paired-conditions.png": {
+      "sha256": "d40cf52478b386e722d861a6dffd6472114db5825d439a91f7ac47119f2096de",
+      "bytes": 98395
+    },
+    "paired-timesteps.png": {
+      "sha256": "c8ed281b3aba38bd4a5ca4b42f1e2f59d250ec5921e2c3f15667f4227510fae0",
+      "bytes": 100008
+    },
+    "sampling.png": {
+      "sha256": "c9cb76e59b80fd181f4534d134e388c3e2792a284a7df6b7c7a80d7225f11994",
+      "bytes": 104985
+    },
+    "states.png": {
+      "sha256": "852de28b407e5bbde3d68c95363a7eb976f6f9850449ee19412b09ba1119619f",
+      "bytes": 87744
+    },
+    "walkthrough.gif": {
+      "sha256": "a9c2656791a3bc80bfade60b4516fb7927b0b4da6864d47977958974632436a4",
+      "bytes": 1474264
+    },
+    "walkthrough.mp4": {
+      "sha256": "b9f93ff217449fe42a5a1df28c9dd77ed6274abd4d06dec5cf378d11321fde4f",
+      "bytes": 862733
+    }
+  },
+  "media": {
+    "raw_video": "raw-video/page@2dd2c6001cc480580e00d9071d5f1aca.webm",
+    "demo": "matterweave-gui/build/docs-browser-refresh/capture-4/run",
+    "steps": 1500,
+    "particles": 64,
+    "frames": 151,
+    "kind": "Actual screen recording of the browser workflow; playback uses recorded coordinates, not real-time simulation pacing.",
+    "raw_sha256": "d702ac4046ebe13ba031cc188ff77fe8c5d139b20a65e06cdadfb3f6549a6916",
+    "mp4_frames": 566,
+    "mp4_seconds": 22.64,
+    "gif_frames": 60,
+    "gif_size": [
+      768,
+      480
+    ],
+    "mp4_trim_start_seconds": 1,
+    "gif_source_start_seconds": 2,
+    "gif_source_duration_seconds": 20,
+    "gif_fps": 3,
+    "mp4_decode_verified": true
+  },
+  "current_readme_and_docs_image_audit": {
+    "matterweave-gui": {
+      "documents": 5,
+      "image_references": 25,
+      "images": [
+        {
+          "document": "README.md",
+          "image": "docs/browser-workbench/fluid.png",
+          "sha256": "bbaa644e51a3548059c053dde5da083fe98b9adbe30d636040d9d6808806df0f"
+        },
+        {
+          "document": "README.md",
+          "image": "docs/browser-workbench/walkthrough.gif",
+          "sha256": "a9c2656791a3bc80bfade60b4516fb7927b0b4da6864d47977958974632436a4"
+        },
+        {
+          "document": "README.md",
+          "image": "docs/browser-workbench/builder.png",
+          "sha256": "20381d71f65c730df76b116be4dd7d21083d89547f5370f3a6b58bc8eee667a6"
+        },
+        {
+          "document": "README.md",
+          "image": "docs/builder-examples/fluid.gif",
+          "sha256": "8814413360d49e7eae5f74c5ef6d937b1567d260cb462365080e9c73d8dfbe25"
+        },
+        {
+          "document": "README.md",
+          "image": "docs/builder-examples/copper.gif",
+          "sha256": "a47dbcbe99c98898bbe357e3cfa29120b17e274fcf2c9c2e3cc82a31d464015c"
+        },
+        {
+          "document": "README.md",
+          "image": "docs/builder-examples/bonded.gif",
+          "sha256": "57e5a88491086f6c84720a8a90887eb91a3b4da961f5d5325ecb5ab600cb10ab"
+        },
+        {
+          "document": "README.md",
+          "image": "docs/browser-workbench/curvature.png",
+          "sha256": "d55dc7f5a980efdbe9268ccc2b580b531f25a03971cb8c318c8505f5d3af0a0b"
+        },
+        {
+          "document": "README.md",
+          "image": "docs/browser-workbench/copper.png",
+          "sha256": "119d2e166e51572343330d21ee78372e77f15098896a58889f34e6c712d6824d"
+        },
+        {
+          "document": "docs/analysis.md",
+          "image": "docs/browser-workbench/walkthrough.gif",
+          "sha256": "a9c2656791a3bc80bfade60b4516fb7927b0b4da6864d47977958974632436a4"
+        },
+        {
+          "document": "docs/analysis.md",
+          "image": "docs/browser-workbench/curvature.png",
+          "sha256": "d55dc7f5a980efdbe9268ccc2b580b531f25a03971cb8c318c8505f5d3af0a0b"
+        },
+        {
+          "document": "docs/analysis.md",
+          "image": "docs/browser-workbench/earlier-curvature.png",
+          "sha256": "9dd46815d743b8dd355f614d231f9641e5bfccbb41c1889fa2e315d3505c049d"
+        },
+        {
+          "document": "docs/analysis.md",
+          "image": "docs/browser-workbench/filters.png",
+          "sha256": "e66f5f8183c1cf4a90854ca3b887a627cb60340a319b2c94c75d6f9373eabe23"
+        },
+        {
+          "document": "docs/analysis.md",
+          "image": "docs/browser-workbench/states.png",
+          "sha256": "852de28b407e5bbde3d68c95363a7eb976f6f9850449ee19412b09ba1119619f"
+        },
+        {
+          "document": "docs/analysis.md",
+          "image": "docs/browser-workbench/paired-conditions.png",
+          "sha256": "d40cf52478b386e722d861a6dffd6472114db5825d439a91f7ac47119f2096de"
+        },
+        {
+          "document": "docs/analysis.md",
+          "image": "docs/browser-workbench/paired-timesteps.png",
+          "sha256": "c8ed281b3aba38bd4a5ca4b42f1e2f59d250ec5921e2c3f15667f4227510fae0"
+        },
+        {
+          "document": "docs/analysis.md",
+          "image": "docs/browser-workbench/sampling.png",
+          "sha256": "c9cb76e59b80fd181f4534d134e388c3e2792a284a7df6b7c7a80d7225f11994"
+        },
+        {
+          "document": "docs/builder-examples.md",
+          "image": "docs/builder-examples/fluid.gif",
+          "sha256": "8814413360d49e7eae5f74c5ef6d937b1567d260cb462365080e9c73d8dfbe25"
+        },
+        {
+          "document": "docs/builder-examples.md",
+          "image": "docs/builder-examples/copper.gif",
+          "sha256": "a47dbcbe99c98898bbe357e3cfa29120b17e274fcf2c9c2e3cc82a31d464015c"
+        },
+        {
+          "document": "docs/builder-examples.md",
+          "image": "docs/builder-examples/bonded.gif",
+          "sha256": "57e5a88491086f6c84720a8a90887eb91a3b4da961f5d5325ecb5ab600cb10ab"
+        },
+        {
+          "document": "docs/builder-examples.md",
+          "image": "docs/builder-examples/summary.png",
+          "sha256": "a18dc6844a08c3505fd8c31a01361ec4d6bef4490be51fbc02cae720a735e4e7"
+        },
+        {
+          "document": "docs/system-builder.md",
+          "image": "docs/browser-workbench/builder.png",
+          "sha256": "20381d71f65c730df76b116be4dd7d21083d89547f5370f3a6b58bc8eee667a6"
+        },
+        {
+          "document": "docs/system-builder.md",
+          "image": "docs/browser-workbench/guided-stages.png",
+          "sha256": "90d52f12e677cd40aaf98c6da50e838aeafdee4b9282b8e19c273680ec05ef86"
+        },
+        {
+          "document": "docs/workbench.md",
+          "image": "docs/browser-workbench/fluid.png",
+          "sha256": "bbaa644e51a3548059c053dde5da083fe98b9adbe30d636040d9d6808806df0f"
+        },
+        {
+          "document": "docs/workbench.md",
+          "image": "docs/browser-workbench/walkthrough.gif",
+          "sha256": "a9c2656791a3bc80bfade60b4516fb7927b0b4da6864d47977958974632436a4"
+        },
+        {
+          "document": "docs/workbench.md",
+          "image": "docs/browser-workbench/copper.png",
+          "sha256": "119d2e166e51572343330d21ee78372e77f15098896a58889f34e6c712d6824d"
+        }
+      ]
+    },
+    "matterweave": {
+      "documents": 351,
+      "image_references": 30,
+      "images": [
+        {
+          "document": "README.md",
+          "image": "docs/media/precision/main-C.gif",
+          "sha256": "b7c5cc8f34a8de67d17dbe684971bdd7cef450a3a78ce597b1587086984a9091"
+        },
+        {
+          "document": "README.md",
+          "image": "paper/copper-precision-interaction.png",
+          "sha256": "f341d8cc0c34d5698a98897e04626c818ff32a7cba1b64b825b49a126cebef66"
+        },
+        {
+          "document": "README.md",
+          "image": "docs/media/precision/main-A.gif",
+          "sha256": "3f58dc5eac514adce5a8686b3f932ac676387d1d0ac43571611ed621646aeda3"
+        },
+        {
+          "document": "README.md",
+          "image": "docs/media/precision/main-C.gif",
+          "sha256": "b7c5cc8f34a8de67d17dbe684971bdd7cef450a3a78ce597b1587086984a9091"
+        },
+        {
+          "document": "README.md",
+          "image": "paper/copper-precision-diagnostics.png",
+          "sha256": "325ec41db39ba6568e7b8567616e98bfbf20e0e161113f7ae9cc0dcabfcca8e3"
+        },
+        {
+          "document": "README.md",
+          "image": "paper/copper-ensemble-paths.png",
+          "sha256": "860506346f1e005a173e6c809da74b5164057fd5f6f47e9233575b8eac4b6bd8"
+        },
+        {
+          "document": "README.md",
+          "image": "docs/browser-workbench/copper.png",
+          "sha256": "119d2e166e51572343330d21ee78372e77f15098896a58889f34e6c712d6824d"
+        },
+        {
+          "document": "README.md",
+          "image": "docs/browser-workbench/walkthrough.gif",
+          "sha256": "a9c2656791a3bc80bfade60b4516fb7927b0b4da6864d47977958974632436a4"
+        },
+        {
+          "document": "README.md",
+          "image": "docs/browser-workbench/curvature.png",
+          "sha256": "d55dc7f5a980efdbe9268ccc2b580b531f25a03971cb8c318c8505f5d3af0a0b"
+        },
+        {
+          "document": "docs/bridge-refinement.md",
+          "image": "paper/followup-bridge-figure.png",
+          "sha256": "32245b74eb04c7b7e35c160b30251a9d99db052915a54290af92f2a955eccc89"
+        },
+        {
+          "document": "docs/copper-ensemble.md",
+          "image": "docs/media/mishin-T600.gif",
+          "sha256": "ca033cce3b4458708173c09d7ffbcbdaf58438980d257e2ae1b3e469d2ef5840"
+        },
+        {
+          "document": "docs/copper-ensemble.md",
+          "image": "paper/copper-ensemble-paths.png",
+          "sha256": "860506346f1e005a173e6c809da74b5164057fd5f6f47e9233575b8eac4b6bd8"
+        },
+        {
+          "document": "docs/copper-precision-results.md",
+          "image": "paper/copper-precision-interaction.png",
+          "sha256": "f341d8cc0c34d5698a98897e04626c818ff32a7cba1b64b825b49a126cebef66"
+        },
+        {
+          "document": "docs/copper-precision-results.md",
+          "image": "paper/copper-precision-diagnostics.png",
+          "sha256": "325ec41db39ba6568e7b8567616e98bfbf20e0e161113f7ae9cc0dcabfcca8e3"
+        },
+        {
+          "document": "docs/copper-precision-results.md",
+          "image": "docs/media/precision/main-A.gif",
+          "sha256": "3f58dc5eac514adce5a8686b3f932ac676387d1d0ac43571611ed621646aeda3"
+        },
+        {
+          "document": "docs/copper-precision-results.md",
+          "image": "docs/media/precision/main-C.gif",
+          "sha256": "b7c5cc8f34a8de67d17dbe684971bdd7cef450a3a78ce597b1587086984a9091"
+        },
+        {
+          "document": "docs/copper-sampling.md",
+          "image": "paper/copper-mechanism-components.png",
+          "sha256": "f389565900c2354ad43ae270d65f7c4262a09d38d634f26c0d2483dc80be3268"
+        },
+        {
+          "document": "docs/copper-sampling.md",
+          "image": "paper/copper-sampling-controls.png",
+          "sha256": "e74c91978fa3b3cb311090177909924f1ea99dc0a2bd731d0d70c36090b3c649"
+        },
+        {
+          "document": "docs/gallery.md",
+          "image": "docs/media/mishin-T300.gif",
+          "sha256": "0e82a894ed5f30ad008bcbbe08159cd379183d6a851b69d36c06c18392521afc"
+        },
+        {
+          "document": "docs/gallery.md",
+          "image": "docs/media/mishin-T600.gif",
+          "sha256": "ca033cce3b4458708173c09d7ffbcbdaf58438980d257e2ae1b3e469d2ef5840"
+        },
+        {
+          "document": "docs/gallery.md",
+          "image": "docs/media/u3-T300.png",
+          "sha256": "029202887af0bc52166e65bcc8dcec0adb74ca96158f871f8494619fd4d1d193"
+        },
+        {
+          "document": "docs/gallery.md",
+          "image": "docs/media/u3-T600.png",
+          "sha256": "fb45f9e498c5f95f9ad8fcc427b5f6ac1521b3ff25371850a8061145bf6d21e6"
+        },
+        {
+          "document": "docs/gallery.md",
+          "image": "paper/copper-ensemble-paths.png",
+          "sha256": "860506346f1e005a173e6c809da74b5164057fd5f6f47e9233575b8eac4b6bd8"
+        },
+        {
+          "document": "docs/gallery.md",
+          "image": "paper/copper-mechanism-components.png",
+          "sha256": "f389565900c2354ad43ae270d65f7c4262a09d38d634f26c0d2483dc80be3268"
+        },
+        {
+          "document": "docs/gallery.md",
+          "image": "paper/copper-ensemble-experiment.png",
+          "sha256": "e15c055518b927ac0378d48b29d794faf3d3107cc0e8492211f594ded499fd65"
+        },
+        {
+          "document": "docs/gallery.md",
+          "image": "paper/copper-sampling-controls.png",
+          "sha256": "e74c91978fa3b3cb311090177909924f1ea99dc0a2bd731d0d70c36090b3c649"
+        },
+        {
+          "document": "docs/gallery.md",
+          "image": "paper/followup-bridge-figure.png",
+          "sha256": "32245b74eb04c7b7e35c160b30251a9d99db052915a54290af92f2a955eccc89"
+        },
+        {
+          "document": "docs/workbench.md",
+          "image": "docs/browser-workbench/copper.png",
+          "sha256": "119d2e166e51572343330d21ee78372e77f15098896a58889f34e6c712d6824d"
+        },
+        {
+          "document": "docs/workbench.md",
+          "image": "docs/browser-workbench/walkthrough.gif",
+          "sha256": "a9c2656791a3bc80bfade60b4516fb7927b0b4da6864d47977958974632436a4"
+        },
+        {
+          "document": "docs/workbench.md",
+          "image": "docs/browser-workbench/curvature.png",
+          "sha256": "d55dc7f5a980efdbe9268ccc2b580b531f25a03971cb8c318c8505f5d3af0a0b"
+        }
+      ]
+    }
+  },
+  "legacy_tk_embeds": [],
+  "broken_image_references": [],
+  "engine_assets_identical": true,
+  "new_run_sha256": {
+    "checkpoint.npz": "4827ce973063a1660955eab642b86e819f324368e4ed89e126cdee3c8355b5b5",
+    "command.json": "a0c3ecf919e60a365aaa68aebb37bf776dfbcf19c71f2b033d09495c1a244374",
+    "energies.csv": "bdf3f8ed842d601a6dcdfa74268978eea8bfb3c35a64e91ec50dbc1ff616b5d2",
+    "input.json": "4174ed51c0663552b143c51e78ee6e04d2b3604c797193721f6e54087e7add4c",
+    "run.json": "1ebd627fe80c79957dfaf4846201340fe89f9a72b32a2cf69ff1014b88ca328c",
+    "run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trajectory.dump": "a32a54dfa8e8fd9bf7db6eb115c67bc41df52a3a33c6ef89e37a4410781c8f34"
+  },
+  "capture_scripts_sha256": {
+    "experiments/capture_browser_docs.py": "7026bd18beb18393d691ea81074ad8d6364e163632e2a8a4d050512067f09514",
+    "experiments/capture_browser_docs.mjs": "2ddc28a077149029dbbd00c533dc9026e60377b34b75bf04026fed5497846ae0"
+  }
+}

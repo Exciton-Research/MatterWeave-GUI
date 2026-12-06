@@ -1,0 +1,216 @@
+{
+  "schema": "matterweave-browser-documentation-capture-v1",
+  "synthetic": false,
+  "captures": [
+    {
+      "file": "fluid.png",
+      "kind": "new real LJ run",
+      "particles": 64,
+      "completed_step": 1500,
+      "recorded_frames": 151
+    },
+    {
+      "file": "builder.png",
+      "kind": "browser builder",
+      "particles": 64
+    },
+    {
+      "file": "curvature.png",
+      "kind": "recorded curvature",
+      "source": "matterweave/benchmarks/results/copper-ensemble/analysis.json",
+      "condition": "mishinB"
+    },
+    {
+      "file": "copper.png",
+      "kind": "saved precision playback",
+      "source": "matterweave/benchmarks/results/copper-precision/selected-raw/mishin-C-N864-langevin-g+0-r0",
+      "particles": 864,
+      "frame_index": 240,
+      "elapsed_ps": 1200
+    },
+    {
+      "file": "filters.png",
+      "kind": "saved experiment filters",
+      "source": "matterweave/benchmarks/results/copper-path/summary.json",
+      "visible_cases": 56
+    },
+    {
+      "file": "states.png",
+      "kind": "recorded four-state results",
+      "source": "matterweave/benchmarks/results/copper-response/stress-conventions.json",
+      "condition": "mishin | N=864 | MatterWeave | C44 | Second Piola"
+    },
+    {
+      "file": "earlier-curvature.png",
+      "kind": "recorded single-increment response",
+      "source": "matterweave/benchmarks/results/copper-response/analysis.json"
+    },
+    {
+      "file": "paired-conditions.png",
+      "kind": "recorded paired run means",
+      "source": "matterweave/benchmarks/results/copper-path/summary.json",
+      "observable": "pressure",
+      "interval": {
+        "mean": 1.9284150009505874,
+        "lower": 1.9202082687079205,
+        "upper": 1.9366217331932543,
+        "replicas": 8,
+        "degrees": 7,
+        "parents": [
+          "cu-confirm-864-T300-r0",
+          "cu-confirm-864-T300-r1",
+          "cu-confirm-864-T300-r2",
+          "cu-confirm-864-T300-r3",
+          "cu-confirm-864-T300-r4",
+          "cu-confirm-864-T300-r5",
+          "cu-confirm-864-T300-r6",
+          "cu-confirm-864-T300-r7"
+        ],
+        "differences": [
+          1.9249973804885705,
+          1.9416279087032349,
+          1.928097235628632,
+          1.9251801468636662,
+          1.9284782117188075,
+          1.912484834295596,
+          1.9426510727851212,
+          1.9238032171210717
+        ],
+        "direction": "second minus first"
+      }
+    },
+    {
+      "file": "paired-timesteps.png",
+      "kind": "recorded paired run means",
+      "source": "matterweave/benchmarks/results/copper-path/summary.json",
+      "observable": "pxy",
+      "interval": {
+        "mean": 0.0003676964583357034,
+        "lower": -0.0035138354626298566,
+        "upper": 0.004249228379301263,
+        "replicas": 8,
+        "degrees": 7,
+        "parents": [
+          "cu-confirm-256-T300-r0",
+          "cu-confirm-256-T300-r1",
+          "cu-confirm-256-T300-r2",
+          "cu-confirm-256-T300-r3",
+          "cu-confirm-256-T300-r4",
+          "cu-confirm-256-T300-r5",
+          "cu-confirm-256-T300-r6",
+          "cu-confirm-256-T300-r7"
+        ],
+        "differences": [
+          0.007288136149872282,
+          0.0024571655305679063,
+          -0.0008810523578371976,
+          -0.0035994580638359364,
+          0.003694416890577923,
+          0.003618951337741372,
+          -0.003099195618491535,
+          -0.006537392201909187
+        ],
+        "direction": "second minus first"
+      }
+    },
+    {
+      "file": "sampling.png",
+      "kind": "recorded thermal diagnostics",
+      "source": "matterweave/benchmarks/results/copper-confirmation/raw/cu-confirm-864-T300-r0",
+      "window": [
+        8000,
+        32000
+      ],
+      "thermal_dof": 2589
+    },
+    {
+      "file": "guided-stages.png",
+      "kind": "browser stage editor",
+      "stages": [
+        "warm",
+        "sample"
+      ],
+      "planned_steps": 300
+    }
+  ],
+  "sources": {
+    "matterweave/benchmarks/results/copper-ensemble/analysis.json": "f69fe01c2d744ad60ab5af92795c934944bab6bab3752110c3179259d8fc4023",
+    "matterweave/benchmarks/results/copper-precision/selected-raw/mishin-C-N864-langevin-g+0-r0/complete.json": "43ddda6d75884be4ed99fc335d05ca2cf5ea7c5604993b7016adcb2c0044b0ee",
+    "matterweave/benchmarks/results/copper-precision/selected-raw/mishin-C-N864-langevin-g+0-r0/configurations.npz": "bea2484a50f311e5e7f7ab525a7be3f84dd4422280fd198794cfd08fb85b4064",
+    "matterweave/benchmarks/results/copper-precision/selected-raw/mishin-C-N864-langevin-g+0-r0/energies.csv.gz": "c74f2d061ca71123bf779fa68ce404e32074ed29262d2d4035a81cf7ec7a85b5",
+    "matterweave/benchmarks/results/copper-precision/environment.json": "dbc2015034ebf65253f1936073b67bd6d202f69080bf7b524442d4d086db9c5a",
+    "matterweave/benchmarks/results/copper-path/summary.json": "301803cf8c57dc5ea3a6063c8edc174c0e3bbde4d734c3ad3e69f7d700b928c2",
+    "matterweave/benchmarks/results/copper-response/stress-conventions.json": "74d20aa0515671d5713f48fe5e1ee394f3844580ddee02927c912af65d3bf95e",
+    "matterweave/benchmarks/results/copper-response/analysis.json": "9967168e8ae3a6869a2a83e117f58b6183142b669afb247ccee1dbf81084b9a6",
+    "matterweave/benchmarks/results/copper-response/protocol.json": "6b5ffb2f50d0c567be0b076fdb04593d78ef4eac0a89f7ea47d8ffa14a0be0a2",
+    "matterweave/benchmarks/results/copper-confirmation/raw/cu-confirm-864-T300-r0/run.json": "2b151211e91873f296c5dae14ee48d1157cc500ce36e3381f4130111b05511ea",
+    "matterweave/benchmarks/results/copper-confirmation/raw/cu-confirm-864-T300-r0/energies.csv.gz": "9899619905e60d57f3ef38018cb65cdb2145d37798c8d986efd7ea0a3d7b6c89"
+  },
+  "paired_checks": [
+    {
+      "name": "paired-conditions",
+      "interval": {
+        "mean": 1.9284150009505874,
+        "lower": 1.9202082687079205,
+        "upper": 1.9366217331932543,
+        "replicas": 8,
+        "degrees": 7,
+        "parents": [
+          "cu-confirm-864-T300-r0",
+          "cu-confirm-864-T300-r1",
+          "cu-confirm-864-T300-r2",
+          "cu-confirm-864-T300-r3",
+          "cu-confirm-864-T300-r4",
+          "cu-confirm-864-T300-r5",
+          "cu-confirm-864-T300-r6",
+          "cu-confirm-864-T300-r7"
+        ],
+        "differences": [
+          1.9249973804885705,
+          1.9416279087032349,
+          1.928097235628632,
+          1.9251801468636662,
+          1.9284782117188075,
+          1.912484834295596,
+          1.9426510727851212,
+          1.9238032171210717
+        ],
+        "direction": "second minus first"
+      }
+    },
+    {
+      "name": "paired-timesteps",
+      "interval": {
+        "mean": 0.0003676964583357034,
+        "lower": -0.0035138354626298566,
+        "upper": 0.004249228379301263,
+        "replicas": 8,
+        "degrees": 7,
+        "parents": [
+          "cu-confirm-256-T300-r0",
+          "cu-confirm-256-T300-r1",
+          "cu-confirm-256-T300-r2",
+          "cu-confirm-256-T300-r3",
+          "cu-confirm-256-T300-r4",
+          "cu-confirm-256-T300-r5",
+          "cu-confirm-256-T300-r6",
+          "cu-confirm-256-T300-r7"
+        ],
+        "differences": [
+          0.007288136149872282,
+          0.0024571655305679063,
+          -0.0008810523578371976,
+          -0.0035994580638359364,
+          0.003694416890577923,
+          0.003618951337741372,
+          -0.003099195618491535,
+          -0.006537392201909187
+        ],
+        "direction": "second minus first"
+      }
+    }
+  ],
+  "console_errors": [],
+  "gui_commit": "f6555217c640dfb913c4e08bc40fa375fcc4b1cc",
+  "frontend_manifest_sha256": "d185f19e28783acfac23b95f95a2f956c5b458c616c2ec7b85c8bdd2b92fe509"
+}
