@@ -10,7 +10,13 @@ runner and recorded-coordinate readers. Next.js exports static assets that
 ship with the Python package. Node is a build/development dependency; neither
 an installed Python runtime nor a browser client needs it.
 
-![A real local model-fluid run in the browser workbench](workbench.png)
+![A real local model-fluid run in the browser workbench](browser-workbench/fluid.png)
+
+[![Browser workflow screen recording](browser-workbench/walkthrough.gif)](browser-workbench/walkthrough.mp4)
+
+The walkthrough records a real 1,500-step fluid run and the current browser
+controls. [Capture provenance](../validation/browser-documentation/README.md)
+identifies its sources and media checks.
 
 ## Launch and close
 
@@ -132,7 +138,7 @@ an untested assumption. Individual observations are not independent replicas.
 Use **Analysis** for parent-level comparisons and scientific exports; see
 [the analysis guide](analysis.md).
 
-![React workbench showing recorded precision-study copper at 1200 ps elapsed](workbench-copper.png)
+![React workbench showing recorded precision-study copper at 1200 ps elapsed](browser-workbench/copper.png)
 
 This screenshot uses the completed 864-atom, 600-K source precision branch,
 at recorded frame 240 and 1200 ps elapsed. The interface does not infer

@@ -5,7 +5,7 @@ system** in Simulate. Builder prepares an engine JSON run file and previews
 its initial particle centers. It does not start a simulation until you save
 the input, choose **Use in simulation**, and press **Run simulation**.
 
-![A custom lattice and complete run-file editor in the browser](system-builder.png)
+![A model-fluid draft and initial-coordinate preview in the current browser](browser-workbench/builder.png)
 
 ## Generate a model lattice
 
@@ -68,7 +68,7 @@ run to single-stage dynamics requires the explicitly labeled replacement
 button. Other settings are preserved and the candidate is validated before
 replacing the draft.
 
-![Guided controls for the warm and sample stages in the browser check](guided-stages.png)
+![Guided controls for the warm and sample stages in the browser editor](browser-workbench/guided-stages.png)
 
 ## Vacancies, replication and surfaces
 

@@ -1,309 +1,197 @@
 # Browser scientific analysis
 
-All interactive workflows use the browser workbench. Launch with `make up`
-or `matterweave-gui`, then open **Analysis**. Select Experiment summary,
-Thermal sampling, Four-state scientific results, or Curvature and cutoff
-diagnostics. Enter a workspace-relative report path (a result folder for
-sampling) and click **Load**. Select runs with checkboxes and choose the
-comparison button. **Export** accepts a new workspace path and reports
-completion without blocking the simulation view. Download exports and MP4
-source-frame receipts on the same page.
+Launch with `make up` or `matterweave-gui`, then open **Analysis**. Choose an
+analysis type, browse to a workspace-relative report (a result folder for
+thermal sampling), and click **Load**. All screenshots below show the current
+browser. Their real input files, displayed results and image hashes are
+recorded in [the documentation capture record](../validation/browser-documentation/README.md).
 
-The sections below describe the numerical conventions and recorded evidence.
-Earlier screenshots show the interface used to produce that evidence; current
-controls are on the browser Analysis page.
+[![Browser run, playback, builder and analysis walkthrough](browser-workbench/walkthrough.gif)](browser-workbench/walkthrough.mp4)
+
+The walkthrough is a screen recording of a real model-fluid run and browser
+controls. It is separate from the scientific movies of recorded coordinates.
 
 ## Curvature, cutoff and finite-strain comparisons
 
-![Browser curvature view of the recorded Mishin B copper confirmation](browser-analysis.png)
+Choose **Curvature and cutoff diagnostics** and open the engine's
+`benchmarks/results/copper-ensemble/analysis.json`. Select a recorded condition
+and diagnostic plot. Both `.json` and `.json.gz` reports are supported.
 
-This browser view reads the existing 864-atom Mishin B confirmation at 600 K
-with the 300-K reference volume. It adds no simulations or new independent
-parents. The source hash and numerical definitions remain those of the report.
+![Recorded Mishin B curvature in the browser](browser-workbench/curvature.png)
 
-In the browser **Analysis** page, choose **Curvature and cutoff diagnostics**,
-enter the report path relative to the workspace and click **Load**. Open the engine's
-`benchmarks/results/copper-ensemble/analysis.json` after the complete confirmation
-has been published. Each of the eight conditions identifies the potential,
-864 atoms, actual temperature and reference-volume preparation temperature.
-The common analysis window is [64,160) ps. A/B share cold parents; C/D share warm
-parents. These are eight independent parents per condition, not 48 independent
-configurations per parent or 480 independent virial samples.
+This view selects Mishin EAM1, 864 atoms, 600 K, and cells prepared at 300 K
+(corner B). The common analysis window is [64,160) ps. A/B share cold parents;
+C/D share warm parents. Eight independent parents supply each condition;
+48 curvature configurations and 480 virial observations per parent are not
+additional independent replicas.
 
-Choose shear, Green shear or the affine term against the dimensionless strain
-increment. Energy and potential-virial differences are separate curves. The
-shell-width modes use angstroms on their own logarithmic axis: analytic regular
-curvature plus the cutoff boundary contribution, or the boundary contribution
-alone. The parameter units are never combined. The chart legend identifies curves and reference bands, with exact values
-in the scrollable table. Points and solid lines are recorded
-increment estimates; dashed lines and shaded bands are independent estimates
-at a fixed definition, not additional parameter observations.
+Shear, Green shear and affine-term modes use dimensionless strain increments
+on logarithmic axes. Energy and potential-virial differences remain separate
+curves. Shell-width modes use angstroms on their own axis, showing analytic
+regular curvature plus the cutoff boundary, or the boundary contribution
+alone. Points retain the recorded intervals; dashed lines and shaded reference
+bands are fixed-definition estimates, not extra parameter observations.
+Exact values remain available in the scrollable table.
 
 All curvature curves use MatterWeave configurations. LAMMPS supplies finite-strain
-MD reference bands. The systematic source energy/virial controls do not create a
-source fluctuation-trajectory estimate. The Green-shear mode uses the recorded
-normal-pressure correction and compares with second Piola response. Cauchy and
-second Piola values are distinct at loaded cross-volume states.
+MD reference bands, not a source fluctuation-trajectory estimate. Green shear
+includes the recorded normal-pressure correction and compares with second
+Piola response. Cauchy and second Piola values differ at loaded cross-volume
+states.
 
-The six numerical checks below the estimates retain their paired parent-level
-intervals. **Within margin** means the whole interval lies inside the declared
-numerical margin. **Not established** is an interpretable scientific result;
-the interface retains every point. Pointwise Student intervals have uncalibrated
-coverage. A plateau, an interval containing zero, or agreement with a finite
-strain calculation does not certify equilibration or a zero-increment limit.
+All six numerical checks retain paired parent-level intervals and declared
+margins. A **Yes** decision requires the whole interval inside its margin.
+An interval containing zero, an apparent plateau or agreement with a strain
+calculation does not establish equilibration or a zero-increment limit.
+Pointwise Student interval coverage remains uncalibrated.
 
 The earlier `benchmarks/results/copper-response/analysis.json` is also supported
-when its original `protocol.json` is beside it. It has only one recorded
-trajectory-curvature increment and cannot demonstrate convergence. Its cold
-shear reference comes from an earlier, explicitly labeled [32,96) ps window;
-the later uniaxial C11/C12 results are not relabeled as C44. No Green-shear strain
-reference is invented for that cold case.
+when its original `protocol.json` is beside it:
 
-![Actual fresh Mishin curvature increments at the minimum window size](curvature.png)
+![Earlier single-increment copper response in the browser](browser-workbench/earlier-curvature.png)
 
-This fresh-cohort example selects Mishin EAM1 at 600 K in cells prepared
-at 300 K (corner B). The two curves retain all five recorded increments.
-The finite-strain bands and all six numerical decision rows come from the
-complete verified analysis. 6 of the six checks meet the declared margin
-for this state; 8 of eight states meet the full six-check diagnostic.
-Every outcome remains visible. All 40 fresh-data views have been rendered
-at 980 by 680 pixels and compared with the saved intervals. Forty CSV
-exports agree across Python 3.10 and 3.14; optional PNG/PDF/SVG exports
-execute on both versions. `curvature.json` retains source, definition,
-module and artifact hashes. These checks verify display and export behavior.
+This earlier Mishin response has only one recorded curvature increment; it
+cannot demonstrate convergence. Its curvature window is [64,160) ps. A cold
+shear reference from [32,96) ps is explicitly labeled; C11/C12 results are not
+relabeled C44, and no missing Green-shear reference is invented.
 
-![Actual archived Mishin one-increment response at the minimum window size](curvature-earlier.png)
+**Export** accepts a new `.csv`, `.png`, `.pdf` or `.svg` path in an existing
+workspace folder. CSV retains all means, interval bounds, parameter units,
+reference bands and numerical checks. Source and definition SHA256 identify
+the original analysis and either its adjacent protocol bytes or its canonical
+embedded protocol. Reference bands have no fictitious parameter value.
+Figures retain source provenance and need the optional `plots` extra. Keep
+the server running until export status is completed, then download the result.
+Exports do not fit curves, extrapolate, hide failed checks or add parents.
 
-This example reads the three earlier-study conditions and selects the
-864-atom Mishin 600-K response. The single point and both finite-strain
-bands come directly from the saved intervals; a line between invented
-increments is not drawn. The table scrolls while the uncertainty explanation
-remains visible at 980 by 680 pixels.
+## Filtering experiments and reading four-state results
 
-**Export** with a `.csv` destination writes the selected mode's complete mean and interval bounds,
-parameter units, condition, source analysis SHA256 and uncertainty qualifications.
-The definition hash identifies the adjacent earlier protocol bytes, or the
-fresh report's embedded analysis protocol serialized as sorted compact JSON.
-Changing an earlier protocol therefore changes export provenance even if
-the analysis file itself stays identical.
-Reference bands have an empty parameter field. The CSV also retains every paired
-numerical diagnostic, its declared margin and its saved decision, with empty
-increment fields. **Export** with a `.png`, `.pdf` or `.svg` destination writes a PNG, PDF or SVG with the source
-hash in its metadata and caption, using the optional
-`plots` extra described in the README. Exporting a figure runs in the background;
-keep the server running until the export status is completed. Export uses the selected saved estimates,
-without fitting, extrapolating, filtering failed numerical checks or treating
-frames as additional parents.
+Choose **Experiment summary** and load `benchmarks/results/copper-path/summary.json`.
+Filters include family, model, particles, target, ensemble and declared condition.
+Targets retain recorded units; copper temperatures are in kelvin. Reset a
+filter to **All** to restore its cases. Missing fields are **Not recorded**.
+Changing a filter clears selected runs; failures remain visible. **Case details**
+shows full recorded metadata and **Open run** opens its saved playback.
 
-## Filtering experiments and reading elastic responses
+![Current browser filters showing 56 Mishin 600-K, 864-atom records](browser-workbench/filters.png)
 
-The Experiment summary view in Analysis filters saved records by **Model**, **Target** and
-**Particles**. Targets retain the recorded units; the copper targets are in
-kelvin. Filters can be combined and reset to **All**. Missing metadata is
-shown as **Not recorded**. Filtering changes the visible selection without
-discarding cases, failures, parent identities or recorded analysis windows.
-Changing a filter clears the selected runs so a hidden run cannot enter a
-comparison accidentally.
-Select runs with checkboxes; use **Open run** for recorded playback.
-The main navigation keeps analysis separate from the simulation viewer.
-Tables scroll horizontally on narrow screens.
+The complete summary has 544 cases. The illustrated filters retain 56 Mishin
+600-K, 864-atom cases, including eight NPT preparations and 48 NVT branches.
+Filtering neither deletes records nor changes their analysis windows.
 
-![Actual Mishin 600-K, 864-atom study filter](experiment-filters.png)
+For state and contrast estimates, choose **Four-state scientific results**.
+Supported reports include `benchmarks/results/copper-path/analysis.json`,
+`benchmarks/results/copper-response/stress-conventions.json` and the complete
+`benchmarks/results/copper-ensemble/analysis.json`. The selector identifies
+model, atom count, engine, response component and stress convention.
 
-The Four-state scientific results view opens the engine's published
-`benchmarks/results/copper-path/analysis.json` or
-`benchmarks/results/copper-response/stress-conventions.json`.
-The complete `benchmarks/results/copper-ensemble/analysis.json` uses the same
-four-corner view for the fresh common-window finite-strain results.
-Choose the model, atom count, engine, response component and stress convention
-from the selector. The table shows all four states, both temperature-volume
-paths, their total and interaction, and both volume fractions with saved
-parent-level intervals. It reads the scientific analysis rather than
-estimating stiffness from a single pressure trace. The original path report
-contains C11, C12, C44 and B; the transformed report contains C44 for Cauchy
-and second Piola stress. These are different stress measures at the same
-loaded states, not an unloading procedure.
+![Recorded Mishin second Piola states and contrasts in the browser](browser-workbench/states.png)
 
-![Actual Mishin four-corner second Piola response](elastic-response.png)
+The table retains four states, both paths, total and interaction, and volume
+fractions with recorded parent-level intervals. Fractions are not clipped to
+[0,1]; a total interval containing zero withholds its fraction. The interface
+reads saved scientific estimates rather than computing stiffness from a single
+pressure trace. Eight parents supply each temperature group; A/B share cold
+parents, C/D share warm parents. Recorded rows do not add independent replicas.
 
-The example loads all 544 earlier follow-up records and selects 56 Mishin
-600-K records, including eight NPT preparations and 48 NVT branches.
-The four-corner values are checked against the original analysis JSON.
-`elastic-response.json` records the input and image hashes and displayed
-values. Fractions are not clipped to [0,1]; an unresolved total withholds its
-fraction. Pointwise intervals have uncalibrated coverage, and recorded rows
-are not extra independent replicas. Eight parents supply each temperature
-group; A/B share cold parents and C/D share warm parents.
+The original path report contains C11, C12, C44 and B. The transformed report
+contains C44 for Cauchy and second Piola stress. These are distinct stress
+measures at the same loaded states, not an unloading procedure.
 
-The plot and particle view share a selected step. Clicking a plot chooses the
-nearest recorded trajectory frame; scrubbing the trajectory moves the plot
-cursors. The measurement caption reports the actual scalar-observation step.
-When a scalar observation and a coordinate frame have different recording
-intervals, the closest recorded observation is used, with ties choosing the
-earlier step. No physical values are interpolated. Repeated CSV steps use the
-last reported observation at that step.
+## Analysis windows, saved observations and time blocks
 
-Plots retain at most 1,200 uniformly selected rows, including both endpoints.
-Cursor values use the complete CSV. Its index stores one file position per
-256 records, so cursor lookup does not retain every measurement in memory.
-Quoted stage names and multiline CSV fields are supported. Loading a large
-file still requires a complete scan and can briefly block the window.
+In **Simulate**, choose any recorded numeric observable, including lattice,
+volume or pressure-tensor components. **Start step** includes observations at
+that step; **End step** is exclusive. Leaving the end blank includes the final
+observation. Whole-run defaults are descriptive, not an equilibration decision.
+Experiment comparisons use each case's declared window when present, otherwise
+the Analysis page's window. Inspect **Case details** for the declared bounds.
 
-Compressed `energies.csv.gz`, `trajectory.dump.gz` and `trajectory.xyz.gz`
-files can be opened directly. Gzip seeks decompress the preceding stream,
-so interactive seeking can be slower for a large compressed file. Decompress
-a working copy when repeated long-range seeking is needed.
+Means weight recorded observations equally; irregular cadence does not create
+a physical-time-weighted mean. Block lengths use completed integration steps.
+Blocks start at the selected start; incomplete final blocks are excluded from
+block uncertainty while their observations still contribute to the mean.
+At most 10,000 blocks can be requested.
 
-## Excluding equilibration and examining time blocks
+Block standard error is the sample standard deviation of complete block means
+divided by the square root of their count. It requires regular observations,
+at least two complete blocks and a declared positive constant timestep.
+Static series retain means while block uncertainty is withheld. Independence
+between blocks remains untested; inspect slow modes and vary block duration.
+Frames and blocks do not replace independent physical parents.
 
-Choose temperature, pressure, total energy or potential energy. **Start step** includes observations at that step or later. **End** is exclusive;
-leaving it blank includes the final observation. The default includes the
-whole run and is descriptive, rather than an equilibration decision. Study
-records can supply their declared analysis interval when opened through the
-Experiment summary view.
+Plots display at most 1,200 sampled rows. Saved cursor values use the full CSV
+through a sparse index, with one file position per 256 records. Clicking the
+measurement plot selects a recorded frame; scrubbing playback moves its cursor.
+The scalar readout states the observed step. Nearest observations use the earlier
+step for ties; repeated CSV steps use the last observation there. Values are not
+interpolated. CSV stage names and multiline fields remain supported.
 
-Means weight each recorded observation equally. Irregular recording intervals
-therefore do not imply a physical-time-weighted mean. The block length is in
-integration steps; blocks begin at the discard step. Incomplete final blocks
-are excluded from the block analysis but their observations still contribute
-to the selected-interval mean. At most 10,000 blocks can be requested.
+Positive constant `dt` and a recorded time unit supply physical-time axes;
+explicit elapsed-time records retain their declared origin. Analysis bounds
+still use integration steps. Metadata labels values without converting them.
+Shaded regions outside the Simulate window show excluded observations, not a
+certified equilibration decision. Large saved files require indexing; compressed
+CSV/dump/XYZ can be opened directly, with slower gzip seeking for long files.
 
-The block standard error is the sample standard deviation of complete block
-means divided by the square root of their count. It is available only with
-a declared positive constant timestep, regular observations and at least two
-complete blocks. Static series and records without constant-timestep metadata
-retain descriptive means without block uncertainty. It assumes independent
-blocks; that assumption is explicitly untested. Vary the block duration and
-inspect slow modes before interpreting it. The application does not certify
-equilibration or calculate a confidence interval by treating every frame as
-independent.
+## Replica and paired comparisons
 
-## Comparing replicas
+Select 2-8 completed cases with checkboxes, enter an **Observable**, and choose
+**Overlay / replica interval**. Curves span the recorded run; separate means use
+the declared or selected analysis windows. A replica interval requires an
+identified protocol, matching conditions, bounds, regular cadence, observation
+count and units, plus distinct replica identifiers. Material scans and mixed
+conditions keep individual curves and means without a replica interval.
 
-Select 2-8 entries in the Experiment summary table and choose **Overlay / replica interval**. The Observable field in Analysis
-determines the displayed curves. Each run's mean uses its study-specified analysis window, when provided,
-or the current analysis controls. Displayed curves include the complete run
-range so that early behavior remains visible.
+An approximate pointwise Student interval combines independent run means.
+Coverage and the independence of the named replicas remain assumptions of the
+recorded design. Correlated frames and time blocks are not additional replicas.
+Condition identifiers, deformation mode and strain amount prevent opposite
+strains from being pooled as independent copies of the same condition.
 
-An aggregated interval requires an identified protocol, matching model,
-ensemble, timestep, initial temperature, target, activation, particle count
-and actual analysis bounds, regular recording cadence and observation count,
-plus distinct replica identifiers. Mixed conditions
-or repeated identifiers produce individual curves and means without an
-aggregated interval. Protocol and replica labels describe the study design;
-they cannot prove that random streams or physical samples are independent.
+For two conditions sharing independent parents, select 4-16 runs and choose
+**Paired B - A interval**. The tool matches explicit `root_name` or
+`baseline_case` identities. Each condition must contain the same 2-8 distinct
+parents. Model, particle count, ensemble, thermal degrees, units, physical
+window and cadence must match. Different integration timesteps are supported
+when physical windows agree. Missing or repeated parents withhold the interval.
 
-The reported pointwise interval is the mean of independent run means plus or
-minus the 97.5th-percentile Student critical value times their sample standard
-error. Up to 30 degrees of freedom use tabulated critical values; larger groups
-use the conservative 30-degree value. The independent-replica comparison accepts at most
-eight runs. Correlated frames, time blocks and replayed trajectories are not
-additional independent replicas. Interval coverage and absence of sampling
-bias remain unverified.
+![Eight paired copper pressure controls in the current browser](browser-workbench/paired-conditions.png)
 
-Units and custom observable titles can be supplied by `run.json`. For static
-material scans, a record should explicitly identify configuration indices and
-units rather than presenting them as elapsed molecular-dynamics time.
+This example compares 600 K minus 300 K at eight cold-parent reference volumes
+over [16,48) ps. The plot shows one run-mean difference per parent, with an
+explicit direction. It does not compute stiffness from opposite strains.
 
-## Material measurements and physical time
+![Eight paired copper parents at two integration timesteps in the browser](browser-workbench/paired-timesteps.png)
 
-For two conditions prepared from the same independent parents, select 4-16
-runs and choose **Paired B - A interval**. The tool matches explicit
-`root_name` or `baseline_case` identities, calculates B minus A for each
-parent, and forms its interval across those paired differences. Matching
-replica numbers alone never establishes pairing. Each condition must contain
-the same 2-8 distinct parents; repeated, missing or unmatched parents withhold
-the interval.
+The timestep example selects the eight `long2` and eight `fine1` 256-atom,
+300-K positive-shear cases from the full summary, with Observable `pxy`.
+Their timesteps are 2 fs and 1 fs, and both observation windows are [32,96) ps
+with 0.05 ps cadence and 1280 observations per run. These sixteen branches
+share eight parents. The fine1-minus-long2 mean is
+0.000367696 [-0.00351384, 0.00424923] GPa. The capture checks this value against
+the original recorded example. Mean-pressure agreement does not establish a
+zero-timestep limit or the convergence of the full stiffness estimator.
 
-Model, particle count, ensemble, declared thermal count and units must match.
-Physical observation windows and cadence must match too. Different integration
-timesteps are supported when their recorded physical windows agree. The plot
-shows one mean difference per matched parent, with an explicitly stated
-direction. These are paired run means; the tool does not calculate elastic
-constants from opposite strains. Interval coverage and independence remain
-assumptions of the recorded design.
+## Thermal sampling and recorded movies
 
-The example uses sixteen native unstrained copper controls: 600 K minus
-300 K at each of eight cold-parent reference volumes, over [16,48) ps.
-The parent differences are checked independently against every original CSV
-observation; `paired-conditions.json` retains their source hashes.
+Choose **Thermal sampling**, load a result folder, enter start/end steps and
+click **Apply sampling window**. The view reports declared thermal degrees,
+momentum policy, means of reported/internal/full-3N temperatures, COM kinetic
+fraction and maximum absolute recorded momentum. Choose an Observable to plot.
+Missing quantities stay unrecorded; degrees are never guessed from atom count.
 
-![Eight real paired copper pressure controls](paired-conditions.png)
+![Real copper thermal diagnostics in the current browser](browser-workbench/sampling.png)
 
+This 864-atom, 300-K copper NPT record uses [16,64) ps and 2589 declared thermal
+degrees. Tiny COM kinetic fractions reflect numerical roundoff under the
+zero-momentum constraint. When internal temperature, target and degrees `g`
+are recorded, the variance ratio uses the canonical expectation `2*Ttarget^2/g`.
+A ratio near one does not certify equilibration or supply a confidence interval.
 
-Every numeric CSV observable is available in the analysis selector, including
-lattice parameter, volume and individual pressure-tensor components. Selecting
-an additional observable replaces the lower-right potential-energy plot with
-that quantity. Declared units appear in its title and in the selected mean.
-
-With a positive constant `dt` and an explicit `time_unit` in `run.json`, plot
-axes show physical time. Cursor selection, discard/end bounds and block lengths
-still use the original integration steps. Clicking time 4 ps at dt=0.002 ps
-therefore selects recorded step 2000 without interpolating measurements.
-Playback captions and exported video receipts carry the same declared time
-unit. Metadata supplies labels; it does not convert numeric values.
-After analysis, observations outside its bounds occupy shaded plot regions.
-The unshaded interval identifies the requested selection, not a certified
-equilibrated interval. Comparisons show this selection only when their
-actual analysis bounds match.
-
-Replica aggregation additionally checks `condition_id`, deformation mode and
-strain amount. Opposite strains and different loading modes are paired study
-branches rather than independent replicas of one condition. A shared plot
-rejects observables with different unit labels, including a missing label
-mixed with a declared one. Matching branches from distinct root replicas can
-be compared; stiffness uncertainty must be calculated from whole paired
-root-replica estimates in the study analysis.
-
-## Timestep comparison in a complete study
-
-The second example loads all 544 saved native results from the engine's
-`benchmarks/results/copper-path/summary.json`. In **Analysis**, load it as
-an Experiment summary, select `pxy` as Observable and filter to the 256-atom,
-300-K positive-shear condition. Select the eight `long2` and eight `fine1`
-runs, then choose **Paired B - A interval**.
-
-
-The two integration timesteps are 2 fs and 1 fs. Their physical observation
-windows agree at [32,96) ps, with one observation every 0.05 ps and 1280
-observations per run. The tool matches eight explicit parent identities;
-these sixteen branches are not sixteen independent parents.
-
-The displayed direction is `fine1` minus `long2`. The paired mean pressure-tensor difference is 0.000367696 [-0.00351384, 0.00424923] GPa. Every plotted parent difference is independently checked against all original CSV observations.
-
-![Eight paired copper parents at two integration timesteps](paired-timesteps.png)
-
-The [recorded example and hashes](paired-timesteps.json) identify the source
-observations, the historical interface code and its actual screenshot. This comparison
-uses positive-strain pressure means. The scientific study combines both
-strain signs to obtain C44 and its parent-level interval. Matching physical
-windows or an interval containing zero does not establish equilibration or
-a zero-timestep limit.
-
-## Thermal sampling diagnostics
-
-In **Analysis**, choose **Thermal sampling** and apply the start and exclusive
-end steps. It shows the declared thermal degrees and momentum policy, means
-of reported/internal/full-3N temperatures, the center-of-mass kinetic fraction,
-and the maximum absolute recorded momentum component. Choose the Observable
-to plot a recorded thermal quantity against physical time. Values are read from the recorded data;
-missing quantities are labeled "not recorded".
-
-When internal temperature, target temperature and thermal degrees `g` are
-recorded, the view compares its sample variance with the classical canonical
-expectation `2*Ttarget^2/g`. A ratio near one does not certify equilibration.
-Correlated frames do not become independent replicas, and this diagnostic
-supplies no confidence interval or pass/fail status. Unknown degrees are never
-inferred from a particle count.
-
-The example below shows the completed 864-atom 300-K copper NPT run over
-[16,64) ps, with 2589 declared thermal degrees. The displayed tiny COM
-fraction reflects numerical roundoff in the zero-momentum constraint.
-
-![Recorded copper thermal sampling diagnostics](sampling-diagnostics.png)
-
-Movie export visits selected frames in recorded order through one open reader
-after indexing. For gzip input this avoids repeatedly decompressing the earlier
-trajectory for each selected frame. The receipt retains the exact selected
-indices and physical steps; the exporter keeps the existing display frame rate
-and does not interpolate coordinates.
+For MP4 export, enter a **Movie source result folder** and a new `.mp4` output
+path. Install the optional `media` extra. Export uses recorded coordinates and
+writes a receipt with the trajectory hash, selected indices, source steps,
+display frame rate and camera. Frames are visited in recorded order through
+one reader, including gzip input. The constant display rate does not assert
+constant physical time between frames; coordinates are not interpolated.

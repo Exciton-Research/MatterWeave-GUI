@@ -11,9 +11,9 @@
   "source_archive": {
     "passed": true,
     "source_archive": "matterweave_gui-0.2.0.tar.gz",
-    "sha256": "dfdcd65443f79a2d02c8c52533bc753b1a4c1c39967f16dee4fb14bfc434675d",
-    "bytes": 16699432,
-    "exact_files_checked": 17,
+    "sha256": "00fc5663b4242a12361afae4317874be8d00792295f99904e7063923a4f15cf4",
+    "bytes": 16699670,
+    "exact_files_checked": 19,
     "legacy_runtime_modules_absent": true
   },
   "schema": "matterweave-browser-documentation-verification-v1",
@@ -132,13 +132,13 @@
         },
         {
           "document": "README.md",
-          "image": "docs/browser-workbench/curvature.png",
-          "sha256": "d55dc7f5a980efdbe9268ccc2b580b531f25a03971cb8c318c8505f5d3af0a0b"
+          "image": "docs/browser-workbench/copper.png",
+          "sha256": "119d2e166e51572343330d21ee78372e77f15098896a58889f34e6c712d6824d"
         },
         {
           "document": "README.md",
-          "image": "docs/browser-workbench/copper.png",
-          "sha256": "119d2e166e51572343330d21ee78372e77f15098896a58889f34e6c712d6824d"
+          "image": "docs/browser-workbench/curvature.png",
+          "sha256": "d55dc7f5a980efdbe9268ccc2b580b531f25a03971cb8c318c8505f5d3af0a0b"
         },
         {
           "document": "docs/analysis.md",

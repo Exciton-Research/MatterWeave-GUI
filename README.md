@@ -5,7 +5,7 @@ run controls, recorded measurements, playback and a scientific run inspector.
 Run the installed MatterWeave engine, open saved evidence and keep results
 connected to their inputs.
 
-![Recorded model-fluid dynamics in the browser workbench](docs/workbench.png)
+![Recorded model-fluid dynamics in the browser workbench](docs/browser-workbench/fluid.png)
 
 The default interface uses React, Next.js, TypeScript, Chart.js and Lucide,
 the same frontend foundation as RoboGoGoGo Studio. Its prebuilt interface
@@ -13,6 +13,13 @@ opens in your browser and is served by Python. Running an installed package
 needs no Node, account, external service or GPU. The browser is the only GUI.
 Analysis includes replica and paired comparisons, thermal diagnostics,
 four-state scientific results, curvature plots and scientific/movie exports.
+
+[![Current browser workflow: run, playback, builder and scientific analysis](docs/browser-workbench/walkthrough.gif)](docs/browser-workbench/walkthrough.mp4)
+
+[Watch the browser walkthrough (MP4)](docs/browser-workbench/walkthrough.mp4).
+It records a real 1,500-step model-fluid run, saved playback, the builder and
+existing copper analysis. This is a screen recording; the scientific
+coordinate movies below are separate artifacts.
 
 See [the workbench guide](docs/workbench.md) for browser controls, launch/close
 instructions, scientific conventions and current coverage.
@@ -24,7 +31,7 @@ and stages. Select/delete atoms, create vacancies, replicate a cell or add
 surface vacuum. Preflight flags overlaps, missing coefficients and selected
 numerical concerns; explicit unit annotations never convert values.
 
-![Custom-system builder with initial coordinates and run-file editor](docs/system-builder.png)
+![Browser system builder showing initial coordinates and preflight checks](docs/browser-workbench/builder.png)
 
 The [worked examples](docs/builder-examples.md) include real trajectories,
 half-timestep controls and matched LAMMPS results:
@@ -36,8 +43,10 @@ half-timestep controls and matched LAMMPS results:
 Click a preview for the recorded MP4. These short demonstrations do not imply
 equilibrium sampling or real-material validation.
 
-The [React migration validation](validation/react-workbench/README.md) records
-the real simulation, rendering, comparison and installed-package checks.
+The [browser migration validation](validation/browser-analysis/README.md) records
+the simulation, rendering, comparison and installed-package checks. The
+[documentation capture record](validation/browser-documentation/README.md)
+identifies the current screenshots, screen recording and source data.
 
 ## Install from the two source checkouts
 
@@ -123,6 +132,12 @@ inspector together. **Runs** opens saved results; **Studies** shows registered
 science and recorded interval decisions. Close the browser tab normally and
 press Ctrl+C in the launching terminal to close the server.
 
+![Recorded copper playback in the current browser workbench](docs/browser-workbench/copper.png)
+
+This saved 864-atom copper precision-study frame retains its recorded
+1,200 ps elapsed time and physical-unit labels. It is separate from the
+model-fluid demonstration.
+
 For a server on another machine, start `make up BROWSER=0` there and forward
 its port from your own computer:
 
@@ -154,7 +169,7 @@ the source archive also includes the TypeScript sources and npm lockfile.
 
 ## Scientific analysis and exports
 
-![Browser analysis of recorded Mishin copper curvature with parent intervals](docs/browser-analysis.png)
+![Browser analysis of recorded Mishin copper curvature with parent intervals](docs/browser-workbench/curvature.png)
 
 Open **Analysis** in the browser. Choose an analysis type and enter a path
 relative to the workspace:
@@ -185,9 +200,6 @@ Install optional dependencies with `pip install '.[media,plots]'` for MP4 and
 publication figures. CSV exports need no plotting dependency. All estimates
 remain conditional on their recorded protocol; independence and interval
 coverage are not certified by the interface. See [analysis conventions](docs/analysis.md).
-
-Earlier screenshots in the scientific guide document the interface used when
-those results were recorded. Their source records and hashes are preserved.
 
 The collector uses the same process runner as the browser workbench. See
 `experiments/protocol.json` for its 48-case fixed model-fluid design. With
@@ -225,8 +237,6 @@ local `build/local-experiments/mw-gui-model-fluid-48/` directory. Seven cases
 were repeated with identical inputs after moving away from quota-limited
 scratch storage; `recovery.json` preserves the case list and hashes.
 
-![Playback of a recorded model-fluid run](docs/playback.png)
-
 ## Scope and limitations
 
 This workbench operates the installed engine's supported models; it does not
@@ -234,12 +244,13 @@ assign force fields, infer chemical bonds or interpret LAMMPS input scripts.
 Coordinates, model coefficients and consistent units come from the input.
 Temperature uses the engine's active degrees of freedom.
 
-The Sampling diagnostics tab shows recorded thermal degrees, momentum policy,
-internal and full-3N temperatures, COM kinetic fraction and a canonical variance
+The **Thermal sampling** view in **Analysis** shows recorded thermal degrees,
+momentum policy, internal and full-3N temperatures, COM kinetic fraction and a canonical variance
 diagnostic. Its plots use the selected interval and physical time; missing data
 stays unrecorded. These diagnostics do not certify equilibration.
 
-The Measurements tab can exclude initial steps and use an exclusive end step.
+The **Simulate** measurement controls can exclude initial steps and use an
+exclusive end step.
 Block lengths are in completed integration steps. Complete block means and
 their standard error are separate from uncertainty across independent replicas.
 The interface states the untested independence assumption; it does not infer
