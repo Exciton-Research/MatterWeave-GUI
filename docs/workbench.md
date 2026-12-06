@@ -46,6 +46,13 @@ Those advanced tools have not all moved into the browser interface.
 
 ## Simulate
 
+Choose **Builder** to generate a reduced-unit lattice, import a structure,
+or edit your own complete JSON run file. Validate its initial-coordinate
+preview, save a new input, then choose **Use in simulation**. The
+[system-builder guide](system-builder.md) covers parameters, uploads, advanced
+editing, units and limits. The browser provides no automatic force-field
+assignment or interactive bond drawing.
+
 Choose a JSON input inside the workspace, then validate it to inspect particle
 count, run length and stages. Alternatively, load the included 64-particle
 Lennard-Jones fluid. The example is written to `inputs/model-fluid.json`; an

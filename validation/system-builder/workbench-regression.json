@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "result": "runs/browser-check-1796525795744",
+  "steps": 1500,
+  "particles": 64,
+  "record_every": 10,
+  "desktop": [
+    1600,
+    1000
+  ],
+  "narrow": [
+    390,
+    844
+  ],
+  "checks": [
+    "real_run",
+    "delayed_previous_result_response",
+    "recorded_playback",
+    "seek",
+    "analysis",
+    "navigation",
+    "dialogs",
+    "responsive_layout"
+  ],
+  "copper_archive": null,
+  "published_comparisons": null,
+  "precision_archive": null,
+  "precision_comparisons": null,
+  "page_errors": [],
+  "particle_pixels_checked": true,
+  "renderer": "Canvas particle centers",
+  "automatic_context_loss_fallback_checked": true,
+  "scope": "Real local browser and engine checks. UI rendering and statistical reporting checks, not an equilibration or material-accuracy certificate."
+}

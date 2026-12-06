@@ -5,6 +5,7 @@ recursive-include tests *.py *.mjs
 recursive-include validation/workbench *.md *.json *.log
 recursive-include validation/react-workbench *.md *.log
 include validation/react-workbench/validation.json validation/react-workbench/browser.json validation/react-workbench/development-browser.json
+recursive-include validation/system-builder *.md *.json
 recursive-include matterweave_gui/web *
 include frontend/package.json frontend/package-lock.json frontend/next.config.ts frontend/tsconfig.json
 include frontend/THIRD_PARTY_NOTICES.md

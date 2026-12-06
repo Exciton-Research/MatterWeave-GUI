@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "initial_particles_visible": true,
+  "generated_particles": 108,
+  "ensemble": "nvt",
+  "actual_steps": 30,
+  "recorded_frames": 4,
+  "imported_particles": 2,
+  "upload": true,
+  "original_preserved": true,
+  "advanced_fields_preserved": true,
+  "invalid_input_rejected": true,
+  "overwrite_rejected": true,
+  "narrow_width": 390,
+  "webgl_fallback_checked": true,
+  "browser_errors": []
+}

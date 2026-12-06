@@ -16,6 +16,12 @@ advanced replica, paired-strain, curvature and movie-export tools.
 
 See [the workbench guide](docs/workbench.md) for browser controls, launch/close
 instructions, scientific conventions and current coverage.
+Use [the system builder](docs/system-builder.md) to generate a lattice, import
+your structure, or edit a complete JSON input, then validate, preview and save
+it before running. New inputs and uploaded structures preserve existing files.
+
+![Custom-system builder with initial coordinates and run-file editor](docs/system-builder.png)
+
 The [React migration validation](validation/react-workbench/README.md) records
 the real simulation, rendering, comparison and installed-package checks.
 

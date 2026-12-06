@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "distributions": {
+    "matterweave_gui-0.2.0-py3-none-any.whl": {
+      "sha256": "e9c69eba774f4d356531723208fb1120f05e48fa55edf2afeaa64f898abf1ae7",
+      "bytes": 494295
+    },
+    "matterweave_gui-0.2.0.tar.gz": {
+      "sha256": "41628e142ae23a98a721774e2b658292a4c8ec70b9db10ff2c86c705c9ac9d29",
+      "bytes": 2732190
+    }
+  },
+  "module_assets_checked": 41,
+  "source_files_checked": 61,
+  "node_runtime_absent": true,
+  "installed": {
+    "without_tk_import": true,
+    "builder_particles": 108,
+    "builder_steps": 12,
+    "builder_frames": 4,
+    "completed_step": 40,
+    "coordinate_frames": 5,
+    "scalar_rows": 41,
+    "resumed_step": 42,
+    "checkpoint_input_unchanged": true,
+    "analysis_observations": 30
+  },
+  "scope": "Fresh wheel/source archives, exact runtime bytes, new builder and existing simulation/checkpoint workflow in an isolated installation. Local validation; no external release publication."
+}

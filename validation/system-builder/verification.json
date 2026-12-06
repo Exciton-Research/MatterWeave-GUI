@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "python": "3.14.4",
+  "python_tests": {
+    "total": 55,
+    "passed": 47,
+    "skipped": 8
+  },
+  "frontend_tests": 2,
+  "typecheck": true,
+  "static_assets": 25,
+  "bundled_sources": 21,
+  "sha256": {
+    "matterweave_gui/builder.py": "f823d842bc2f1457ba7d0a340d751005f05c874545ec2295af157b3ef5d836be",
+    "matterweave_gui/webserver.py": "0b43576369ed634e05bccd7d33bbe57300ed56b66fec910c65614e720a2e9fad",
+    "matterweave_gui/web/frontend-manifest.json": "019b323961d609b2aec40db7d6eb2aaedf958204a10172367f8f92e3b8ad45f6",
+    "tests/test_builder.py": "b309f9e46d1b4e09f42d1a6b3194711f29f649c02d784ce623e88991eb737fb5",
+    "tests/browser_builder.mjs": "031e7b623e3bc44f38f959f27905529e4eebc6ed86190df0c410159e520888e7",
+    "matterweave_gui/workspace.py": "c139a1b05b9836654f86960d7abf67663dbce291f8f713c027644dc2b74b0dff",
+    "matterweave_gui/trajectory.py": "81081eaf101584de8e69142a3b7a045f266d4aa1f6473df25ba0d5a4c333a884",
+    "matterweave_gui/media.py": "6c6fb620280cbf117c03f1f2b6d0a2bf7cf0df67e404f74d9a1f3b595d7208b9"
+  },
+  "scientific_scope": "Initialization and GUI workflow checks. No force model or material-study result changed."
+}
