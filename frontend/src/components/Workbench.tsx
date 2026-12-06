@@ -10,6 +10,7 @@ import { FileBrowser } from "./FileBrowser";
 import { MeasurementChart } from "./MeasurementChart";
 import { ParticleView } from "./ParticleView";
 import { Studies } from "./Studies";
+import { SystemBuilder } from "./SystemBuilder";
 
 export function Workbench() {
   const workbench = useWorkbench();
@@ -219,7 +220,14 @@ export function Workbench() {
         </a>
         <nav aria-label="Main navigation">
           {(
-            ["start", "simulate", "runs", "studies", "library"] as PageName[]
+            [
+              "start",
+              "builder",
+              "simulate",
+              "runs",
+              "studies",
+              "library",
+            ] as PageName[]
           ).map((name) => (
             <button
               key={name}
@@ -267,6 +275,14 @@ export function Workbench() {
               <p className="muted">
                 Open a run file or continue a saved checkpoint.
               </p>
+              <button
+                id="setup-builder"
+                className="wide"
+                disabled={!ready}
+                onClick={() => setPage("builder")}
+              >
+                Create or edit a system
+              </button>
               <label htmlFor="input">Run file</label>
               <div className="input-row">
                 <input
@@ -668,6 +684,14 @@ export function Workbench() {
             and keep every result connected to its inputs.
           </p>
           <div className="start-actions">
+            <button
+              id="start-builder"
+              className="primary"
+              disabled={!ready}
+              onClick={() => setPage("builder")}
+            >
+              Build your own system
+            </button>
             <button className="primary" onClick={() => setPage("simulate")}>
               Open simulation workspace
             </button>
@@ -770,6 +794,17 @@ export function Workbench() {
             available.
           </div>
         </section>
+        <div hidden={page !== "builder"}>
+          <SystemBuilder
+            ready={ready}
+            arrays={arrays}
+            onUse={async (path) => {
+              setSteps("");
+              setOutput(defaultOutput());
+              await selectPath(path, "input");
+            }}
+          />
+        </div>
         <Studies active={page === "studies"} ready={ready} onError={setError} />
         <section
           id="page-library"
@@ -797,11 +832,18 @@ export function Workbench() {
             </article>
             <article>
               <span className="card-index">YOUR MODELS</span>
-              <h2>Open an engine input</h2>
+              <h2>Create your own system</h2>
               <p>
-                Use the supported force fields and parameters from your own JSON
-                run file. The engine validates its scientific settings.
+                Build a lattice, import coordinates, or edit a complete JSON run
+                file. Preview and validate before saving a new input.
               </p>
+              <button
+                id="library-builder"
+                disabled={!ready}
+                onClick={() => setPage("builder")}
+              >
+                Open system builder
+              </button>
               <button
                 id="library-input"
                 disabled={!ready}
@@ -855,10 +897,12 @@ export function Workbench() {
             server&apos;s workspace.
           </p>
           <p>
-            Choose a JSON input, validate it, then run into a new output
-            directory. Recorded frames remain visible while new data arrives.
-            Turn off Live to inspect earlier frames; click Play to view saved
-            frames at the chosen display frame rate.
+            Use Builder to generate a reduced-unit lattice, import a structure,
+            or edit an existing JSON input. Validate and save a new input, then
+            use it in the simulation workspace. Choose a new output directory.
+            Recorded frames remain visible while new data arrives. Turn off Live
+            to inspect earlier frames; click Play to view saved frames at the
+            chosen display frame rate.
           </p>
           <p>
             Analysis windows use completed integration steps with an exclusive

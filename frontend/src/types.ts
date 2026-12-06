@@ -72,8 +72,23 @@ export interface StudyResult {
     components: Record<string, Decision>;
   }[];
 }
-export type BrowseMode = "input" | "checkpoint" | "result";
-export type PageName = "start" | "simulate" | "runs" | "studies" | "library";
+export type BrowseMode = "input" | "checkpoint" | "result" | "structure";
+export type PageName =
+  | "start"
+  | "builder"
+  | "simulate"
+  | "runs"
+  | "studies"
+  | "library";
+export interface ModelPreview {
+  particles: number;
+  steps: number;
+  periodic: boolean;
+  needs_arrays: boolean;
+  stages: [string, number][];
+  warnings: string[];
+  frame: RecordedFrame;
+}
 export interface Statistics {
   mean: number;
   sample_sd: number;

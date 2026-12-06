@@ -9,11 +9,13 @@ export function FileBrowser({
   onClose,
   onSelect,
   onError,
+  models = false,
 }: {
   mode: BrowseMode | null;
   onClose: () => void;
   onSelect: (path: string, mode: BrowseMode) => Promise<void>;
   onError: (message: string) => void;
+  models?: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const sequence = useRef(0);
@@ -26,7 +28,9 @@ export function FileBrowser({
       setLoading(true);
       try {
         const result = await api<WorkspaceDirectory>(
-          "browse?path=" + encodeURIComponent(value),
+          (models || mode === "structure"
+            ? "builder/browse?path="
+            : "browse?path=") + encodeURIComponent(value),
         );
         if (request === sequence.current) {
           setDirectory(result);
@@ -39,7 +43,7 @@ export function FileBrowser({
         if (request === sequence.current) setLoading(false);
       }
     },
-    [onError],
+    [onError, models, mode],
   );
   useEffect(() => {
     if (mode) {
@@ -65,6 +69,7 @@ export function FileBrowser({
     directory?.items.filter(
       (item) =>
         item.directory ||
+        (mode === "structure" && !item.name.endsWith(".json")) ||
         (mode === "checkpoint" && item.name.endsWith(".npz")) ||
         (mode === "input" && item.name.endsWith(".json")),
     ) ?? [];
@@ -83,7 +88,9 @@ export function FileBrowser({
             ? "Open a saved result"
             : mode === "checkpoint"
               ? "Choose a checkpoint"
-              : "Choose a run file"}
+              : mode === "structure"
+                ? "Choose a structure file"
+                : "Choose a run file"}
         </h2>
         <button
           id="browser-close"
@@ -136,7 +143,7 @@ export function FileBrowser({
                   ? "DIR"
                   : item.name.endsWith(".npz")
                     ? "NPZ"
-                    : "JSON"}
+                    : item.name.split(".").at(-1)?.toUpperCase()}
               </span>
               <span>{item.name}</span>
             </button>

@@ -8,7 +8,7 @@
     "lucide-react": "0.468.0"
   },
   "sources_sha256": {
-    "app/globals.css": "5069b0646450b362134d890af72729ab95174260eef8df37f9c00852577dc88e",
+    "app/globals.css": "e68141daed2896806dca38be718468136bb7eb2b4bca42710784bcdf655c719e",
     "app/layout.tsx": "5af0bce7d66574352d482932f7bfeb57ec64bd1d438df7c4fa4c8a1373ad3174",
     "app/page.tsx": "d338627bb89eb1cb3e97997dcb17c9e4f03d94377dd58d8d730e8aa2ad299cd3",
     "next.config.ts": "db376126a0dc6ec6c9ee48d646415864cb8989979f40bb13b68ca3d231c9cd4f",
@@ -17,30 +17,29 @@
     "scripts/notices.mjs": "4bdd990baf240cdfc32d9d7cab66a79701fe7c7cc6fea6db2cdf8fcf616fc969",
     "scripts/package-static.mjs": "992b5725a21969ad40191e6e23a1d4a813f6d249e90a2abbc271e2ebd30a3bd8",
     "src/api.ts": "9562c52ac328eab991ecce9e36e659b2a27ef53371254ccd4247c4ded66897c2",
-    "src/components/FileBrowser.tsx": "341d73309610cdbc3d36ef1cc25733295da51f3000299d44b17a801cc8e514a3",
+    "src/components/FileBrowser.tsx": "8848a3a517aa04d55467fede924d53d27ac08c9151f81aae87a42bc4e0708f1a",
     "src/components/MeasurementChart.tsx": "a90c2380e58eff4ed73477b90987434de5e5f80b3e42ad746d360fee9fcc6de3",
     "src/components/ParticleView.tsx": "e6b82540897f2677772a0d8752cef40c7660232d4d640d15a2004310f5a738fa",
     "src/components/Studies.tsx": "9ae55dd1efe436391dea363ceec2f98673eb18641a37e9557da7d51d58733de1",
-    "src/components/Workbench.tsx": "e98db852cd174a992e79acf7c0b4100b5a52fe30738cf629a8a9c5af34f33f4d",
+    "src/components/SystemBuilder.tsx": "828330c741884e19391c56e326c201645c40ff1b381f8690a36e6a2f20e93258",
+    "src/components/Workbench.tsx": "9458b1a05697dd86819e413706ccd63ee63362c27e3aefa106455995588e47f3",
     "src/format.ts": "7ae8cb0aaa99737e8a5454e59cbdfd929f112b16626cae21035903be7cce8378",
     "src/run-state.ts": "3d3bcde9c65eb9e395747b39494ddfe2508f14912649f3f1db31e04f8a60bb50",
     "src/scene.ts": "07c0fa4354681bbe906dc619ee1226c24168c41c8c6ecd031154e5633ff69ae8",
-    "src/types.ts": "d29629209caf66e5b15a20cef64b0077b98ee096d199425e4efa83a0d76b117a",
+    "src/types.ts": "89db37d112538d6d1629ccb53d3561444ddfce729c94c87401c0061921c5dfa6",
     "src/useWorkbench.ts": "9a18f022afd05be7561d78a25c29b6590e1b207ed3a461692d4dffd472a0c820",
     "tsconfig.json": "adeb6f5ceddbf214faf4945e9087e1e4e90ddec877c833a1ce86b162f9ef87ad"
   },
   "artifacts_sha256": {
-    "404.html": "117bddadfd94969baaa63e743c1b14dfc1041981c222f7fcf863e59e4732fc6f",
+    "404.html": "8ab40b119ac98bef34e2fa4cd296d88382d61d03fc6b5fe03a8c94c4baa5cfbf",
     "THIRD_PARTY_NOTICES.md": "0ee321718d346cde142716da3777bb2c9495e8a2d519b0058da5747b334c6b11",
-    "_next/static/PpFdMcB3vfE0g4ZA0AKbi/_buildManifest.js": "735100de5b4d0775a309ea72b2859f679aa4da5efee09ef54bddcf7e928aaa1c",
-    "_next/static/PpFdMcB3vfE0g4ZA0AKbi/_ssgManifest.js": "678f6ce2cb80b1fe72fc67e7412be6e2ab6ada083111b64f7c40d35e3cba5e00",
     "_next/static/chunks/199-9b7056a6f34e6739.js": "c9158329df704b238c1e51c1dff620292115aca0746ab7430afd26ccc41f44ec",
     "_next/static/chunks/4bd1b696-c7408084347438ae.js": "7d5ccf185a6f85ab38ce400a7f10aa0a3496eb4e9aee1e500a85e01c4222fcec",
     "_next/static/chunks/794-8d371aeb1948ae36.js": "ae0780e04bddf5f3f9111ee7ed693ea14b83f8279ec74272752ca70be7cf19e9",
     "_next/static/chunks/app/_global-error/page-aba28f88d5781771.js": "6b4abe1e19f23770e1f23db931aa4456b149b505e1e8c9c8dfe647b2de4fdd4d",
     "_next/static/chunks/app/_not-found/page-7fccfa14145b0193.js": "dedde55f25b44d774231ad773ba0ace7e62c351d09179b578f74ad6061d0c73d",
     "_next/static/chunks/app/layout-58f8d702a24233c1.js": "237a85885919f2e5100e9e39fcb26d555602bb79cd104f8164eea7394af015ca",
-    "_next/static/chunks/app/page-2d6ce2fa0ec98f32.js": "d8ec606e33ef93b50655e40d2e166459e073e3004246e627aa14a6d19c2d5db8",
+    "_next/static/chunks/app/page-a02f95708321fc20.js": "6d367681ba53719b8f5f5ac9aa8fb39432fffd834cf0ed6970d800508ac4a2e2",
     "_next/static/chunks/ca377847-23ecf3c45c61739c.js": "9690e3613e7de48a6ecb420d411aa0b5f501debcd06637cf7ebeadce2dfce0e5",
     "_next/static/chunks/framework-ea4f97ca039bd777.js": "61b92d4a1510be156591a4f12a6b5bcf70f338cf5f8db1d50e2be1305b6b761d",
     "_next/static/chunks/main-app-6b1e5e3ce044ed0c.js": "7ff4aaadf121dbeb0282d7b0246a23dce669cc0563abe62b18500d86322a37ca",
@@ -52,8 +51,10 @@
     "_next/static/chunks/next/dist/client/components/builtin/unauthorized-aba28f88d5781771.js": "6b4abe1e19f23770e1f23db931aa4456b149b505e1e8c9c8dfe647b2de4fdd4d",
     "_next/static/chunks/polyfills-42372ed130431b0a.js": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
     "_next/static/chunks/webpack-44d8aec3c26a0cdc.js": "d0a82fed8b37553509fe37aa7c8dfa791ba125f47b8a45899e0fd6a03936a339",
-    "_next/static/css/f848c3946d567425.css": "4f31a43bcf196f4061a40684c8ee6c286189f480a0a70d751b4c3bfc1e7decf8",
+    "_next/static/css/82af54fc3e24d3a5.css": "9c55234b0109911b64444c9e2e74549b37ee3b39f89c2f64666f2c1f37f16d17",
+    "_next/static/sKv6uJjB_7EATnIG6rvtS/_buildManifest.js": "735100de5b4d0775a309ea72b2859f679aa4da5efee09ef54bddcf7e928aaa1c",
+    "_next/static/sKv6uJjB_7EATnIG6rvtS/_ssgManifest.js": "678f6ce2cb80b1fe72fc67e7412be6e2ab6ada083111b64f7c40d35e3cba5e00",
     "fluid.json": "4174ed51c0663552b143c51e78ee6e04d2b3604c797193721f6e54087e7add4c",
-    "index.html": "ff3c270880365ecf12b82b8c2ed86967f1f3697556f11256133712736f5c71ee"
+    "index.html": "b707dd3ddd76cb9ec9b0bca9ee59875f71b9ac683288d79617f33a2b07beda75"
   }
 }
