@@ -40,9 +40,9 @@ Press Ctrl+C in the launching terminal to close the server and request a
 cooperative stop for an active simulation. Closing just the tab leaves the
 local process running so that a simulation can continue.
 
-Use `matterweave-gui --desktop` for the Tk interface. Its detailed replica,
-paired-strain, curvature, scientific export and MP4 tools remain available.
-Those advanced tools have not all moved into the browser interface.
+The browser is the only GUI. Use **Analysis** for replica and paired
+comparisons, thermal diagnostics, scientific results, curvature and exports.
+No Tk installation or desktop launch option is needed.
 
 ## Simulate
 
@@ -129,7 +129,8 @@ Analysis uses completed integration steps, an exclusive end, and optional
 complete blocks. The browser reports the mean, sample standard deviation and
 available block standard error. Independence between complete blocks remains
 an untested assumption. Individual observations are not independent replicas.
-Use the Tk tools for the additional parent-level analyses and exports.
+Use **Analysis** for parent-level comparisons and scientific exports; see
+[the analysis guide](analysis.md).
 
 ![React workbench showing recorded precision-study copper at 1200 ps elapsed](workbench-copper.png)
 
@@ -182,8 +183,8 @@ The new tests exercise an actual loopback server, real engine runs, cooperative
 stop, checkpoint continuation with input preservation, saved indexing,
 statistical windows, incomplete-frame recovery, path confinement and request
 boundaries. A real Chromium flow additionally checks recorded WebGL playback,
-seeking, analysis, navigation, dialogs and desktop/narrow layouts. Tk tests
-require a desktop display or Xvfb. The historical trajectory and media
+seeking, analysis, navigation, dialogs and wide/narrow layouts. Scientific
+API tests run without a graphical display. The historical trajectory and media
 renderers remain byte-for-byte unchanged.
 
 With Playwright installed in a separate development environment, the optional
@@ -207,3 +208,17 @@ five full interactions from the compressed published report. Screenshots use
 the actual browser viewport.
 Browser testing is optional development tooling; the installed workbench does
 not depend on Node or Playwright.
+
+The browser scientific parity check prepares explicitly synthetic control
+reports, then tests replica/paired comparisons, thermal diagnostics, withheld
+fractions, all eight curvature conditions, CSV/MP4 exports, downloads and
+390-pixel layouts. With Playwright, Chromium and the media extra installed:
+
+```sh
+python tests/run_browser_analysis.py
+```
+
+Use `PLAYWRIGHT_MODULE` for a separate Playwright installation and
+`CHROMIUM_EXECUTABLE` / `CHROMIUM_ARGS_JSON` for an existing Chromium binary.
+This is a technical regression check; its fixtures are not scientific results
+or evidence from a human usability study.

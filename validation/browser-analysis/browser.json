@@ -1,0 +1,11 @@
+{
+  "schema": "matterweave-browser-analysis-check-v1",
+  "synthetic_controls": true,
+  "replica_mean": 5.5,
+  "paired_difference": 2,
+  "curvature_conditions": 8,
+  "csv_download": true,
+  "movie_receipt_download": true,
+  "narrow_width": 390,
+  "console_errors": []
+}

@@ -8,6 +8,7 @@ recursive-include validation/workbench *.md *.json *.log
 recursive-include validation/react-workbench *.md *.log
 include validation/react-workbench/validation.json validation/react-workbench/browser.json validation/react-workbench/development-browser.json
 recursive-include validation/system-builder *.md *.json
+recursive-include validation/browser-analysis *.md *.json *.log
 recursive-include validation/advanced-builder *.md *.json *.gz *.eam *.data *.example
 recursive-include matterweave_gui/web *
 recursive-include matterweave_gui/example_data *

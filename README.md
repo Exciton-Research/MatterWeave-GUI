@@ -10,9 +10,9 @@ connected to their inputs.
 The default interface uses React, Next.js, TypeScript, Chart.js and Lucide,
 the same frontend foundation as RoboGoGoGo Studio. Its prebuilt interface
 opens in your browser and is served by Python. Running an installed package
-needs no Node, account, external service or GPU. The existing Tk
-interface remains available with `matterweave-gui --desktop`, including its
-advanced replica, paired-strain, curvature and movie-export tools.
+needs no Node, account, external service or GPU. The browser is the only GUI.
+Analysis includes replica and paired comparisons, thermal diagnostics,
+four-state scientific results, curvature plots and scientific/movie exports.
 
 See [the workbench guide](docs/workbench.md) for browser controls, launch/close
 instructions, scientific conventions and current coverage.
@@ -93,18 +93,13 @@ protocols and the faster array backend, opt in:
 python -m pip install '../matterweave[arrays]' .
 ```
 
-The optional `--desktop` interface needs Tk, which is included in many Python distributions. On Debian/Ubuntu, install
-`python3-tk` for your Python version through the system package manager. On
-other systems, use a Python distribution that includes Tk. The GUI explains
-how to proceed if Tk is missing. Users of the engine CLI do not need Tk.
-
 No package is installed or downloaded automatically at runtime. The GUI and
 its requirements are separate from the engine package. See the engine's
 `docs/installation.md` for optional features and offline wheel preparation.
 The GUI source archive includes the analysis guide, screenshots, experiment
 drivers and tests. Recorded benchmark trajectories remain checkout evidence.
 
-The **Curvature** tab reads complete saved copper ensemble or response analyses,
+The **Analysis** page reads complete saved copper ensemble or response analyses,
 plots recorded derivative increments and cutoff shell widths with parent-level
 intervals, and compares them with finite-strain results. CSV export uses the
 standard library. For PNG, PDF and SVG figure export, install the optional extra:
@@ -157,55 +152,44 @@ After editing frontend sources, use `make build` before distributing the
 Python package. The wheel and source archive include the built assets;
 the source archive also includes the TypeScript sources and npm lockfile.
 
-## Tk analysis interface
+## Scientific analysis and exports
 
-Launch `matterweave-gui --desktop` for these existing detailed analysis tools:
+![Browser analysis of recorded Mishin copper curvature with parent intervals](docs/browser-analysis.png)
 
-1. Open a JSON file, such as the engine's `examples/liquid-protocol.json`.
-2. Validate the input. Leave steps blank to complete the configured run, or
-   enter a smaller number to stop partway through a protocol.
-3. Choose an output parent folder and run. A timestamped subdirectory keeps
-   previous results intact.
-4. Use **Stop after current step** to stop cooperatively. With NumPy, open the
-   resulting `checkpoint.npz` in Checkpoint mode to continue. Protocol restarts
-   default to their remaining number of steps; ordinary restarts default to 100.
+Open **Analysis** in the browser. Choose an analysis type and enter a path
+relative to the workspace:
 
-Use **Open saved result** to reopen a run directory. Saved plots sample the
-whole run, including its first and last measurement, with at most 1,200 points.
-Click a plot or scrub the trajectory to synchronize its cursor with the
-nearest saved frame and recorded scalar measurements. Values come from the
-complete CSV through a sparse file index, rather than from the plotted sample.
-The caption states the observed step when it differs from the selected frame.
-Compressed CSV and native dump/XYZ files can be opened directly. Decompress
-a working copy when seeking repeatedly through a large compressed trajectory.
-The analysis selector also exposes material quantities such as lattice,
-volume and stress components. Saved-run metadata supplies units and physical
-time axes; analysis intervals retain integration-step bounds. See
-`docs/analysis.md` for replica and paired-strain conventions.
+- **Experiment summary**: open `summary.json`, filter conditions, select runs
+  using checkboxes, then overlay 2-8 runs or compare two conditions with 2-8
+  matched parents each. Failed cases remain listed. Mixed conditions keep
+  individual means and curves but receive no replica interval.
+- **Thermal sampling**: open a saved result folder or use the current result.
+  Apply integration-step bounds to inspect recorded thermal degrees, momentum,
+  temperature variance and the canonical variance ratio when defined.
+- **Four-state scientific results**: open a copper path/stress analysis. States,
+  contrasts and volume fractions retain their recorded eight-parent intervals.
+  Undefined fractions are withheld and fractions outside [0,1] are not clipped.
+- **Curvature and cutoff diagnostics**: open an ensemble/response `analysis.json`
+  (also `.json.gz`), select a condition and plot mode. Curves use logarithmic
+  parameter axes with recorded pointwise intervals, reference bands and all six
+  numerical checks. Earlier response reports need adjacent `protocol.json`.
 
-![Four recorded copper replicas with physical units and selected analysis bounds](docs/copper-analysis.png)
-The **Particle trajectory** tab plays the actual saved frames, lets you scrub
-through steps and rotate the view by dragging. New runs record coordinates
-every 20 completed steps, including the initial and final frames. Playback
-opens after the run finishes, including a cooperative stop.
+**Export** writes a new CSV, PNG, PDF or SVG for the selected curvature view,
+or an MP4 from recorded trajectory frames. Enter a new filename inside an
+existing workspace folder. Rendering runs in the background; status and download
+buttons appear on the page. Existing files are preserved. MP4 exports include
+a separate source-frame receipt and do not interpolate dynamics. Use the movie
+source folder field to choose the result being exported.
 
-For optional MP4 export, install `pip install '.[media]'`. **Export trajectory MP4** runs
-in a separate thread and writes a receipt beside the video with the trajectory
-hash, selected indices, source steps, camera and display frame rate. It samples
-at most 600 recorded frames and adds no interpolated dynamics. Videos use a
-constant display frame rate; recorded step gaps can differ. A time label is
-shown only when the run record supplies a constant timestep. Staged protocols
-and restarts display step numbers without assuming a time origin.
+Install optional dependencies with `pip install '.[media,plots]'` for MP4 and
+publication figures. CSV exports need no plotting dependency. All estimates
+remain conditional on their recorded protocol; independence and interval
+coverage are not certified by the interface. See [analysis conventions](docs/analysis.md).
 
-The **Experiments** tab opens the `summary.json` produced by
-`experiments/run.py`, including failed runs and continuation differences.
-Select a case to open its recorded output, when that directory is present.
-Use Shift/Ctrl selection to compare 2-8 runs. The comparison plots actual
-replica curves and reports separate run means. An approximate Student interval
-is shown only for distinct replica identifiers, matching conditions, matching
-analysis intervals and an identified study protocol. Mixed conditions remain
-plottable without an aggregated replica interval.
-The collector uses the same process runner as the desktop. See
+Earlier screenshots in the scientific guide document the interface used when
+those results were recorded. Their source records and hashes are preserved.
+
+The collector uses the same process runner as the browser workbench. See
 `experiments/protocol.json` for its 48-case fixed model-fluid design. With
 NumPy installed, run it from this checkout using a new output directory:
 
@@ -235,7 +219,7 @@ python experiments/verify.py experiments/results/model-fluid-48
 
 The verifier checks artifact hashes, decodes every video to count its frames,
 and compares archived final coordinates with checkpoints. The result README
-explains extraction of the four selected runs for desktop playback. All other
+explains extraction of the four selected runs for browser playback. All other
 complete raw runs and the quota-interrupted first attempt remain in the ignored
 local `build/local-experiments/mw-gui-model-fluid-48/` directory. Seven cases
 were repeated with identical inputs after moving away from quota-limited
@@ -245,7 +229,7 @@ scratch storage; `recovery.json` preserves the case list and hashes.
 
 ## Scope and limitations
 
-This desktop operates the installed engine's supported models; it does not
+This workbench operates the installed engine's supported models; it does not
 assign force fields, infer chemical bonds or interpret LAMMPS input scripts.
 Coordinates, model coefficients and consistent units come from the input.
 Temperature uses the engine's active degrees of freedom.
@@ -290,6 +274,5 @@ python -m unittest discover -s tests -v
 ```
 
 The session tests require only the core engine. Array tests require the arrays
-extra. A display smoke test uses Tk and a desktop display; on headless Linux, run it
-with `xvfb-run -a python -m unittest discover -s tests -p test_desktop.py -v`.
-Xvfb is a testing tool and is not a user dependency.
+extra. Scientific browser/API parity tests run without Tk or a display.
+Optional real Chromium checks cover navigation, plots, exports and narrow layouts.

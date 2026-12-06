@@ -1,0 +1,37 @@
+{
+  "schema": "matterweave-browser-only-migration-v1",
+  "python_tests": 73,
+  "frontend_tests": 5,
+  "tk_modules_removed": [
+    "app.py",
+    "playback.py",
+    "curvature_view.py"
+  ],
+  "browser_controls": [
+    "experiment filters",
+    "replica overlays",
+    "paired B-A intervals",
+    "thermal sampling",
+    "four-state results",
+    "curvature modes",
+    "CSV export",
+    "PNG/PDF/SVG export",
+    "MP4 export and receipt",
+    "saved CSV cursor",
+    "analysis-window shading"
+  ],
+  "synthetic_browser_controls": true,
+  "real_report": {
+    "path": "matterweave/benchmarks/results/copper-ensemble/analysis.json",
+    "sha256": "f69fe01c2d744ad60ab5af92795c934944bab6bab3752110c3179259d8fc4023",
+    "condition": "mishinB",
+    "screenshot": "docs/browser-analysis.png",
+    "screenshot_sha256": "5a041da8d36cb1cc1e83891220205cf5905f78333acaaed3014dafb46b099996"
+  },
+  "preserved_historical_sources": {
+    "workspace.py": "c139a1b05b9836654f86960d7abf67663dbce291f8f713c027644dc2b74b0dff",
+    "trajectory.py": "81081eaf101584de8e69142a3b7a045f266d4aa1f6473df25ba0d5a4c333a884",
+    "media.py": "6c6fb620280cbf117c03f1f2b6d0a2bf7cf0df67e404f74d9a1f3b595d7208b9"
+  },
+  "scope": "Interface conversion and local software validation. No new scientific parents or human usability findings."
+}

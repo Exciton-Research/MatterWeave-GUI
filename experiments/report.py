@@ -151,7 +151,7 @@ def main():
               "The collector/protocol commit predates collection. `report.json` records this report's versions and digests.", "",
               "Four `.tar.gz` archives retain selected complete run directories, including input, full CSV,",
               "coordinates, checkpoint and logs. Extract them here with `tar -xzf CASE.tar.gz`.",
-              "Then open this `summary.json` in the desktop's Experiments tab and open a selected case.",
+              "Then open this `summary.json` in the browser Analysis page as an Experiment summary and open a selected case.",
               "Other raw outputs remain in the local ignored collection directory; regenerate them with the fixed collector.", "",
               "Each MP4 shows only actual saved frames at 12 display frames/s. Its JSON receipt lists every source step",
               "and hashes the uncompressed trajectory found inside its run archive. Display radii are arbitrary.", "",
