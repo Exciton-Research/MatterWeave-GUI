@@ -43,6 +43,14 @@ half-timestep controls and matched LAMMPS results:
 Click a preview for the recorded MP4. These short demonstrations do not imply
 equilibrium sampling or real-material validation.
 
+The engine's latest
+[precision and refined-salt gallery](https://github.com/Exciton-Research/MatterWeave/blob/main/docs/media/materials-followup/README.md)
+adds four recorded-coordinate movies from 80 fresh native trajectories,
+sixteen salt thermal continuations and 32 source controls from four seed groups.
+Its [complete scientific results](https://github.com/Exciton-Research/MatterWeave/blob/main/docs/materials-followup-results.md)
+retain all fixed practical comparisons, measured temperatures/pressures and
+physical density limitations. These movies use this same browser renderer.
+
 The engine's [studied-system guide](https://github.com/Exciton-Research/MatterWeave/blob/main/docs/studied-systems.md)
 connects material models with retained experiments and their limits. Its
 [fresh-material gallery](https://github.com/Exciton-Research/MatterWeave/blob/main/docs/media/materials-campaign/README.md)
