@@ -141,7 +141,7 @@
     <aside>
       <div class="label">PHYSICAL TIME</div>
       <div class="value">
-        <span id="time"></span> <span class="unit">ps</span>
+        <span id="time"></span> <span id="time-unit" class="unit">ps</span>
       </div>
       <div class="label">SOURCE INTEGRATION STEP</div>
       <div id="step" class="value"></div>
@@ -169,6 +169,8 @@
         document.querySelector("#title").textContent = meta.title;
         document.querySelector("#details").textContent = meta.details;
         document.querySelector("#cohort").textContent = meta.cohort;
+        document.querySelector("#time-unit").textContent =
+          meta.time_unit || "ps";
         document.querySelector("#time").textContent = Number(
           record.elapsed_ps,
         ).toLocaleString("en-US", { maximumFractionDigits: 3 });
@@ -189,6 +191,7 @@
           particles: record.frame.positions.length,
           index: record.index,
           time: record.elapsed_ps,
+          time_unit: meta.time_unit || "ps",
         };
       };
       window.movieReady = true;

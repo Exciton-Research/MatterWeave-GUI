@@ -100,6 +100,7 @@ try {
         );
         assert.equal(view.step, item.steps[index]);
         assert.equal(view.time, item.elapsed_ps[index]);
+        assert.equal(view.time_unit, item.time_unit || "ps");
         assert.equal(view.particles, item.particles);
         assert.equal(view.renderer, "WebGL particle centers");
         const png = await page.screenshot({ type: "png" });

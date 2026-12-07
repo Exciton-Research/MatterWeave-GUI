@@ -195,3 +195,30 @@ writes a receipt with the trajectory hash, selected indices, source steps,
 display frame rate and camera. Frames are visited in recorded order through
 one reader, including gzip input. The constant display rate does not assert
 constant physical time between frames; coordinates are not interpolated.
+
+### Optional WebGL publication movies
+
+The developer tool `experiments/render_webgl_movies.py` renders saved NPZ
+coordinates or LAMMPS dumps with the same shaded WebGL particle scene used
+by the browser. It needs the frontend development dependencies,
+Playwright/Chromium and FFmpeg. This tool is separate from the workspace's
+ordinary MP4 export.
+
+```bash
+python experiments/render_webgl_movies.py --workspace /path/to/workspace \
+  --plan /path/to/plan.json --out /path/to/workspace/new-movies
+```
+
+Each plan entry supplies a distinct `name`, workspace-relative `source`,
+`source_sha256`, ordered source `steps`, corresponding `elapsed_ps` numbers,
+`fps`, `particles`, `title`, `details` and `cohort`. Set `time_unit` to `ps`
+for physical picoseconds, or `tau` for reduced molecular-dynamics time.
+The default is `ps`. The array and plan field named `elapsed_ps` is retained
+for compatibility; when `time_unit` is `tau`, its numbers are reduced time.
+The chosen unit is shown in the movie and checked in the browser capture.
+Use that explicit unit when sharing a reduced-unit simulation.
+
+The output retains the source hashes, exact source steps/times, camera,
+browser-rendered keyframes and MP4 receipt. Particle radii are arbitrary,
+particle centers are wrapped in the recorded cell, and no intermediate
+configurations are invented.

@@ -32,6 +32,9 @@ def main():
     plan = json.loads(args.plan.read_text())
     readers = {}; selections = {}
     for item in plan:
+        item.setdefault('time_unit', 'ps')
+        if item['time_unit'] not in ('ps', 'tau'):
+            parser.error('Movie time_unit must be ps or tau (reduced time)')
         name = item['name']
         if not name or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_' for c in name) or name in readers:
             parser.error('Each movie needs a distinct plain name')
