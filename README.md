@@ -43,6 +43,14 @@ half-timestep controls and matched LAMMPS results:
 Click a preview for the recorded MP4. These short demonstrations do not imply
 equilibrium sampling or real-material validation.
 
+The engine's [studied-system guide](https://github.com/Exciton-Research/MatterWeave/blob/main/docs/studied-systems.md)
+connects material models with retained experiments and their limits. Its
+[fresh-material gallery](https://github.com/Exciton-Research/MatterWeave/blob/main/docs/media/materials-campaign/README.md)
+adds recorded argon-scaled fluid, silicon, molten NaCl, refined water and
+fresh polymer trajectories using this same browser particle renderer.
+The accompanying report supplies measured temperatures, references and
+complete sampling comparisons.
+
 The [browser migration validation](validation/browser-analysis/README.md) records
 the simulation, rendering, comparison and installed-package checks. The
 [documentation capture record](validation/browser-documentation/README.md)
