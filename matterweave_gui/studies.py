@@ -15,19 +15,18 @@ def study_catalog(workspace):
         reports=engine/'benchmarks/results'/study['name']
         study['available_reports']=[workspace.relative(reports/name) for name in
             ('analysis.json','analysis.json.gz','verification.json','publication-verification.json')
-            if (reports/name).is_file()]
+            if workspace.study_file(reports/name)]
     return result
 
 
 def study_result(workspace,name):
     if name not in ('copper-precision','copper-sampling'):
         raise ValueError('Choose a supported recorded comparison report')
-    engine=next((p for p in (workspace.root/'matterweave',workspace.root)
-        if (p/'paper/copper-precision-protocol.json').exists()),None)
+    engine=workspace.engine_checkout()
     if engine is None: raise ValueError('MatterWeave checkout is not in this workspace')
     path=engine/'benchmarks/results'/name/'analysis.json'
-    if not path.exists(): path=path.with_suffix('.json.gz')
-    if not path.exists():
+    if not workspace.study_file(path): path=path.with_suffix('.json.gz')
+    if not workspace.study_file(path):
         return dict(name=name,diagnostics=[],interactions=[],status='No complete published analysis yet')
     path=workspace.path(workspace.relative(path))
     opener=gzip.open if path.suffix=='.gz' else open

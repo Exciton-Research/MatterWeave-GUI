@@ -283,34 +283,44 @@ class Workspace:
             path=self.path(self.relative(path))
         return Measurements(path,require_total=False).statistics(key,discard_step=start,end_step=end,block_steps=block)
 
+    def study_file(self,path):
+        return path.resolve().is_relative_to(self.root) and path.is_file()
+
+    def engine_checkout(self):
+        for candidate in (self.root/'modules/matterweave',self.root/'matterweave',self.root):
+            engine=candidate.resolve()
+            if engine.is_relative_to(self.root) and self.study_file(engine/'paper/copper-precision-protocol.json'):
+                return engine
+        return None
+
     def studies(self):
         """Read recorded reports without turning counts into independent replicas."""
-        candidates=[self.root/'matterweave',self.root]
-        engine=next((p for p in candidates if (p/'paper/copper-precision-protocol.json').exists()),None)
+        engine=self.engine_checkout()
         if engine is None: return dict(studies=[])
         result=[]
         for name in ('copper-precision','copper-sampling','copper-ensemble'):
             protocol=engine/'paper'/(name+'-protocol.json')
-            if not protocol.exists(): continue
-            p=json.loads(protocol.read_text()); raw=engine/'build'/name
-            completed=sum(1 for _ in (raw/'raw').glob('*/complete.json')) if (raw/'raw').exists() else None
+            if not self.study_file(protocol): continue
+            p=json.loads(protocol.read_text()); raw=(engine/'build'/name/'raw').resolve()
+            completed=None
+            if raw.is_relative_to(self.root) and raw.is_dir():
+                completed=sum(self.study_file(path) for path in raw.glob('*/complete.json'))
             reports=engine/'benchmarks/results'/name
             result.append(dict(name=name,protocol=self.relative(protocol),study=p['study'],
                 replicas=p.get('replicas'),counts=p.get('counts'),completed_local=completed,
                 new_independent_parents=p.get('counts',{}).get('independent_npt_parents',
                     p.get('counts',{}).get('independent_parents',p.get('source',{}).get('new_independent_parents'))),
-                available_reports=[self.relative(reports/n) for n in ('analysis.json','verification.json') if (reports/n).exists()],
+                available_reports=[self.relative(reports/n) for n in ('analysis.json','verification.json') if self.study_file(reports/n)],
                 stopping=p.get('stopping'),scope=p.get('scope')))
         return dict(studies=result)
 
     def study_result(self,name):
         if name not in ('copper-precision','copper-sampling'):
             raise ValueError('Choose a supported recorded comparison report')
-        engine=next((p for p in (self.root/'matterweave',self.root)
-            if (p/'paper/copper-precision-protocol.json').exists()),None)
+        engine=self.engine_checkout()
         if engine is None: raise ValueError('MatterWeave checkout is not in this workspace')
         path=engine/'benchmarks/results'/name/'analysis.json'
-        if not path.exists():
+        if not self.study_file(path):
             return dict(name=name,diagnostics=[],interactions=[],status='No complete published analysis yet')
         report=json.loads(path.read_text()); diagnostics=[]; interactions=[]
         for row in report.get('diagnostics',[]):
