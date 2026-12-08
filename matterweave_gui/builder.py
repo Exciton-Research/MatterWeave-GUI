@@ -124,10 +124,24 @@ def browse(ws, value='.'):
     return dict(path=ws.relative(folder), parent=ws.relative(folder.parent) if folder != ws.root else None, items=items)
 
 
-def _references(ws, value, directory, depth=0):
+def _references(ws, value, directory, depth=0, style=None):
     if depth > 64:
         raise ValueError('Run file nesting is too deep')
     if isinstance(value, dict):
+        filename = value.get('file')
+        if isinstance(filename, str):
+            path = ws.path(str(directory / filename))
+            if value.get('format') == 'n2p2':
+                settings = path/'input.nn' if path.is_dir() else path
+                ws.path(str(settings))
+                companions = [settings.parent/'scaling.data', *settings.parent.glob('weights.*.data')]
+                for companion in companions:
+                    if companion.exists():
+                        ws.path(str(companion))
+            if value.get('style', style) == 'comb3' and 'library_file' not in value:
+                library = path.parent/'lib.comb3'
+                if library.exists():
+                    ws.path(str(library))
         for name, item in value.items():
             if name in FILE_FIELDS and isinstance(item, str):
                 ws.path(str(directory / item))
@@ -135,7 +149,7 @@ def _references(ws, value, directory, depth=0):
                 for row in item:
                     if isinstance(row, list) and len(row) >= 2 and isinstance(row[1], str):
                         ws.path(str(directory / row[1]))
-            _references(ws, item, directory, depth + 1)
+            _references(ws, item, directory, depth + 1, style=name)
     elif isinstance(value, list):
         for item in value:
             _references(ws, item, directory, depth + 1)

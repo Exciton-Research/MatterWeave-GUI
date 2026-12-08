@@ -23,11 +23,23 @@ class InputInfo:
     periodic: bool
     needs_arrays: bool
     stages: tuple
+    source_paths: tuple = ()
+    dt: float | None = None
 
 
-def inspect_input(path):
+def inspect_input(path, *, workspace=None):
     from matterweave.runfile import read_run
+    path = Path(path)
+    if workspace is not None:
+        from .builder import document, _references
+        if path.stat().st_size > 2 * 1024 * 1024:
+            raise ValueError('Run files must contain at most 2 MiB of JSON')
+        _references(workspace, document(path.read_text(encoding='utf-8')), path.parent)
     run = read_run(path)
+    if workspace is not None:
+        for dependency in run.source_paths:
+            if dependency != path.resolve():
+                workspace.path(str(dependency))
     stages = ()
     steps = run.steps
     if run.protocol:
@@ -36,7 +48,31 @@ def inspect_input(path):
         stages = tuple((name, stage.steps) for name, stage in parsed)
         steps = sum(stage.steps for _, stage in parsed)
     return InputInfo(len(run.state.positions), steps, run.state.cell is not None,
-                     bool(run.npt or run.nvt or run.protocol), stages)
+                     bool(run.npt or run.nvt or run.protocol), stages,
+                     run.source_paths, None if run.protocol else run.dt)
+
+
+def execution_document(data, directory):
+    """Preserve file-reference meaning when a run input is copied elsewhere."""
+    from .builder import FILE_FIELDS
+    if isinstance(data, list):
+        return [execution_document(item, directory) for item in data]
+    if not isinstance(data, dict):
+        return data
+    result = {}
+    for name, value in data.items():
+        if name in FILE_FIELDS and isinstance(value, str):
+            result[name] = str((directory / value).resolve())
+        elif name == 'files' and isinstance(value, list):
+            result[name] = [
+                [row[0], str((directory / row[1]).resolve()), *row[2:]]
+                if isinstance(row, list) and len(row) >= 2 and isinstance(row[1], str)
+                else execution_document(row, directory)
+                for row in value
+            ]
+        else:
+            result[name] = execution_document(value, directory)
+    return result
 
 
 def has_arrays():
@@ -69,28 +105,13 @@ class Session:
         return self.thread is not None and self.thread.is_alive()
 
     def start(self, source, output, *, resume=False, steps=None, workers=1, record_every=20,
-              unit_convention=None, units_source=None):
+              unit_convention=None, units_source=None, workspace=None):
         if self.active:
             raise ValueError("a simulation is already running")
         source, output = Path(source).resolve(), Path(output).resolve()
         if not source.is_file():
             raise ValueError("select an existing run file or checkpoint")
-        info = None if resume else inspect_input(source)
-        arrays = has_arrays()
-        staged = bool(info and info.stages)
-        if resume and arrays:
-            import numpy as np
-            try:
-                with np.load(source, allow_pickle=False) as archive:
-                    metadata = json.loads(archive['metadata'].item())
-                    if not isinstance(metadata, dict):
-                        raise ValueError('Checkpoint metadata must be an object')
-                    staged = bool(metadata.get('protocol'))
-            except (OSError, ValueError, KeyError, BadZipFile) as error:
-                raise ValueError('Could not read the checkpoint metadata: '+str(error)) from error
-        if (resume or info.needs_arrays or workers != 1) and not arrays:
-            raise ValueError("this run needs NumPy; install matterweave[arrays] in this Python environment")
-        if workers < 1 or type(workers) is not int:
+        if type(workers) is not int or workers < 1:
             raise ValueError("workers must be a positive integer")
         if steps is not None and (type(steps) is not int or steps < 0):
             raise ValueError("steps must be a nonnegative integer")
@@ -98,62 +119,97 @@ class Session:
             raise ValueError("enter the number of steps to advance on restart")
         if type(record_every) is not int or record_every < 1:
             raise ValueError("trajectory interval must be a positive integer")
-        if arrays and info is not None and not info.periodic:
-            arrays = False  # Open boundaries use the reference engine.
-            if workers != 1:
-                raise ValueError("open boundaries require one worker")
-        # A new directory prevents overwriting existing logs or checkpoints.
-        output.mkdir(parents=True, exist_ok=False)
-        snapshot = output/("input.npz" if resume else "input.json")
-        import shutil
-        shutil.copyfile(source, snapshot)
-        dependencies = []
-        dt = None
-        if not resume:
-            from matterweave.runfile import read_run
-            run = read_run(source)
-            dependencies = list(run.source_paths)
-            dt = run.dt if not run.protocol else None
-        sources = {}
-        if units_source is not None:
-            dependencies.append(Path(units_source))
-        # Keep hashing compatible with Python 3.10 and close every source handle.
-        for path in dict.fromkeys([source]+dependencies):
-            digest = hashlib.sha256()
-            with Path(path).open("rb") as stream:
-                for block in iter(lambda: stream.read(1024*1024), b""):
-                    digest.update(block)
-            sources[str(path)] = digest.hexdigest()
-        trajectory = "trajectory.dump" if resume or info.periodic else "trajectory.xyz"
-        self.manifest = dict(version=1, source=str(source), source_sha256=sources,
-                             python=sys.version, dt=dt, trajectory=trajectory,
-                             record_every=record_every, status="running", resumed=resume)
-        if staged:
-            self.manifest.update(trajectory_source='trajectory-stages.dump',
-                                 stage_boundary_frames='Playback keeps the last recorded state at each step; the source retains every boundary frame.')
-        if unit_convention:
-            from .units import annotation
-            note = annotation(unit_convention)
+        from .units import annotation
+        note = annotation(unit_convention) if unit_convention else None
+        arrays = has_arrays()
+        if (resume or workers != 1) and not arrays:
+            raise ValueError("this run needs NumPy; install matterweave[arrays] in this Python environment")
+        scratch = TemporaryDirectory(prefix="matterweave-gui-")
+        try:
+            import shutil
+            frozen = Path(scratch.name)/("input.npz" if resume else "input.json")
+            shutil.copyfile(source, frozen)
+            info = None
+            staged = False
+            executable = frozen
+            dependencies = []
+            if resume:
+                import numpy as np
+                try:
+                    with np.load(frozen, allow_pickle=False) as archive:
+                        metadata = json.loads(archive['metadata'].item())
+                        if not isinstance(metadata, dict):
+                            raise ValueError('Checkpoint metadata must be an object')
+                        staged = bool(metadata.get('protocol'))
+                except (OSError, ValueError, KeyError, BadZipFile) as error:
+                    raise ValueError('Could not read the checkpoint metadata: '+str(error)) from error
+            else:
+                from .builder import document
+                if frozen.stat().st_size > 2 * 1024 * 1024:
+                    raise ValueError('Run files must contain at most 2 MiB of JSON')
+                data = document(frozen.read_text(encoding='utf-8'))
+                executable = Path(scratch.name)/'execution.json'
+                executable.write_text(json.dumps(execution_document(data, source.parent),
+                                                 indent=2, allow_nan=False)+'\n', encoding='utf-8')
+                info = inspect_input(executable, workspace=workspace)
+                dependencies = [p for p in info.source_paths if p != executable.resolve()]
+                staged = bool(info.stages)
+                if info.needs_arrays and not arrays:
+                    raise ValueError("this run needs NumPy; install matterweave[arrays] in this Python environment")
+                if arrays and not info.periodic:
+                    arrays = False
+                    if workers != 1:
+                        raise ValueError("open boundaries require one worker")
+            # Only validated inputs create a new result directory.
+            output.mkdir(parents=True, exist_ok=False)
+            snapshot = output/frozen.name
+            shutil.copyfile(frozen, snapshot)
+            execution = snapshot if resume else output/'execution.json'
+            if not resume:
+                shutil.copyfile(executable, execution)
+            if units_source is not None:
+                dependencies.append(Path(units_source))
+            sources = {}
+            for path in dict.fromkeys([snapshot, execution]+dependencies):
+                checksum = hashlib.sha256()
+                with Path(path).open("rb") as stream:
+                    for block in iter(lambda: stream.read(1024*1024), b""):
+                        checksum.update(block)
+                sources[str(source if path == snapshot else path)] = checksum.hexdigest()
+            trajectory = "trajectory.dump" if resume or info.periodic else "trajectory.xyz"
+            self.manifest = dict(version=1, source=str(source), source_sha256=sources,
+                                 execution_input=execution.name,
+                                 planned_steps=steps if steps is not None else info.steps,
+                                 python=sys.version, dt=None if resume else info.dt,
+                                 trajectory=trajectory, record_every=record_every,
+                                 status="running", resumed=resume)
+            if staged:
+                self.manifest.update(trajectory_source='trajectory-stages.dump',
+                                     stage_boundary_frames='Playback keeps the last recorded state at each step; the source retains every boundary frame.')
             if note:
                 self.manifest.update(units=note['units'], time_unit=note['time_unit'],
                                      unit_convention=note['convention'], unit_conversion=False)
-        (output/"run.json").write_text(json.dumps(self.manifest, indent=2)+"\n", encoding="ascii")
-        self._scratch = TemporaryDirectory(prefix="matterweave-gui-")
-        self.stop_path = Path(self._scratch.name)/"stop"
-        command = [sys.executable, "-u", "-m", "matterweave",
-                   "--resume" if resume else "--input", str(source),
-                   "--backend", "numpy" if arrays else "python", "--temperature",
-                   "--workers", str(workers), "--stop-file", str(self.stop_path)]
-        command += ["--dump", str(output/self.manifest.get('trajectory_source', trajectory)), "--dump-every", str(record_every),
-                    "--dump-format", "lammps" if trajectory.endswith(".dump") else "xyz"]
-        if resume or info.periodic:
-            command += ["--pressure"]
-        if arrays:
-            command += ["--checkpoint", str(output/"checkpoint.npz"), "--checkpoint-every", "100"]
-        if steps is not None:
-            command += ["--steps", str(steps)]
-        self.thread = Thread(target=self._run, args=(command, output), daemon=True)
-        self.thread.start()
+            (output/"run.json").write_text(json.dumps(self.manifest, indent=2)+"\n", encoding="ascii")
+            self._scratch = scratch
+            self.stop_path = Path(scratch.name)/"stop"
+            command = [sys.executable, "-u", "-m", "matterweave",
+                       "--resume" if resume else "--input", str(execution),
+                       "--backend", "numpy" if arrays else "python", "--temperature",
+                       "--workers", str(workers), "--stop-file", str(self.stop_path)]
+            command += ["--dump", str(output/self.manifest.get('trajectory_source', trajectory)),
+                        "--dump-every", str(record_every),
+                        "--dump-format", "lammps" if trajectory.endswith(".dump") else "xyz"]
+            if resume or info.periodic:
+                command += ["--pressure"]
+            if arrays:
+                command += ["--checkpoint", str(output/"checkpoint.npz"), "--checkpoint-every", "100"]
+            if steps is not None:
+                command += ["--steps", str(steps)]
+            self.thread = Thread(target=self._run, args=(command, output), daemon=True)
+            self.thread.start()
+        except BaseException:
+            scratch.cleanup()
+            raise
 
     def _run(self, command, output):
         started = monotonic()

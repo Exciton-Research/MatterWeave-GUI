@@ -159,7 +159,7 @@ class Workspace:
         return dict(path=self.relative(folder),parent=self.relative(folder.parent) if folder!=self.root else None,items=items)
 
     def validate(self,value):
-        path=self.path(value); info=inspect_input(path)
+        path=self.path(value); info=inspect_input(path,workspace=self)
         return dict(particles=info.particles,steps=info.steps,periodic=info.periodic,
             needs_arrays=info.needs_arrays,stages=info.stages)
 
@@ -178,9 +178,8 @@ class Workspace:
             if self.session.active: raise ValueError('A simulation is already running')
             source=self.path(value); target=self.path(output,must_exist=False)
             if target==self.root: raise ValueError('Choose a new output directory')
-            expected=options.get('steps')
-            if expected is None and not options.get('resume'): expected=inspect_input(source).steps
-            self.session.start(source,target,**options)
+            self.session.start(source,target,workspace=self,**options)
+            expected=self.session.manifest['planned_steps']
             self.generation+=1; self.current=target; self.metadata=dict(self.session.manifest)
             self.trajectory=LiveTrajectory(target/self.metadata['trajectory'])
             self.samples.clear(); self.logs.clear(); self.error=None; self.status='running'

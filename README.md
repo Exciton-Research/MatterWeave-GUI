@@ -64,6 +64,8 @@ the server and request a cooperative stop for a running calculation.
 The [workbench guide](docs/workbench.md) explains recording, continuation,
 file handling and playback. The [builder guide](docs/system-builder.md)
 describes parameter editing, structure operations, units and preview limits.
+JSON run inputs are limited to 2 MiB. Runs use saved input copies; imported
+coordinates and parameter files must stay inside the workspace.
 
 ## Try the worked examples
 

@@ -76,6 +76,14 @@ checkpoints. NumPy remains optional for reference-backend runs and required
 for NVT/NPT, checkpoints and multiple workers. No dependency is installed
 automatically.
 
+JSON inputs are limited to 2 MiB. Imported coordinates and parameter files
+must remain inside the workspace, including files reached through symlinks.
+Each run preserves the original JSON as `input.json` and runs a saved
+`execution.json` with absolute file references. Checkpoint continuations run
+the saved `input.npz` copy. Editing the original input after startup does not
+change that run. External parameter files are hashed but are not copied;
+retain them when archiving results and keep them unchanged during a run.
+
 Stop requests a completed integration step and the array backend's final
 checkpoint. To continue, enable checkpoint mode, select `checkpoint.npz`,
 enter the additional step count and choose a different output directory.
