@@ -104,8 +104,8 @@ function StudyCard({
       <div className="study-grid">
         {[
           [study.replicas, "parents per reference group"],
-          [study.new_independent_parents ?? "--", "new independent parents"],
-          [study.completed_local ?? "--", "completed local cases"],
+          [study.new_independent_parents ?? "--", "independent parent runs"],
+          [study.completed_local ?? "--", "recorded cases"],
         ].map(([value, label]) => (
           <div key={label}>
             <strong>{value}</strong>
@@ -167,7 +167,7 @@ export function Studies({
     <section id="page-studies" className="page content-page" hidden={!active}>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">REGISTERED SCIENCE</p>
+          <p className="eyebrow">STUDIES</p>
           <h1>Studies &amp; comparisons</h1>
           <p className="muted">
             Study definitions and recorded evidence from this workspace.

@@ -189,7 +189,7 @@ combinations can only be rejected when a run starts, so a valid preview is
 not a guarantee that every selected runtime combination is supported.
 
 The [workbench guide](workbench.md) covers running and analysis. The
-[worked examples](builder-examples.md) include actual simulation movies,
+[worked examples](builder-examples.md) include recorded simulation movies,
 timestep controls and matched LAMMPS results. The
 [builder validation record](../validation/system-builder/README.md) describes
-the analytic initialization checks and real engine/browser tests.
+the analytic initialization checks and engine/browser tests.

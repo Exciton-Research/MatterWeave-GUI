@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "matterweave-gui"
 version = "0.2.0"
-description = "A React browser workbench for MatterWeave simulations and scientific analysis"
+description = "A browser workbench for MatterWeave simulations and analysis"
 requires-python = ">=3.10"
 dependencies = ["matterweave>=0.2.0"]
 readme = "README.md"

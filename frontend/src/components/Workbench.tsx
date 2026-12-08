@@ -724,12 +724,12 @@ export function Workbench() {
         >
           <p className="eyebrow">MATTERWEAVE WORKBENCH</p>
           <h1>
-            From a model
+            Build a model.
             <br />
-            to something you can measure.
+            Run and analyze it.
           </h1>
           <p className="intro">
-            Run particle simulations. Follow the dynamics, inspect the evidence,
+            Run particle simulations. View trajectories and measurements,
             and keep every result connected to its inputs.
           </p>
           <div className="start-actions">
@@ -755,7 +755,7 @@ export function Workbench() {
           <div className="cards">
             <article>
               <span className="card-index">01 / SIMULATE</span>
-              <h2>Watch the actual dynamics.</h2>
+              <h2>View particle trajectories</h2>
               <p>
                 Orbit the cell, follow recorded particles and inspect a frame
                 without losing the simulation view.
@@ -770,10 +770,10 @@ export function Workbench() {
             </article>
             <article>
               <span className="card-index">02 / MEASURE</span>
-              <h2>Keep the evidence in view.</h2>
+              <h2>Inspect measurements</h2>
               <p>
-                Real measurements, explicit analysis windows, physical units
-                when recorded, and complete saved data.
+                Select analysis windows and inspect recorded measurements
+                with their available unit labels.
               </p>
               <button onClick={() => setPage("runs")}>
                 Browse runs &#8594;
@@ -781,7 +781,7 @@ export function Workbench() {
             </article>
             <article>
               <span className="card-index">03 / UNDERSTAND</span>
-              <h2>Read uncertainty honestly.</h2>
+              <h2>Compare study results</h2>
               <p>
                 Explore registered studies and their parent-level comparisons.
                 Inconclusive results stay visible.
@@ -940,7 +940,7 @@ export function Workbench() {
       )}
       <dialog id="help-dialog" ref={help}>
         <div className="dialog-head">
-          <h2>A scientific workspace</h2>
+          <h2>Using the workbench</h2>
           <button id="help-close" onClick={() => help.current?.close()}>
             Close
           </button>

@@ -2,13 +2,12 @@
 
 Launch with `make up` or `matterweave-gui`, then open **Analysis**. Choose an
 analysis type, browse to a workspace-relative report (a result folder for
-thermal sampling), and click **Load**. All screenshots below show the current
-browser. Their real input files, displayed results and image hashes are
-recorded in [the documentation capture record](../validation/browser-documentation/README.md).
+thermal sampling), and click **Load**. The inputs, displayed results and image
+hashes for the screenshots below are recorded in [the documentation capture record](../validation/browser-documentation/README.md).
 
 [![Browser run, playback, builder and analysis walkthrough](browser-workbench/walkthrough.gif)](browser-workbench/walkthrough.mp4)
 
-The walkthrough is a screen recording of a real model-fluid run and browser
+The walkthrough is a screen recording of a model-fluid run and browser
 controls. It is separate from the scientific movies of recorded coordinates.
 
 ## Curvature, cutoff and finite-strain comparisons

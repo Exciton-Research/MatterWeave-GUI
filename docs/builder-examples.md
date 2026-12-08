@@ -8,12 +8,12 @@ its checksum-verified parameter file into the input directory; it requires
 no manual parameter download.
 
 These are short, reproducible demonstrations. The fluid and bonded dimer
-are reduced-unit models. Copper uses an actual Cu_u3.eam tabulation, but its
+are reduced-unit models. Copper uses the Cu_u3.eam tabulation, but its
 one-picosecond NVE run is not an equilibrium or experimental validation.
 It starts with kinetic temperature 300 K and is not held at 300 K. Its
 temperature falls as the initially near-static lattice acquires vibrational
-potential energy. The earlier independent copper precision campaign remains
-separate.
+potential energy. The [engine studies](https://github.com/Exciton-Research/MatterWeave/blob/main/docs/studied-systems.md)
+provide longer material calculations with independent sampling.
 
 ## Recorded dynamics
 

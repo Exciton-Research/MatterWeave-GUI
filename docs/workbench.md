@@ -3,18 +3,15 @@
 `matterweave-gui` opens a browser interface backed by a local Python process.
 The layout follows a persistent workbench: navigation across the top, run
 settings on the left, an orbitable particle view in the center, measurements
-below, and a run inspector on the right. RoboGoGoGo provided the layout
-reference. The frontend now uses its React/Next.js/TypeScript foundation,
-with Chart.js plots and Lucide icons, while retaining the existing MatterWeave
-runner and recorded-coordinate readers. Next.js exports static assets that
-ship with the Python package. Node is a build/development dependency; neither
-an installed Python runtime nor a browser client needs it.
+below, and a run inspector on the right. It runs the MatterWeave engine and
+reads saved measurements and recorded coordinates. The Python package includes
+the browser interface. Node is needed only to develop or rebuild the frontend.
 
-![A real local model-fluid run in the browser workbench](browser-workbench/fluid.png)
+![A model-fluid run in the browser workbench](browser-workbench/fluid.png)
 
 [![Browser workflow screen recording](browser-workbench/walkthrough.gif)](browser-workbench/walkthrough.mp4)
 
-The walkthrough records a real 1,500-step fluid run and the current browser
+The walkthrough records a 1,500-step fluid run and browser
 controls. [Capture provenance](../validation/browser-documentation/README.md)
 identifies its sources and media checks.
 
@@ -41,14 +38,13 @@ matterweave-gui --workspace /path/to/workspace
 The terminal prints the exact `http://127.0.0.1:PORT` address. To choose a port
 or open the address yourself, use `--port 8765 --no-browser`. The server binds
 only to the loopback interface. A tab in your ordinary browser displays the
-interface; no in-chat preview is required. Close the browser tab normally.
+interface. Close the browser tab normally.
 Press Ctrl+C in the launching terminal to close the server and request a
 cooperative stop for an active simulation. Closing just the tab leaves the
 local process running so that a simulation can continue.
 
-The browser is the only GUI. Use **Analysis** for replica and paired
+Use **Analysis** for replica and paired
 comparisons, thermal diagnostics, scientific results, curvature and exports.
-No Tk installation or desktop launch option is needed.
 
 ## Simulate
 
@@ -59,7 +55,7 @@ preview, save a new input, then choose **Use in simulation**. The
 editing, units and limits. The browser provides no automatic force-field
 assignment or interactive bond drawing.
 
-Guided panels now provide atom selection and property assignment, common
+Guided panels provide atom selection and property assignment, common
 pair/bonded models, minimization and staged dynamics. Structure tools delete
 atoms, replicate cells/topology and add orthogonal surface vacuum. Scientific
 preflight reports geometry, coefficient, unit and numerical-control concerns.
@@ -138,7 +134,7 @@ an untested assumption. Individual observations are not independent replicas.
 Use **Analysis** for parent-level comparisons and scientific exports; see
 [the analysis guide](analysis.md).
 
-![React workbench showing recorded precision-study copper at 1200 ps elapsed](browser-workbench/copper.png)
+![Browser workbench showing recorded precision-study copper at 1200 ps elapsed](browser-workbench/copper.png)
 
 This screenshot uses the completed 864-atom, 600-K source precision branch,
 at recorded frame 240 and 1200 ps elapsed. The interface does not infer
@@ -153,7 +149,7 @@ does not acquire a successful result merely because its case count increases.
 The recorded-comparison table retains full reported bounds and classifies
 intervals against the original +/-0.2 GPa margin: within margin, resolved
 difference, or inconclusive. Containment of zero alone does not establish
-agreement. The precision campaign's new independent parent counts remain
+agreement. The precision campaign's independent parent counts remain
 separate from the earlier follow-up's reused parents.
 
 ## Local boundaries and checks
@@ -185,16 +181,15 @@ python -m unittest discover -s tests -v
 hash manifest with the bundled frontend. The source archive retains the
 original third-party notices; these components keep their upstream licenses.
 
-The new tests exercise an actual loopback server, real engine runs, cooperative
+Tests cover the loopback server, engine runs, cooperative
 stop, checkpoint continuation with input preservation, saved indexing,
 statistical windows, incomplete-frame recovery, path confinement and request
-boundaries. A real Chromium flow additionally checks recorded WebGL playback,
+boundaries. Chromium checks cover recorded WebGL playback,
 seeking, analysis, navigation, dialogs and wide/narrow layouts. Scientific
-API tests run without a graphical display. The historical trajectory and media
-renderers remain byte-for-byte unchanged.
+API tests run without a graphical display.
 
 With Playwright installed in a separate development environment, the optional
-browser driver operates a real, idle workbench in a test workspace:
+browser driver operates an idle workbench in a test workspace:
 
 ```sh
 PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs \
@@ -208,7 +203,7 @@ verify that old results cannot replace the current selection. Screenshots and
 a receipt are saved under `build/browser-check`. An optional second argument
 selects the retained 2048-atom copper result path inside the workspace for
 recorded-coordinate, time, source-unit and published-comparison checks.
-An optional third archive argument opens the new precision raw example and
+An optional third archive argument opens the precision raw example and
 checks its 481 recorded frames, 1200-ps middle frame, all 132 diagnostics and
 five full interactions from the compressed published report. Screenshots use
 the actual browser viewport.
