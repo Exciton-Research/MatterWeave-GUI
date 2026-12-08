@@ -20,7 +20,7 @@ matterweave-gui = "matterweave_gui.__main__:main"
 
 [tool.setuptools]
 packages = ["matterweave_gui"]
-include-package-data = true
+include-package-data = false
 
 [tool.setuptools.package-data]
 matterweave_gui = ["web/*", "web/**/*", "example_data/*"]
