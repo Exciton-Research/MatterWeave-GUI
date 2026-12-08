@@ -11,7 +11,7 @@ import json
 def study_catalog(workspace):
     result=workspace.studies()
     for study in result['studies']:
-        engine=workspace.path(study['protocol']).parent.parent
+        engine=workspace.engine_checkout()
         reports=engine/'benchmarks/results'/study['name']
         study['available_reports']=[workspace.relative(reports/name) for name in
             ('analysis.json','analysis.json.gz','verification.json','publication-verification.json')

@@ -289,7 +289,8 @@ class Workspace:
     def engine_checkout(self):
         for candidate in (self.root/'modules/matterweave',self.root/'matterweave',self.root):
             engine=candidate.resolve()
-            if engine.is_relative_to(self.root) and self.study_file(engine/'paper/copper-precision-protocol.json'):
+            if engine.is_relative_to(self.root) and any(self.study_file(engine/folder/'copper-precision-protocol.json')
+                    for folder in ('benchmarks/protocols','paper')):
                 return engine
         return None
 
@@ -299,7 +300,8 @@ class Workspace:
         if engine is None: return dict(studies=[])
         result=[]
         for name in ('copper-precision','copper-sampling','copper-ensemble'):
-            protocol=engine/'paper'/(name+'-protocol.json')
+            protocol=engine/'benchmarks/protocols'/(name+'-protocol.json')
+            if not self.study_file(protocol): protocol=engine/'paper'/(name+'-protocol.json')
             if not self.study_file(protocol): continue
             p=json.loads(protocol.read_text()); raw=(engine/'build'/name/'raw').resolve()
             completed=None

@@ -17,8 +17,8 @@ class StudyLayouts(unittest.TestCase):
         self.workspace = Workspace(self.root)
         self.addCleanup(self.workspace.close)
 
-    def seed(self, engine):
-        protocol = engine / 'paper/copper-precision-protocol.json'
+    def seed(self, engine, folder='paper'):
+        protocol = engine / folder / 'copper-precision-protocol.json'
         protocol.parent.mkdir(parents=True)
         protocol.write_text('{"study":"Recorded copper"}', encoding='ascii')
         report = engine / 'benchmarks/results/copper-precision/analysis.json.gz'
@@ -36,7 +36,7 @@ class StudyLayouts(unittest.TestCase):
 
     def test_micro_repo_with_relocated_experiments(self):
         engine = self.root / 'modules/matterweave'
-        protocol, report = self.seed(engine)
+        protocol, report = self.seed(engine, 'benchmarks/protocols')
         raw = self.root / 'experiments/engine/copper-precision/raw/case-1'
         raw.mkdir(parents=True)
         (raw / 'complete.json').touch()
