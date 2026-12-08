@@ -59,6 +59,17 @@ class Sessions(TestCase):
         with self.assertRaises(FileExistsError):
             session.start(self.source, output)
 
+    def test_builtin_integrator_requires_arrays_before_output_is_created(self):
+        data = spec()
+        data.update(box=[8.,8.,8.], integrator=dict(style='baoab', temperature=.01,
+                    damping_time=.03, seed=271828, zero=True))
+        self.source.write_text(json.dumps(data))
+        self.assertTrue(inspect_input(self.source).needs_arrays)
+        with patch('matterweave_gui.session.has_arrays', return_value=False):
+            with self.assertRaisesRegex(ValueError, 'needs NumPy'):
+                Session().start(self.source, self.directory/'rejected')
+        self.assertFalse((self.directory/'rejected').exists())
+
     def test_run_uses_frozen_input_when_original_changes_before_launch(self):
         session = Session()
         output = self.directory/'frozen'

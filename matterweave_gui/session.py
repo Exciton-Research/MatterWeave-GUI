@@ -48,7 +48,7 @@ def inspect_input(path, *, workspace=None):
         stages = tuple((name, stage.steps) for name, stage in parsed)
         steps = sum(stage.steps for _, stage in parsed)
     return InputInfo(len(run.state.positions), steps, run.state.cell is not None,
-                     bool(run.npt or run.nvt or run.protocol), stages,
+                     bool(run.npt or run.nvt or run.protocol or run.integrator), stages,
                      run.source_paths, None if run.protocol else run.dt)
 
 
